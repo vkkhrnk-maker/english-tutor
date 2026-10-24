@@ -469,8 +469,11 @@ button.pill{cursor:pointer}
 .card-acts.four{grid-template-columns:repeat(4,1fr);gap:6px}
 .card-acts.four .btn{height:60px;flex-direction:column;gap:2px;padding:0 4px;font-size:13px;line-height:1.1}
 .card-acts.four small{font-size:11px;font-weight:500;opacity:.75}
-.g0{background:var(--surface);color:var(--danger)}.g1{background:var(--surface)}.g2{background:var(--accent);color:var(--accent-fg)}.g3{background:var(--surface);color:var(--accent)}
-.card-acts .sugg{outline:2px solid var(--accent);outline-offset:2px}
+.card-acts.four .btn{background:var(--surface);border:1.5px solid transparent}
+.g0{color:var(--danger)}.g1{color:var(--fg)}.g2{color:var(--accent)}.g3{color:var(--accent)}
+.card-acts .sugg{border-color:var(--accent);outline:none}
+.cmode{width:100%;margin:4px 0 12px}.cmode button{flex:1;justify-content:center;height:36px;font-size:14px}
+.c-ask{font-size:13px;font-weight:600;color:var(--fg-2);margin-top:-6px}
 .card .sent.big{font-size:19px;color:var(--fg);line-height:1.5}
 .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--accent);color:transparent}
 .card-ask{margin-top:4px}
@@ -953,6 +956,7 @@ const bookDone = b => b.parts.slice(0, b.pos.part).reduce((s, p) => s + (p.durat
 function render() {
   $$('.tabbar [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === curTab));
   $('#page-t').textContent = ({ books: 'Книги', vocab: 'Словарь', cards: 'Карточки' })[curTab];
+  renderMini();
   $('#add-btn').hidden = curTab === 'cards';
   $('#add-btn').setAttribute('aria-label', curTab === 'vocab' ? 'Добавить слово' : 'Добавить книгу');
   counters();
@@ -1864,7 +1868,7 @@ function cardForm(v) {
 let fsrsLib = null, fsrsInst = null;
 async function fsrsReady() {
   if (fsrsInst) return true;
-  try { fsrsLib = await import('./vendor/ts-fsrs.mjs'); fsrsInst = fsrsLib.fsrs(fsrsLib.generatorParameters({ enable_fuzz: true })); return true; }
+  try { fsrsLib = await import('./vendor/ts-fsrs.mjs'); fsrsInst = fsrsLib.fsrs(fsrsLib.generatorParameters({ enable_fuzz: true, learning_steps: ['10m'], relearning_steps: ['10m'] })); return true; }
   catch { return false; }
 }
 const RATING = () => [fsrsLib.Rating.Again, fsrsLib.Rating.Hard, fsrsLib.Rating.Good, fsrsLib.Rating.Easy];
@@ -1901,10 +1905,13 @@ function taskTypes(v) {
   if (v.translation_ru) t.push('recall');
   return t;
 }
+const CMODES = { quick: 'Быстро', write: 'Вписать', listen: 'На слух' };
+const cardMode = () => CMODES[lsGet('et-cmode')] ? lsGet('et-cmode') : 'quick';
 function pickTask(v) {
-  const t = taskTypes(v), reps = v.fsrs?.reps || 0;
-  if (!reps) return 'rec';
-  return t[reps % t.length];
+  const t = taskTypes(v), m = cardMode();
+  if (m === 'listen' && t.includes('listen')) return 'listen';
+  if (m === 'quick') return 'rec';
+  return t.includes('cloze') ? 'cloze' : t.includes('recall') ? 'recall' : 'rec';
 }
 const normAns = x => String(x || '').toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
 function editDist(a, b) {
@@ -1938,7 +1945,7 @@ function showCard() {
   const playSent = () => { if (!playClip(v.partKey, v.sentStart ?? v.wordStart - 2, v.sentEnd ?? v.wordEnd + 2)) speak(v.sentence || v.word); };
   const sayWord = () => { if (!playClip(v.partKey, v.wordStart, v.wordEnd)) speak(v.word); };
   const typed = s.task !== 'rec';
-  const label = { rec: 'Вспомните перевод', recall: 'Как это по-английски?', cloze: 'Какое слово пропущено?', listen: 'Послушайте и впишите пропущенное слово' }[s.task];
+  const label = { rec: 'Вспомните перевод и откройте ответ', recall: 'Впишите это слово по-английски', cloze: 'Впишите пропущенное слово', listen: 'Послушайте фразу и впишите пропущенное слово' }[s.task];
   let front = '';
   if (s.task === 'rec') front = `<div class="word">${esc(v.word)} <button class="ibtn" id="c-say" aria-label="Произнести">${I.speaker}</button></div>${v.sentence ? `<div class="sent">«${esc(v.sentence)}»</div>` : ''}`;
   if (s.task === 'recall') front = `<div class="tr">${esc(v.translation_ru)}</div>${v.meaning_en ? `<div class="lk-mean">${esc(v.meaning_en)}</div>` : ''}`;
@@ -1954,10 +1961,12 @@ function showCard() {
   const rec = s.open ? fsrsInst.repeat(cardOf(v), new Date()) : null;
   const sugg = s.answer ? ({ ok: 2, almost: 1, no: 0 })[s.answer.ok] : -1;
   const names = ['Не помню', 'Трудно', 'Помню', 'Легко'];
-  m.innerHTML = `<div class="card"><div class="prog num">${s.idx + 1} из ${s.total} · ${label}</div>${front}${back}
+  const modeBar = `<div class="seg cmode" role="group" aria-label="Режим повторения">${Object.entries(CMODES).map(([k, n]) => `<button data-cm="${k}" aria-pressed="${k === cardMode()}">${n}</button>`).join('')}</div>`;
+  m.innerHTML = `${modeBar}<div class="card"><div class="prog num">${s.idx + 1} из ${s.total}</div><div class="c-ask">${s.open ? 'Ответ' : label}</div>${front}${back}
     ${!s.open && typed ? `<form class="ask card-ask" id="c-form"><input id="c-in" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="ваш ответ" aria-label="Ваш ответ"><button class="btn primary">Проверить</button></form><button class="lnk" id="c-dunno">Не знаю, показать</button>` : ''}</div>
     ${s.open ? `<div class="card-acts four">${RATING().map((r, k) => `<button class="btn g${k}${k === sugg ? ' sugg' : ''}" data-r="${k}"><span>${names[k]}</span><small class="num">${fmtIvl(rec[r].card.due - Date.now())}</small></button>`).join('')}</div>`
       : !typed ? `<div class="card-acts one"><button class="btn primary" id="c-open">Показать перевод</button></div>` : ''}`;
+  $$('[data-cm]').forEach(b => b.onclick = () => { if (b.dataset.cm === cardMode()) return; lsSet('et-cmode', b.dataset.cm); s.task = null; s.open = false; s.answer = null; s.played = false; showCard(); });
   $('#c-say')?.addEventListener('click', sayWord);
   $('#c-play')?.addEventListener('click', playSent);
   if (s.task === 'listen' && !s.open && !s.played) { s.played = true; setTimeout(playSent, 250); }
@@ -2345,7 +2354,7 @@ function goalSheet() {
 /* ---------- mini player ---------- */
 function renderMini() {
   const el = $('#mini');
-  const show = !!cur && !$('#reader').classList.contains('open');
+  const show = !!cur && !$('#reader').classList.contains('open') && curTab !== 'cards';
   document.body.classList.toggle('has-mini', !!cur);
   if (!show) { el.hidden = true; return; }
   el.hidden = false;

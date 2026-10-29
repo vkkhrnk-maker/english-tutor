@@ -1764,6 +1764,17 @@ function cacheSoon() {
   clearTimeout(cacheT);
   cacheT = setTimeout(() => { const ks = Object.keys(lookCache); if (ks.length > 3000) for (const k of ks.slice(0, ks.length - 3000)) delete lookCache[k]; putMeta('cache', lookCache); }, 800);
 }
+// ключ проверяем бесплатным запросом списка моделей, а не по первым буквам: форматы ключей меняются.
+// 'ok' — сервис принял ключ, 'bad' — отказал, 'unknown' — проверить не вышло (нет сети)
+async function testKey(pv, key) {
+  try {
+    const r = pv === 'gemini'
+      ? await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { headers: { 'x-goog-api-key': key } })
+      : await fetch('https://api.anthropic.com/v1/models?limit=1', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
+    if (r.ok) return 'ok';
+    return [400, 401, 403].includes(r.status) ? 'bad' : 'unknown';
+  } catch { return 'unknown'; }
+}
 function keySheet(pv = aiProvider()) {
   const isG = pv === 'gemini', store = isG ? KEY_GEMINI : KEY_CLAUDE, has = !!lsGet(store);
   openSheet(`<h3>ИИ для разбора слов</h3>
@@ -1771,19 +1782,28 @@ function keySheet(pv = aiProvider()) {
     <div class="seg ai-seg" role="group" aria-label="Сервис"><button data-pv="gemini" aria-pressed="${isG}">Gemini · бесплатно</button><button data-pv="claude" aria-pressed="${!isG}">Claude</button></div>
     ${isG ? '<p>Ключ выдают бесплатно в <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. На бесплатном тарифе Google может использовать запросы для улучшения своих продуктов.</p>'
       : '<p>Оплата по факту использования с аккаунта Anthropic, разбор слова стоит доли копейки (модель Haiku). Ключ создаётся на <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>'}
-    <div class="field"><label for="k-in">Ключ API ${AI_NAMES[pv]}</label><input id="k-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isG ? 'AIza…' : 'sk-ant-…'}" value="${has ? '••••••••' : ''}"></div>
+    <div class="field"><label for="k-in">Ключ API ${AI_NAMES[pv]}</label><input id="k-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isG ? 'Ключ из Google AI Studio' : 'sk-ant-…'}" value="${has ? '••••••••' : ''}"></div>
     <div class="acts">${has ? '<button class="btn ghost" data-a="del">Отключить</button>' : '<button class="btn ghost" data-a="no">Отмена</button>'}<button class="btn primary" data-a="ok">Сохранить</button></div>`, el => {
     el.querySelectorAll('[data-pv]').forEach(x => x.onclick = () => { if (x.dataset.pv !== pv) keySheet(x.dataset.pv); });
     const inp = el.querySelector('#k-in');
     inp.onfocus = () => { if (inp.value === '••••••••') inp.value = ''; };
     el.querySelector('[data-a=no]')?.addEventListener('click', () => closeSheet());
     el.querySelector('[data-a=del]')?.addEventListener('click', () => { try { localStorage.removeItem(store); } catch {} if (!isG) claudeP = null; closeSheet(); toast(`${AI_NAMES[pv]} отключён, работает словарь`); });
-    el.querySelector('[data-a=ok]').onclick = () => {
-      const v = inp.value.trim();
-      if (v === '••••••••' || (!v && has)) { lsSet('et-ai', pv); closeSheet(); return; }
-      if (isG ? !/^AIza/.test(v) : !/^sk-ant-/.test(v)) { toast(isG ? 'Ключ Gemini начинается с AIza' : 'Ключ Claude начинается с sk-ant-'); return; }
+    const okBtn = el.querySelector('[data-a=ok]');
+    okBtn.onclick = async () => {
+      const raw = inp.value.trim();
+      if (raw === '••••••••' || (!raw && has)) { lsSet('et-ai', pv); closeSheet(); return; }
+      const v = raw.replace(/\s+/g, '').replace(/^["'«»“”]+|["'«»“”]+$/g, '');   // ключ часто копируется с пробелом или в кавычках
+      if (v.length < 20) { toast('Ключ слишком короткий. Скопируйте его целиком'); return; }
+      if (isG && /^sk-ant-/.test(v)) { toast('Это ключ Claude. Переключитесь сверху на Claude'); return; }
+      if (!isG && /^AIza/.test(v)) { toast('Это ключ Gemini. Переключитесь сверху на Gemini'); return; }
+      okBtn.disabled = true; okBtn.textContent = 'Проверяю ключ…';
+      const res = await testKey(pv, v);
+      okBtn.disabled = false; okBtn.textContent = 'Сохранить';
+      if (res === 'bad') { toast(isG ? 'Gemini не принял ключ. Скопируйте его заново в Google AI Studio: кнопка «Copy» рядом с ключом' : 'Claude не принял ключ. Проверьте его на console.anthropic.com', 4500); return; }
       lsSet(store, v); lsSet('et-ai', pv); if (!isG) claudeP = null;
-      closeSheet(); toast(`${AI_NAMES[pv]} подключён`);
+      closeSheet();
+      toast(res === 'ok' ? `${AI_NAMES[pv]} подключён` : 'Ключ сохранён, но проверить его не вышло: нет связи. Если разбор не пойдёт, введите ключ заново', res === 'ok' ? 2600 : 4500);
     };
   });
 }

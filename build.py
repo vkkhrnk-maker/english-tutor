@@ -21,8 +21,8 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#E8F0F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1A2226" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -37,14 +37,14 @@ HEAD = """<!doctype html>
 
 TAIL = """
 <script>
-// цвет системной строки следует выбранной теме
+// цвет системной строки следует теме, а в «Слушать» — книге
 (() => {
   const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
   const sync = () => {
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--cover').trim();
-    if (bg) metas.forEach(m => { m.removeAttribute('media'); m.content = bg; });
+    const css = getComputedStyle(document.documentElement), color = css.getPropertyValue('--bar').trim() || css.getPropertyValue('--bg').trim();
+    if (color && color !== metas[0].content) metas.forEach(m => { m.removeAttribute('media'); m.content = color; });
   };
-  new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'style']});
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', sync);
   sync();
 })();

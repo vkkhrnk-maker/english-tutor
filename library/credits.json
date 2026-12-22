@@ -1,26 +1,30 @@
 {
  "magi": {
-  "file": "FourMillion16.png",
-  "artist": "O. Henry",
+  "file": "The Gibson Book, vol. 2 (1906), «Here it is Christmas, and they began saying good-bye in August»",
+  "artist": "Charles Dana Gibson",
   "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:FourMillion16.png"
+  "url": "https://archive.org/details/gibsonbookcollec02gibs",
+  "changes": "раскрашено в два тона"
  },
  "wilde": {
   "file": "Plate 1 of The Happy Prince and Other Tales (1888).png",
   "artist": "Crane, Walter, 1845-1915",
   "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Plate_1_of_The_Happy_Prince_and_Other_Tales_(1888).png"
+  "url": "https://commons.wikimedia.org/wiki/File:Plate_1_of_The_Happy_Prince_and_Other_Tales_(1888).png",
+  "changes": "раскрашено в два тона"
  },
  "alice": {
   "file": "Alice-white-rabbit.jpg",
   "artist": "Sir John Tenniel",
   "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Alice-white-rabbit.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Alice-white-rabbit.jpg",
+  "changes": "раскрашено в два тона"
  },
  "holmes": {
   "file": "A Scandal in Bohemia.jpg",
   "artist": "Sidney Paget (1860 - 1908)",
   "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:A_Scandal_in_Bohemia.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:A_Scandal_in_Bohemia.jpg",
+  "changes": "раскрашено в два тона, пустой угол рисунка дописан"
  }
 }

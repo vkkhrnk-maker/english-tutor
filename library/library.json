@@ -10,6 +10,8 @@
    "first": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies.",
    "source": "https://archive.org/details/giftofmagi",
    "cover": "library/magi/cover.jpg",
+   "was": 106903,
+   "tone": ["#36A06A", "#0F6B4E", "#6FA83C", "#CFF7D6"],
    "parts": [
     {
      "name": "Рассказ",
@@ -30,6 +32,8 @@
    "first": "High above the city, on a tall column, stood the statue of the Happy Prince.",
    "source": "https://archive.org/details/thehappyprinceandothertales_1411_librivox",
    "cover": "library/wilde/cover.jpg",
+   "was": 225504,
+   "tone": ["#E06E61", "#91297A", "#C2457E", "#FFDFA6"],
    "parts": [
     {
      "name": "The Happy Prince",
@@ -78,6 +82,8 @@
    "first": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do…",
    "source": "https://archive.org/details/alices_adventures_1003",
    "cover": "library/alice/cover.jpg",
+   "was": 230226,
+   "tone": ["#4E89DF", "#3D43BF", "#5B66DD", "#C4E2FF"],
    "parts": [
     {
      "name": "Down the Rabbit Hole",
@@ -175,6 +181,8 @@
    "first": "To Sherlock Holmes she is always the woman.",
    "source": "https://archive.org/details/adventures_sherlock_holmes_rg_librivox",
    "cover": "library/holmes/cover.jpg",
+   "was": 191652,
+   "tone": ["#DB5558", "#9C1F41", "#E2664A", "#FFD3A1"],
    "parts": [
     {
      "name": "Часть 1",

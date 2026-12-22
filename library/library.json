@@ -7,6 +7,7 @@
    "reader": "Betsie Bush",
    "level": "Лёгкий",
    "about": "Короткий рождественский рассказ о молодой паре, у которой нет денег на подарки. Простой язык и знаменитая концовка: хорошее начало.",
+   "first": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies.",
    "source": "https://archive.org/details/giftofmagi",
    "cover": "library/magi/cover.jpg",
    "parts": [
@@ -26,6 +27,7 @@
    "reader": "LibriVox",
    "level": "Лёгкий",
    "about": "Пять сказок Оскара Уайльда: «Счастливый принц», «Соловей и роза», «Великан-эгоист» и другие. Короткие истории, красивый и понятный язык.",
+   "first": "High above the city, on a tall column, stood the statue of the Happy Prince.",
    "source": "https://archive.org/details/thehappyprinceandothertales_1411_librivox",
    "cover": "library/wilde/cover.jpg",
    "parts": [
@@ -73,6 +75,7 @@
    "reader": "Kara Shallenberg",
    "level": "Средний",
    "about": "«Алиса в Стране чудес» целиком, 12 глав. Игра слов и необычные обороты, зато главы короткие и сюжет известен заранее.",
+   "first": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do…",
    "source": "https://archive.org/details/alices_adventures_1003",
    "cover": "library/alice/cover.jpg",
    "parts": [
@@ -169,6 +172,7 @@
    "reader": "Ruth Golding",
    "level": "Выше среднего",
    "about": "Первый рассказ о Шерлоке Холмсе из сборника «Приключения Шерлока Холмса»: Ирен Адлер и король Богемии. Британское чтение, викторианский язык.",
+   "first": "To Sherlock Holmes she is always the woman.",
    "source": "https://archive.org/details/adventures_sherlock_holmes_rg_librivox",
    "cover": "library/holmes/cover.jpg",
    "parts": [

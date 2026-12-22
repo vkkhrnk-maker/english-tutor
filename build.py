@@ -21,18 +21,17 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E8F0F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A2226" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="English Tutor">
 <style>
-:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{color-scheme:light}
 </style>
 """
 
@@ -42,7 +41,7 @@ TAIL = """
 (() => {
   const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
   const sync = () => {
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--cover').trim();
     if (bg) metas.forEach(m => { m.removeAttribute('media'); m.content = bg; });
   };
   new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});

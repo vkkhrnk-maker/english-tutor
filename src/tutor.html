@@ -118,7 +118,7 @@ p a,.facts a{color:var(--teal);font-weight:600;text-decoration:underline;text-de
 .caps:has(.off){padding:0 .5px}
 .top-t{position:absolute;left:50%;top:calc(var(--st) + 8px);height:44px;padding:0 16px;font-size:17px;font-weight:600;letter-spacing:-.01em;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .16s,transform .24s var(--out),visibility 0s .16s}
 .top.up .top-t{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .3s var(--out),visibility 0s}
-.lt{flex:none;padding:calc(var(--st) + 8px) 124px 4px max(20px,var(--sl));font-size:34px;line-height:44px;font-weight:700;letter-spacing:-.022em;transform-origin:0 50%}
+.lt{flex:none;padding:calc(var(--st) + 8px) 124px 4px max(20px,var(--sl),50% - 340px);font-size:34px;line-height:44px;font-weight:700;letter-spacing:-.022em;transform-origin:0 50%}
 main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:0 0 24px 24px;scrollbar-width:none}
 #view{flex:1 0 auto;display:flex;flex-direction:column}
 main.fit{overflow:hidden}
@@ -1724,10 +1724,10 @@ function setMode(m) {
 /* the dock: a line of "words" that fills up with the marker */
 const RHYTHM = [3, 6, 2, 5, 8, 3, 4, 7, 2, 6, 4, 3, 7, 5, 2, 6, 3, 8, 4, 5, 3, 6], BEATS = RHYTHM.reduce((a, b) => a + b);
 function drawLine() {
-  const d = partDur() || 1, out = []; let c = 0, prev = 0;
+  const d = partDur() || 1, out = [], known = tr?.segs[tr.segs.length - 1]?.e || 0; let c = 0, prev = 0;   // a text still being recognised ends early
   RHYTHM.forEach((r, k) => {
     c += r; let t = d * c / BEATS;
-    if (tr && k < RHYTHM.length - 1) t = tr.segs[tr.words[Math.max(0, findWord(t))]?.seg]?.e ?? t;   // cut where a phrase ends
+    if (t < known && k < RHYTHM.length - 1) t = tr.segs[tr.words[Math.max(0, findWord(t))]?.seg]?.e ?? t;   // cut where a phrase ends
     if (k === RHYTHM.length - 1) t = d;
     if (t - prev > d * .012) { out.push([prev, t]); prev = t; }
   });
@@ -2808,8 +2808,8 @@ let wakeLock = null;
 async function startTranscription(b, parts, quiet) {
   if (trJob) { toast('Расшифровка уже идёт'); return; }
   trJob = { bookId: b.id, queue: parts.slice(), part: parts[0], done: 0, total: 0, speed: 0, stop: false };
+  if (readerOpen() && cur === b && !tr) renderReader(true); else renderTrStatus();
   try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
-  renderTrStatus();
   let failed = '';
   try {
     for (const i of parts) {

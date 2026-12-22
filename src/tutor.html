@@ -36,7 +36,7 @@
 /* на цвете книги всё белое, а своё — светлый оттенок этого цвета */
 .tone,.song .rd-top,.song .rd-page,.song .rd-dock{
   --ink:#FFFFFF; --ink-2:rgba(255,255,255,.9); --ink-3:rgba(255,255,255,.8); --line:rgba(255,255,255,.2); --fill:rgba(255,255,255,.16); --fill-2:rgba(255,255,255,.28);
-  --key:#FFFFFF; --on-key:var(--t2); --acc:var(--t4); --acc-g:var(--t4); --on-acc:var(--t2); --acc-soft:rgba(255,255,255,.2); --red:#FFD9D4;
+  --key:#FFFFFF; --on-key:var(--t2); --acc:var(--t4); --acc-g:var(--t4); --on-acc:var(--t2); --acc-soft:rgba(255,255,255,.2); --red:#FFD9D4; --no:#FFC27D;
   --glass:rgba(0,0,0,.17); --glass-on:rgba(255,255,255,.18); --rim:inset 0 0 0 .5px rgba(255,255,255,.16); --seg-on:rgba(255,255,255,.2);
   color:var(--ink);
 }
@@ -65,7 +65,7 @@ time,output,.c-prog,.bars{font-variant-numeric:tabular-nums}
 @keyframes drift{50%{transform:translate(34%,22%) scale(1.12)}to{transform:translate(58%,-6%) scale(.92)}}
 @keyframes drift-2{50%{transform:translate(-40%,-16%) scale(.9)}to{transform:translate(-62%,18%) scale(1.15)}}
 @keyframes drift-3{50%{transform:translate(26%,-18%) scale(1.1)}to{transform:translate(48%,-34%) scale(.94)}}
-.lyr{--wait:rgba(255,255,255,.72);--next:rgba(255,255,255,.8)}
+.lyr{--wait:rgba(255,255,255,.8);--next:rgba(255,255,255,.87)}
 .song .tx-in{--wait:rgba(255,255,255,.64);--next:rgba(255,255,255,.7)}
 .lyr .w,.song .w{color:var(--wait);transition:color .4s}
 .lyr .on .w,.song .on .w{color:var(--next)}
@@ -271,7 +271,8 @@ button.row:active{opacity:.55}
 .box{padding:18px 20px 20px;border-radius:var(--box);background:var(--cell)}
 .box b{display:block;font-size:20px;line-height:1.22;letter-spacing:-.018em;font-weight:700;text-wrap:balance}
 .sh-view .box p{text-wrap:pretty;padding:0;margin:6px 0 16px}
-.box .btn{width:100%;font-variant-numeric:tabular-nums}
+.box .btn{width:100%;padding:0 12px;font-size:min(17px,4.9vw);font-variant-numeric:tabular-nums}
+.box>p:last-child{margin-bottom:0}
 .sh-view .cap{text-wrap:pretty;margin:10px 0 20px;padding:0 20px;font-size:14px;line-height:1.4}
 .sub{font-size:15px;font-weight:600;color:var(--ink-2);margin:22px 6px 8px}
 .sub:first-child{margin-top:2px}
@@ -282,6 +283,9 @@ button.row:active{opacity:.55}
 .opt+.opt::before{content:"";position:absolute;top:0;left:16px;right:16px;height:.5px;background:var(--line)}
 .opt:not(.st):active{background:var(--fill-2)}
 #cp-sw:not(:empty)+.opt{margin-top:16px}
+.ex-r b{margin-left:auto;font-weight:600}
+.ex-r .v{margin:0;text-decoration:line-through;text-decoration-thickness:1px}
+.box .track{margin:2px 0 4px}
 .opt.bk-r .cov{width:46px;border-radius:10px}
 .opt.bk-r .ph{font-size:20px}
 .opt.bk-r>span:nth-child(2){flex:1;min-width:0}
@@ -375,7 +379,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .w{white-space:nowrap;cursor:pointer;border-radius:.24em;-webkit-tap-highlight-color:transparent}
 .w.new{text-decoration:underline dotted currentColor;text-underline-offset:.24em;text-decoration-thickness:1.5px}
 .song .tx-in{font:700 calc(var(--fs,19px)*1.36)/1.24 var(--ui);letter-spacing:-.022em}
-.song .sg{display:block;margin-bottom:.74em;transform:scale(.97);transform-origin:0 50%;transition:transform .5s var(--out)}
+.song .sg{display:block;margin-bottom:.74em;transform:scale(.97);transform-origin:0 50%;transition:transform .5s var(--out),opacity .4s}
 .song .sg.on{transform:none}
 .song .para{margin-bottom:1.3em}
 .free .tx-in{--wait:rgba(255,255,255,.9)}
@@ -387,6 +391,14 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .reading .para:not(.ch){margin:0;text-indent:1.4em}
 .reading :is(.tx-h,.ch)+.para{text-indent:0}
 .reading .tx-h+.para.ch{margin:0 0 .5em;font-size:1em;color:var(--ink-2)}
+.reading .para.ch.ttl{margin:0 0 1.1em;font-size:1.8em;line-height:1.12;font-weight:700;letter-spacing:-.018em;color:var(--ink);text-wrap:balance}
+.reading .para.ch:has(+.ch){margin:0 0 .35em;font-size:1em;color:var(--ink-2)}
+.reading .para.vox{margin:0 0 1.7em;font:400 14px/1.45 var(--ui);color:var(--ink-2)}
+.reading .para:not(.ch)+.vox{margin-top:1.7em}
+.reading .para.vox,.reading .para.vs,.reading .vox+.para{text-indent:0}
+.reading .para.vs{margin:.9em 0 .9em 1.4em}
+.reading .vs .sg{display:block;padding-left:1.4em;text-indent:-1.4em}
+.reading .it{font-style:italic}
 /* свои слова чуть окрашены. Перевод стоит под фразой отдельной строкой, как в текстах песен, и загорается вместе со словом */
 .reading .w.learning{color:var(--acc)}
 :is(.song,.demo) .w.learning{--sung:var(--t4);--next:color-mix(in srgb,var(--t4) 74%,transparent);color:var(--next)}
@@ -451,7 +463,16 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .ctl .play{width:72px;height:72px;background:none;color:var(--ink)}
 .ctl .play:active{background:var(--fill)}
 .ctl .pp{width:46px}
-.ctl #r-again svg{width:25px;height:25px}
+.ctl #r-again{position:relative;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:background .3s,color .2s,transform .2s var(--out)}
+.ctl #r-again svg{width:25px;height:25px;transition:width .3s var(--out),height .3s var(--out)}
+.ctl #r-again b{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:-.02em;pointer-events:none}
+/* удержание наполняет кольцо, включённый повтор показывает номер круга */
+.ctl #r-again .hr{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;transform:rotate(-90deg);opacity:0;pointer-events:none;transition:opacity .16s}
+.ctl #r-again.hold .hr{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .36s linear .08s,opacity .1s .08s}
+.ctl #r-again.on{background:var(--key);color:var(--on-key)}
+.ctl #r-again.on svg:first-child{width:35px;height:35px}
+.loop .sg{opacity:.8}
+.loop .sg.on{opacity:1}
 .spd{font-weight:600;font-size:17px}
 .drill{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--glide)}
 .drill.on{grid-template-rows:1fr}
@@ -463,6 +484,22 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .dr-h small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
 .dr-h .lnk{min-height:44px;margin:-6px -4px -6px 0;padding:0 4px;font-size:15px}
 .dr-b{display:flex;gap:7px;margin-top:8px}
+.dr-s{margin-top:8px}
+/* что разобрал телефон: непонятые слова теплеют прямо во фразе, под ними слово и то, что послышалось */
+.dr-w{display:flex;gap:6px;margin:8px -10px 0;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.dr-w::-webkit-scrollbar{display:none}
+.dr-w button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border-radius:var(--pill);background:var(--fill);font-size:16px;font-weight:600;transition:background .18s,transform .2s var(--out)}
+.dr-w button:active{transform:scale(.96)}
+.dr-w button.on{background:var(--fill-2)}
+.dr-w svg{width:18px;height:18px;flex:none}
+.dr-w button.on svg path:last-child{animation:wave .7s ease-in-out infinite}
+.dr-w s{font-weight:400;color:var(--ink-2);text-decoration-thickness:1px}
+.dr-w b{color:var(--no)}
+.dr-w .chk{flex:1;padding:6px 16px;min-height:54px;text-align:left}
+.dr-w .chk small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
+.song .w.lost{--sung:var(--no);--next:var(--no);color:var(--no)!important}
+.told .w.got{animation:got .7s var(--out) calc(var(--k)*45ms) backwards}
+@keyframes got{0%{opacity:.3}45%{opacity:1;text-shadow:0 0 .6em rgba(255,255,255,.75)}100%{text-shadow:0 0 .6em rgba(255,255,255,0)}}
 .dr-in>.track{margin:10px 8px 6px}
 .dr-b .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px}
 .dr-b .btn.sm{flex:0 0 48px}
@@ -514,6 +551,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .btn.saved{background:var(--acc-soft);color:var(--acc)}
 .btn.saved .ck path{stroke-dashoffset:0;transition:stroke-dashoffset .34s .08s var(--out)}
 .btn:not(.saved)>.ck{display:none}
+.btn.saved:disabled{opacity:1}
 .cta b{display:block;font-size:17px;font-weight:600;line-height:1.25}
 .cta span{display:block;margin-top:4px;font-size:15px;color:color-mix(in srgb,var(--ink-2) 68%,var(--ink));text-wrap:pretty}
 .cta .lnk{margin:2px 0 -10px}
@@ -625,6 +663,32 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .sr button{position:relative;display:flex;gap:14px;align-items:center;width:100%;min-height:54px;padding:9px 16px;transition:background .15s}
 .sr button+button::before{content:"";position:absolute;top:0;left:16px;right:16px;height:.5px;background:var(--line)}
 .sr button:active{background:var(--fill-2)}
+/* новые слова: слово, под ним перевод, справа закладка; касание открывает предложение из книги */
+.nw{display:grid;border-radius:var(--box);overflow:hidden;background:var(--cell)}
+.nw:empty{display:none}
+.nw>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;overflow:hidden}
+.nw>div+div::before{content:"";position:absolute;top:0;left:16px;right:16px;height:.5px;background:var(--line)}
+.nw .w1{min-height:66px;padding:10px 4px 10px 16px;text-align:left;transition:opacity .15s}
+.nw .w1:active{opacity:.5}
+.nw b{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.016em}
+.nw b svg{width:17px;height:17px;flex:none;color:var(--ink-3)}
+.nw b.on svg{color:var(--acc)}
+.nw b.on svg path:last-child{animation:wave .7s ease-in-out infinite}
+.nw small{display:block;margin-top:2px;font-size:15px;line-height:1.35;color:var(--ink-2)}
+.nw small .wbars{display:block;width:42%;height:11px;margin:5px 0 4px}
+.nw .bm{position:relative;width:56px;height:56px;color:var(--acc)}
+.nw .bm:disabled{opacity:.35}
+.nw .bm svg{grid-area:1/1}
+.nw .bm svg:last-child{clip-path:inset(0 0 100% 0);transition:clip-path .34s var(--out)}
+.nw .bm[aria-pressed=true] svg:last-child{clip-path:inset(0)}
+.nw .ex{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--glide)}
+.nw .open .ex{grid-template-rows:1fr}
+.nw .ex>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .32s}
+.nw .open .ex>div{visibility:visible}
+.nw .ex p{margin:0;padding:0 16px;font:400 17px/1.45 var(--book);color:var(--ink)}
+.nw mark{background:none;color:var(--acc);font-weight:600}
+.nw .ex .lnk{min-height:44px;padding:0 16px;font-size:15px}
+.acts.stick{--pb:max(20px,calc(var(--sb) + 4px));position:sticky;bottom:calc(-1*var(--pb));z-index:2;margin:0 -16px calc(-1*var(--pb));padding:28px 16px var(--pb);background:linear-gradient(transparent,var(--sheet) 28px)}
 .sr .en{flex:1;min-width:0;line-height:1.32}
 .sr [data-seg] .en{font-size:16px}
 .sr .n .ring{width:32px}
@@ -654,7 +718,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 ::view-transition-old(line),::view-transition-new(line){height:100%;width:auto;object-fit:contain;object-position:0 0}
 
 @media (min-width:700px){.hero-in{display:grid;grid-template-columns:minmax(0,280px) 1fr;column-gap:28px;align-content:center;padding:0 26px 22px 0}.hero-pic{grid-row:1/4;width:100%;height:100%;min-height:320px;margin:0 0 -22px;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}.hero-q{margin-top:26px}.demo .hero-in{display:flex;padding:30px 26px 22px}.demo .hero-q{margin-top:0}}
-@media (max-width:340px){.lt{font-size:30px}.rd-bar{gap:4px}.rd-bar .seg button{font-size:13.5px;padding:0 4px}.ctl .ib{width:46px}.c-acts:has([data-r]){gap:5px}.c-acts [data-r]{font-size:13px;letter-spacing:-.03em}.c-acts .btn small{font-size:12px}}
+@media (max-width:340px){.lt{font-size:30px}.rd-bar{gap:4px}.rd-bar .seg button{font-size:13.5px;padding:0 4px}.ctl .ib{width:46px}.ctl #r-again{height:46px}.dr-b .btn{flex:1 1 auto;padding:0 8px}.dr-b .btn.sm{flex:0 0 44px;padding:0}.c-acts:has([data-r]){gap:5px}.c-acts [data-r]{font-size:13px;letter-spacing:-.03em}.c-acts .btn small{font-size:12px}}
 @media (max-height:640px){.hero-pic{height:120px}.hero-q.lyr{height:calc(1.24em*4.6)}.c-prog{padding:9px 4px}.c-acts{padding:16px 0 0}.card{padding:18px 18px 16px}.ctl{margin-top:-2px}.ctl .play{width:62px;height:62px}.dk-t{min-height:48px}.dk-t .cov{width:38px}}
 @media (display-mode:standalone){:root:not([data-theme="dark"]) body:not(.rd-song)::before{display:block}}
 @media (display-mode:standalone) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{display:none!important}}
@@ -680,6 +744,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 <div class="drop-ov">Отпустите, чтобы добавить книгу</div>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="f-files" accept="audio/*,.mp3,.m4a,.m4b,.json,application/json" multiple hidden>
+<input type="file" id="f-text" hidden>
 <input type="file" id="f-copy" accept=".zip,application/zip" hidden>
 <input type="file" id="f-dir" webkitdirectory multiple hidden>
 <audio id="audio" preload="metadata"></audio>
@@ -712,6 +777,8 @@ const I = {
   book: ic('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', 24),
   chat: ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
   plus: ic('<path d="M12 5v14M5 12h14"/>', 26), check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20, 2.6, 'ck'),
+  mark: ic('<path d="M7.2 3.8h9.6a1.4 1.4 0 0 1 1.4 1.4v14.6L12 15.6l-6.2 4.2V5.2a1.4 1.4 0 0 1 1.4-1.4z"/>', 25),
+  markOn: solid('<path d="M7.2 2.7h9.6a2.5 2.5 0 0 1 2.5 2.5v14.6a1.1 1.1 0 0 1-1.72.91L12 16.93l-5.58 3.78a1.1 1.1 0 0 1-1.72-.91V5.2a2.5 2.5 0 0 1 2.5-2.5z"/>', 25),
   mic: ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
   search: ic('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
   files: ic('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
@@ -775,7 +842,9 @@ const cleanTok = w => String(w || '').toLowerCase().replace(/[‘’ʼ]/g, "'").
 const wordRe = (w, f = 'i') => new RegExp(`\\b(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, f);
 // the recogniser splits "eighty-seven" into "eighty" and "-seven": put such pieces back together
 const glued = w => /^(-[A-Za-z]|\.\d|\.[a-z]|['’]s\b)/.test(w);
-const joinWords = ws => ws.reduce((s, w) => s + (s && !glued(w) ? ' ' : '') + w, '');
+// no space before such a piece, and none after a dash that stands close to its word: "farm-yard—while"
+const gapOf = (prev, w) => glued(w) || /\S—$/.test(prev) ? '' : ' ';
+const joinWords = ws => ws.reduce((s, w) => s + (s && gapOf(s, w)) + w, '');
 const pct = p => (clamp(p || 0, 0, 1) * 100).toFixed(1);
 const bar = p => `<i class="track" style="--p:${pct(p)}%" aria-hidden="true"><i></i></i>`;
 // a circle of this radius is exactly 100 long, so the dash is the per cent
@@ -1022,7 +1091,7 @@ function openSheet(title, html, bind, o = {}) {
 }
 function closeSheet(now) {
   const L = sheetL; if (!L) return;
-  sheetL = null; L.w.id = ''; L.w.style.pointerEvents = 'none'; L.onClose?.('close');
+  sheetL = null; L.w.id = ''; L.w.style.pointerEvents = 'none'; L.onClose?.('close'); if (trWait) setTimeout(catchUp, 300);
   dropLayer(L);
   if (now) return L.w.remove();
   const h = L.box.offsetHeight + 16, wide = innerWidth >= 600 && !L.dy, ms = L.dy ? clamp((h - L.dy) / Math.max(L.v, 1.2), 130, 280) : 230, scrim = L.w.firstElementChild;
@@ -1168,7 +1237,7 @@ const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slic
 const mbs = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0).replace('.', ',');
 // what is being added right now: { id, title, got, total, at: 'lib' | 'own' | 'more', libId }. The row of that book on the shelf shows it
 let importing = null, impRaf = 0;
-const impText = () => `${mbs(importing.got)} из ${mbs(importing.total)} МБ`;
+const impText = () => `${mbs(importing.got)} из ${mbs(importing.total)}\u00a0МБ`;
 const impP = () => importing.got / (importing.total || 1);
 const impHTML = () => `<b>${esc(importing.title)}</b><small>${impText()}. Не закрывайте приложение</small>${bar(impP())}`;
 function drawImport() {
@@ -1186,7 +1255,8 @@ async function importFiles(files, folderName) {
   const copy = files.find(f => /\.zip$/i.test(f.name)); if (copy) return openCopy(copy);
   const audios = files.filter(isAudio);
   const jsons = files.filter(f => /\.json$/i.test(f.name));
-  if (!audios.length) { toast('Нужны аудиофайлы книги, а рядом файлы расшифровки .json', 4000); return; }
+  const text = files.find(f => TEXT_RE.test(f.name));
+  if (!audios.length) { if (text && readerOpen() && cur) return exactBook(cur, text); toast('Нужны аудиофайлы книги. Рядом могут лежать расшифровки .json и сама книга в epub, fb2 или txt', 5000); return; }
   audios.sort((a, b) => nat(a.webkitRelativePath || a.name, b.webkitRelativePath || b.name));
   const names = audios.map(f => stripExt(f.name)), id = newId('b');
   importing = { got: 0, total: 1, id, title: folderName || names[0], at: 'own' };   // taken before the first await, so a second drop waits
@@ -1215,6 +1285,7 @@ async function importFiles(files, folderName) {
       if (i === 0 || (i + 1) % 5 === 0) { await putBook(book); if (!books.includes(book)) books.push(book); }
     }
     delete book.importing;
+    if (text) try { const blocks = await readBookText(text); await putFile(id + ':txt', blocks); book.txt = true; for (const p of book.parts) if (p.tr) { const c = await getFile(p.tr), s = await sharpen(book, p, c); if (s !== c) await putFile(p.tr, s); } } catch {}
     await putBook(book);
     if (!books.includes(book)) books.push(book);
     const n = book.parts.length, withTr = book.parts.filter(p => p.tr).length;
@@ -1235,6 +1306,7 @@ async function loadCatalog() {
     const c = libOf(b); if (!c?.tone || !b.cover || b.cover.size !== c.was) continue;
     try { b.cover = await fetchBlob(c.cover); b.tone = c.tone; dropCover(b); await putBook(b); } catch {}
   }
+  freshTexts();
 }
 async function fetchBlob(url, onBytes) {
   const r = await fetch(url); if (!r.ok) throw new Error(url);
@@ -1249,7 +1321,7 @@ const libDur = c => c.parts.reduce((s, p) => s + (p.duration || 0), 0);
 const libReader = c => c.reader === 'LibriVox' ? 'команда LibriVox' : c.reader;
 function libSheet(c) {
   const have = books.find(b => b.libId === c.id), busy = importing?.libId === c.id;
-  const btn = have && !busy ? '<button class="btn primary" data-a="open">Открыть</button>' : `<button class="btn primary" data-a="add"${busy ? ' disabled' : ''}>${busy ? 'Скачивается' : `Скачать, ${mbs(libSize(c.parts))} МБ`}</button>`;
+  const btn = have && !busy ? '<button class="btn primary" data-a="open">Открыть</button>' : `<button class="btn primary" data-a="add"${busy ? ' disabled' : ''}>${busy ? 'Скачивается' : `Скачать, ${mbs(libSize(c.parts))}\u00a0МБ`}</button>`;
   openSheet(c.title, `<div class="lib-top tone" style="${c.tone ? toneCSS(c.tone) : ''}"><span class="cov"><img src="${c.cover}" alt=""></span><b>${esc(c.title)}</b><span>${esc(c.author)}</span>${btn}</div>
     <div class="lib-q">${esc(c.first || c.title)}</div>
     <p>${esc(c.about)}</p>
@@ -1263,7 +1335,7 @@ async function libPart(b, p) {
   await putFile(key, await fetchBlob(p.audio, d => { importing.got += d; drawImport(); }));
   const c = await (await fetch(p.tr)).json();
   await putFile(key + ':tr', c);
-  b.parts.push({ name: p.name, key, tr: key + ':tr', duration: p.duration || c.d, words: c.s.reduce((n, sg) => n + sg[2].length, 0) });
+  b.parts.push({ name: p.name, key, tr: key + ':tr', duration: p.duration || c.d, words: c.s.reduce((n, sg) => n + sg[2].length, 0), v: p.v });
 }
 async function addFromLibrary(c, open) {
   const have = books.find(b => b.libId === c.id);
@@ -1302,7 +1374,7 @@ async function attachTranscripts(b, files) {
   let n = 0;
   for (const p of b.parts) {
     const jf = map.get(nameKey(p.name)); if (!jf) continue;
-    try { const c = compactTranscript(JSON.parse(await jf.text())); await putFile(p.key + ':tr', c); p.tr = p.key + ':tr'; p.trPartial = false; p.words = c.s.reduce((k, sg) => k + sg[2].length, 0); if (c.d) p.duration = c.d; n++; } catch {}
+    try { const c = await sharpen(b, p, compactTranscript(JSON.parse(await jf.text()))); await putFile(p.key + ':tr', c); p.tr = p.key + ':tr'; p.trPartial = false; p.words = c.s.reduce((k, sg) => k + sg[2].length, 0); if (c.d) p.duration = c.d; n++; } catch {}
   }
   await putBook(b);
   toast(n ? `Добавлено расшифровок: ${n}` : 'Имена файлов не совпали с частями книги', 3500);
@@ -1312,7 +1384,7 @@ async function attachTranscripts(b, files) {
 let pendingAttach = null;
 $('#f-files').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; const t = pendingAttach, s = pendingSound; pendingAttach = pendingSound = null; if (!fs.length) return; s ? attachSound(s, fs) : t ? attachTranscripts(t, fs) : importFiles(fs, ''); };
 $('#f-dir').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) importFiles(fs, (fs[0].webkitRelativePath || '').split('/')[0]); };
-const addSheet = () => openSheet('Своя книга', `<p>Выберите сразу все аудиофайлы книги. Если рядом есть расшифровка .json с тем же именем, она подхватится сама. Без неё текст можно получить прямо на телефоне.</p>
+const addSheet = () => openSheet('Своя книга', `<p>Выберите сразу все аудиофайлы книги. Текст можно получить прямо на телефоне. Если есть расшифровки .json или сама книга в epub, fb2, txt, выберите их вместе со звуком.</p>
   ${optHTML('files', 'files', 'Выбрать файлы')}${matchMedia('(pointer:fine)').matches ? optHTML('dir', 'folder', 'Выбрать папку') : ''}`, el => {
   el.querySelector('[data-a=files]').onclick = () => { pendingAttach = pendingSound = null; closeSheet(); $('#f-files').click(); };
   el.querySelector('[data-a=dir]')?.addEventListener('click', () => { closeSheet(); $('#f-dir').click(); });
@@ -1399,7 +1471,7 @@ function heroHTML(b) {
     <div class="hero-b"><button class="hero-t" id="h-open"><b>${esc(text ? b.title : authorOf(b) || 'Аудиокнига')}</b>${heroNote(b)}</button><button class="play${audio.paused ? '' : ' on'}" id="h-play" aria-label="${audio.paused ? 'Слушать' : 'Пауза'}">${PP}</button></div></div></section>`;
 }
 // the card shows the phrase being said and the next one; when a phrase is over the lines glide up
-const lineHTML = (si, cls) => { const g = tr.segs[si]; return g ? `<span class="sg${cls}"${cls === ' was' ? ' aria-hidden="true"' : ''}>${tr.words.slice(g.wi0, g.wi1).map((w, k) => `${k && !glued(w.w) ? ' ' : ''}<span class="w">${esc(w.w)}</span>`).join('')}</span>` : ''; };
+const lineHTML = (si, cls) => { const g = tr.segs[si]; return g ? `<span class="sg${cls}"${cls === ' was' ? ' aria-hidden="true"' : ''}>${tr.words.slice(g.wi0, g.wi1).map((w, k) => `${k ? gapOf(tr.words[g.wi0 + k - 1].w, w.w) : ''}<span class="w">${esc(w.w)}</span>`).join('')}</span>` : ''; };
 function syncHero(jump) {
   const q = $('#hero-q'); if (!q || !tr) return;
   const i = Math.max(0, activeW), w = tr.words[i], si = w?.seg ?? 0;
@@ -1430,7 +1502,7 @@ const shelfRow = b => `<button class="row" data-open="${b.id}"><span class="cov"
 function libCard(c) {
   const busy = importing?.libId === c.id && importing.at === 'lib';
   return `<div class="bk"${busy ? ' id="imp"' : ''}><button class="bk-o" data-lib="${c.id}"><span class="cov"><img src="${c.cover}" alt="" loading="lazy"></span><b>${esc(c.title)}</b><small>${busy ? impText() : `${esc(c.level)}, ${human(libDur(c))}`}</small></button>${busy ? `<span class="get">${ring(impP())}</span>`
-    : `<button class="ib get" data-get="${c.id}" aria-label="Скачать «${esc(c.title)}», ${mbs(libSize(c.parts))} МБ">${I.load}</button>`}</div>`;
+    : `<button class="ib get" data-get="${c.id}" aria-label="Скачать «${esc(c.title)}», ${mbs(libSize(c.parts))}\u00a0МБ">${I.load}</button>`}</div>`;
 }
 const firstTone = () => catalog.find(c => c.id === 'alice')?.tone || toneFrom(262, 285);   // the colour of an empty shelf
 function renderBooks() {
@@ -1482,6 +1554,7 @@ const playing = () => !audio.paused || wantPlay;
 const play = () => audio.play().catch(() => {});
 function seekTo(t) {
   t = Math.max(0, t); if (cur) cur.pos.t = t;
+  if (loop && stopAt == null) loopMove(t);
   if (audio.readyState >= 1) { resumeAt = null; audio.currentTime = t; } else resumeAt = t;
   if (!loading) { syncWords(t, true); updateDock(true); }
 }
@@ -1500,7 +1573,7 @@ function openBook(b, start) { if (!b) return; opening = !readerOpen(); setBook(b
 async function loadPart(i, t = 0, start = true, need) {   // need: you pressed play, so a missing sound has to be fetched
   const b = cur, p = b?.parts[i]; if (!p) return;
   const my = ++loadSeq;
-  loading = true; wantPlay = !!start; tr = null; activeW = activeSeg = -1; shadowPaused = blindPaused = -1; blindReplay = false; stopAt = null; shownParas.clear();
+  loading = true; wantPlay = !!start; tr = loop = null; activeW = activeSeg = -1; shadowPaused = blindPaused = -1; blindReplay = false; stopAt = null; shownParas.clear();
   if (!audio.paused) audio.pause();
   b.pos = { part: i, t }; resumeAt = t;
   bookChanged(); drawDrill();
@@ -1548,9 +1621,10 @@ function tick() {
   if (!cur || loading || resumeAt != null) return;
   const t = audio.currentTime;
   if (stopAt != null) { if (t >= stopAt) { stopAt = null; audio.pause(); } }
-  else if (!audio.paused) drillStop(t);
+  else if (!audio.paused) loop ? loopStep(t) : drillStop(t);
   // a word starts to light up a little early, to be ready together with the voice
-  syncWords(audio.paused ? t : t + .07 * audio.playbackRate);
+  const ahead = audio.paused ? audio.currentTime : audio.currentTime + .07 * audio.playbackRate;
+  syncWords(loop && stopAt == null ? Math.min(ahead, (tr.segs[loopSeg() + 1]?.s ?? Infinity) - .01) : ahead);
   updateDock(); noteTick();
 }
 audio.addEventListener('timeupdate', () => {
@@ -1594,8 +1668,8 @@ function playIcon() {
 // play [start, end] of the current part on the main player
 function playRange(start, end, rate) {
   if (!cur || !audio.src) return;
-  seekTo(start - .05); stopAt = end + .08; audio.playbackRate = rate || cur.speed || 1;
-  if (rate) audio.addEventListener('pause', () => { audio.playbackRate = cur?.speed || 1; }, { once: true });
+  stopAt = end + .08; seekTo(start - .05); audio.playbackRate = rate || cur.speed || 1;
+  if (rate) audio.addEventListener('pause', () => { audio.playbackRate = loop ? loopRate() : cur?.speed || 1; }, { once: true });
   play();
 }
 // the speaker button that is sounding now
@@ -1633,7 +1707,8 @@ const saySentence = (v, el) => playClip(v.partKey, v.sentStart ?? v.wordStart - 
 /* ---------- transcript ---------- */
 // "Mr." and "Mrs." end with a dot but don't end the sentence
 const ABBR = /^(mr|mrs|ms|dr|st|prof|sr|jr|mt|vs|etc|j|k|e\.g|i\.e)\.$/i;
-const sentenceEnds = w => /[.!?…"”»:]$/.test(w) && !ABBR.test(w.replace(/^[^A-Za-z]+/, ''));
+// "Well!" thought Alice: with a small letter after it the sentence goes on
+const sentenceEnds = (w, next) => /[.!?…:]["”’'»)\]]*$/.test(w) && !ABBR.test(w.replace(/^[^A-Za-z]+/, '')) && !(next && /^["“‘'(\[]*[a-z]/.test(next));
 // The recogniser cuts the text wherever it likes. A phrase should end where the sense does: at the end of a sentence if possible,
 // then at a comma, then before "and", "that", "with" or at a long pause, and never right after an article or a preposition
 const setOf = s => new Set(s.split(' '));
@@ -1643,7 +1718,7 @@ function phrases(W, stops) {
   const n = W.length, cost = new Float64Array(n + 1), from = new Int32Array(n + 1), out = [];
   for (let b = 1; b <= n; b++) {
     const w = W[b - 1], next = W[b];
-    const cut = !next || stops.has(b) || sentenceEnds(w.w) ? 0 : glued(next.w) ? 9 : /[,;:—–]$/.test(w.w) ? 1 : 2.6 - Math.min(1, next.s - w.e) - (LEADS.has(cleanTok(next.w)) ? .7 : 0) + (CLINGS.has(cleanTok(w.w)) ? 1.2 : 0);
+    const cut = !next || stops.has(b) || sentenceEnds(w.w, next.w) ? 0 : glued(next.w) ? 9 : /[.!?…]["”’']+$/.test(w.w) ? .6 : /[,;:—–]["”’')]*$/.test(w.w) ? 1 : 2.6 - Math.min(1, next.s - w.e) - (LEADS.has(cleanTok(next.w)) ? .7 : 0) + (CLINGS.has(cleanTok(w.w)) ? 1.2 : 0);
     cost[b] = Infinity;
     for (let a = b - 1, len = 0; a >= 0; a--) {
       len += W[a].w.length + 1; if (len > 104 && a < b - 1) break;
@@ -1656,21 +1731,22 @@ function phrases(W, stops) {
   return out.reverse();
 }
 function buildTranscript(c) {
-  const words = [], stops = new Set(), heads = new Set();
+  const words = [], stops = new Set(), heads = new Set(), kinds = new Map();
   for (const sg of c.s) {
-    const ch = /^\s*chapter\b/i.test(sg[2][0]?.[0] || ''); if (ch) { stops.add(words.length); heads.add(words.length); }
-    for (const [w, s, e] of sg[2]) {
+    const ch = !c.exact && /^\s*chapter\b/i.test(sg[2][0]?.[0] || ''); if (ch) { stops.add(words.length); heads.add(words.length); }
+    for (const [w, s, e, k = 0] of sg[2]) {
+      if (k & 7) { stops.add(words.length); kinds.set(words.length, k & 7); }
       // a capitalised word mid-sentence is a name (Vernon, Hogwarts): not underlined, not counted
-      const prev = words[words.length - 1]?.w || '', start = !prev || sentenceEnds(prev);
-      words.push({ w, s, e, seg: 0, el: null, name: !start && /^[A-Z]/.test(w.replace(/^[^A-Za-z]+/, '')) && w !== 'I' && !/^I'/.test(w) });
+      const prev = words[words.length - 1]?.w || '', start = !prev || k & 7 || sentenceEnds(prev, w) || /^["“‘(\[]/.test(w);
+      words.push({ w, s, e, seg: 0, el: null, it: k > 7, name: !start && /^[A-Z]/.test(w.replace(/^[^A-Za-z]+/, '')) && w !== 'I' && !/^I'/.test(w) });
     }
     if (ch) stops.add(words.length);
   }
   const segs = phrases(words, stops).map(([a, b], si) => {
     for (let k = a; k < b; k++) words[k].seg = si;
-    return { s: words[a].s, e: words[b - 1].e, t: joinWords(words.slice(a, b).map(x => x.w)), wi0: a, wi1: b, ch: heads.has(a), el: null };
+    return { s: words[a].s, e: words[b - 1].e, t: joinWords(words.slice(a, b).map(x => x.w)), wi0: a, wi1: b, k: kinds.get(a) || 0, ch: heads.has(a) || kinds.get(a) === HEAD, el: null };
   });
-  tr = { segs, words };
+  tr = { segs, words, exact: !!c.exact, list: c.w || null };
 }
 function findWord(t) {
   const W = tr?.words; if (!W?.length) return -1;
@@ -1694,7 +1770,7 @@ function seekToWord(i) { const w = tr?.words[i]; if (!w) return; stopAt = null; 
 function sentenceStep(d) {
   if (!cur) return;
   if (!tr) { seekTo(at() + d * 10); return; }
-  shadowPaused = -1; seekTo(tr.segs[clamp((activeSeg < 0 ? 0 : activeSeg) + d, 0, tr.segs.length - 1)].s + .01); stopAt = null; setFollow(true); play();
+  shadowPaused = -1; stopAt = null; seekTo(tr.segs[clamp((activeSeg < 0 ? 0 : activeSeg) + d, 0, tr.segs.length - 1)].s + .01); setFollow(true); play();
 }
 function replaySentence() { if (!tr || activeSeg < 0) return; shadowPaused = -1; stopAt = null; seekTo(tr.segs[activeSeg].s + .01); setFollow(true); play(); }
 
@@ -1732,7 +1808,7 @@ function drawReader(R) {
       <div class="dk-b"><div>
         <div class="seek" id="r-line"><i></i><input type="range" id="r-seek" min="0" max="1000" value="0" aria-label="Место в части"></div>
         <div class="seek-t"><time id="r-at"></time><time id="r-left"></time></div>
-        <div class="ctl"><button class="ib spd" id="r-speed"></button><button class="ib" id="r-prev" aria-label="Предыдущая фраза">${I.prev}</button><button class="play" id="r-play">${PP}</button><button class="ib" id="r-next" aria-label="Следующая фраза">${I.next}</button><button class="ib" id="r-again" aria-label="Повторить фразу">${I.again}</button></div>
+        <div class="ctl"><button class="ib spd" id="r-speed"></button><button class="ib" id="r-prev" aria-label="Предыдущая фраза">${I.prev}</button><button class="play" id="r-play">${PP}</button><button class="ib" id="r-next" aria-label="Следующая фраза">${I.next}</button><button class="ib" id="r-again" aria-label="Повторить фразу">${I.again}<svg class="hr" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/></svg><b></b></button></div>
       </div></div></div>`;
   R.classList.add('open'); document.body.classList.add('rd');
   bindReader(R); renderReader(); renderMini();
@@ -1749,7 +1825,7 @@ function bindReader(R) {
   $('#r-close').onclick = () => closeReader();
   $('#r-play').onclick = toggle;
   $('#r-prev').onclick = () => sentenceStep(-1); $('#r-next').onclick = () => sentenceStep(1);
-  $('#r-again').onclick = e => { anim(e.currentTarget.firstElementChild, [{ transform: 'none' }, { transform: 'rotate(-360deg)' }], 520); replaySentence(); };
+  bindAgain($('#r-again'));
   $('#r-speed').onclick = speedSheet; $('#r-aa').onclick = textSheet; $('#r-more').onclick = () => moreSheet(); $('#r-nav').onclick = navSheet;
   $('#trs-stop').onclick = () => { if (trJob) { trJob.stop = true; toast('Остановлю после текущего куска'); } };
   R.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
@@ -1800,7 +1876,7 @@ function bindReader(R) {
 }
 function closeReader(dy, v = 0) {
   const R = $('#reader'), L = layers.find(l => l.id === 'reader'); if (!readerOpen()) return;
-  closeSheet(true); closeLook(true); recState?.drop(); try { getSelection().removeAllRanges(); } catch {}
+  closeSheet(true); closeLook(true); recState?.drop(); loopOff(); try { getSelection().removeAllRanges(); } catch {}
   save(); glideId++;
   const gone = () => { R.classList.remove('open'); document.body.classList.remove('rd', 'rd-song'); barTint(); render(); dropLayer(L); };
   const slide = from => {
@@ -1844,24 +1920,25 @@ function renderReader(keep) {
 function fillText(box) {
   const frag = document.createDocumentFragment(); let para = null, len = 0;
   // a page opens like in a book, with its title
-  const head = document.createElement('header'); head.className = 'tx-h';
-  head.innerHTML = `<h1>${esc(partName())}</h1><p>${esc(cur.parts.length > 1 ? cur.title : authorOf(cur))}</p>`; frag.appendChild(head);
+  // an exact text has a title of its own: the last heading before the first line
+  const S = tr.segs, z = S.findIndex(s => s.k === PROSE || s.k === VERSE), own = tr.exact && z > 0 && z < 9 && S.slice(0, z).some(s => s.ch), title = own ? S.slice(0, z).findLastIndex(s => s.ch && s.k) : -1;
+  if (!own) { const head = document.createElement('header'); head.className = 'tx-h'; head.innerHTML = `<h1>${esc(partName())}</h1><p>${esc(cur.parts.length > 1 ? cur.title : authorOf(cur))}</p>`; frag.appendChild(head); }
   tr.paraOf = []; tr.paraSegs = [];
   tr.segs.forEach((sg, si) => {
-    const prev = tr.segs[si - 1], ends = !prev || sentenceEnds(tr.words[prev.wi1 - 1]?.w || ''), gap = prev ? sg.s - prev.e : 0;
-    if (sg.ch || prev?.ch || !para || (ends && (gap > 1.1 || len > 650))) {
-      para = document.createElement('p'); para.className = 'para' + (sg.ch ? ' ch' : ''); para.dataset.p = tr.paraSegs.length; frag.appendChild(para); len = 0;
+    const prev = tr.segs[si - 1], ends = !prev || sentenceEnds(tr.words[prev.wi1 - 1]?.w || '', tr.words[sg.wi0].w), gap = prev ? sg.s - prev.e : 0;
+    if (!para || (tr.exact ? sg.k && sg.k !== LINE : sg.ch || prev?.ch || ends && (gap > 1.1 || len > 650))) {
+      para = document.createElement('p'); para.className = 'para' + (sg.ch ? ' ch' : '') + (si === title ? ' ttl' : '') + (sg.k === VERSE ? ' vs' : sg.k === VOX ? ' vox' : ''); para.dataset.p = tr.paraSegs.length; frag.appendChild(para); len = 0;
       tr.paraSegs.push([si, si]);
     }
     tr.paraOf[si] = tr.paraSegs.length - 1; tr.paraSegs[tr.paraSegs.length - 1][1] = si;
     const el = sg.el = document.createElement('span'); el.className = 'sg'; el.dataset.seg = si; sg.trl = '';
     for (let i = sg.wi0; i < sg.wi1; i++) {
       const w = tr.words[i], span = document.createElement('span');
-      span.className = 'w'; span.textContent = w.w; span.dataset.i = i; w.el = span;
-      if (i > sg.wi0 && !glued(w.w)) el.appendChild(document.createTextNode(' '));
+      span.className = w.it ? 'w it' : 'w'; span.textContent = w.w; span.dataset.i = i; w.el = span;
+      const gap = i > sg.wi0 && gapOf(tr.words[i - 1].w, w.w); if (gap) el.appendChild(document.createTextNode(gap));
       el.appendChild(span);
     }
-    para.appendChild(el); para.appendChild(document.createTextNode(' ')); len += sg.t.length;
+    para.appendChild(el); if (tr.words[sg.wi1] && gapOf(tr.words[sg.wi1 - 1].w, tr.words[sg.wi1].w)) para.appendChild(document.createTextNode(' ')); len += sg.t.length;
   });
   box.replaceChildren(frag);
 }
@@ -1962,7 +2039,7 @@ function showMode() {
 }
 function setMode(m) {
   const read = m === 'read', was = cur?.mode === 'read'; if (!cur || read === was) return;
-  if (read) { audio.pause(); stopAt = null; readMoved = false; }
+  if (read) { audio.pause(); loopOff(); stopAt = null; readMoved = false; }
   // the voice goes on from where your eyes are, or from the very same word if you did not scroll
   const si = !read && readMoved ? firstVisibleSeg() : -1; readMoved = false;
   cur.mode = read ? 'read' : 'listen'; putBook(cur); showMode(); drawDrill(); updateDock(true);
@@ -1993,12 +2070,14 @@ let recState = null, recUrl = null;
 const shownParas = new Set(), recAudio = new Audio();
 recAudio.addEventListener('pause', () => voice());
 function toggleShadow() {
+  if (!shadow) loopOff();
   shadow = !shadow; lsSet('et-shadow', shadow ? '1' : '0'); shadowPaused = -1; recState?.drop();
   if (shadow && blind) { blind = false; lsSet('et-blind', '0'); applyBlind(); }
   if (shadow && cur?.mode === 'read') setMode('listen');
   drawDrill();
 }
 function toggleBlind() {
+  if (!blind) loopOff();
   blind = !blind; lsSet('et-blind', blind ? '1' : '0'); blindPaused = -1; shownParas.clear(); recState?.drop();
   if (blind && shadow) { shadow = false; lsSet('et-shadow', '0'); }
   if (blind && cur?.mode === 'read') setMode('listen');
@@ -2018,16 +2097,21 @@ function drillStop(t) {
   const si = tr.words[findWord(t)]?.seg ?? -1, was = drillSeg; drillSeg = si; if (si < 0) return;
   // frames can skip the last moment of a phrase when the screen is off
   const end = t >= tr.segs[si].e - .05 ? si : si === was + 1 && was >= 0 ? was : -1; if (end < 0) return;
-  if (shadow && shadowPaused !== end) { shadowPaused = end; audio.pause(); drawDrill('say'); }
+  if (shadow && shadowPaused !== end) { shadowPaused = end; audio.pause(); wholeLit(end); drawDrill('say'); }
   const k = tr.paraOf?.[end];
   if (blind && blindPaused !== k && tr.paraSegs[k]?.[1] === end) { blindPaused = k; audio.pause(); applyBlind(); drawDrill('ask'); }
 }
-function drillPlay() { drillSeg = -1; if (!blindReplay && drill !== 'cmp' || stopAt == null) { if (drill !== 'play') drawDrill(); } }
+const wholeLit = si => { for (let i = tr.segs[si].wi0; i < tr.segs[si].wi1; i++) { const el = tr.words[i].el; if (el) { el.classList.add('said'); el.classList.remove('active'); } } };
+function drillPlay() {
+  if (loop && stopAt == null) { const s = tr?.segs[loopSeg()], t = audio.currentTime; audio.playbackRate = loopRate(); if (s && (t < s.s - .3 || t > s.e + .6)) loopGo(); return; }   // back from a word you looked up
+  drillSeg = -1; if (!blindReplay && drill !== 'cmp' || stopAt == null) { if (drill !== 'play') drawDrill(); } }
 function drillPause() { if (blindReplay && blindPaused >= 0) { blindReplay = false; drawDrill('check'); } }
 function drawDrill(stage = 'play') {
-  const box = $('#r-drill'), dumb = mute() && !loading && cur.mode !== 'read', on = dumb || (shadow || blind) && !!tr && cur?.mode !== 'read'; drill = stage; if (!box) return;
-  box.classList.toggle('on', on); box.inert = !on; if (!on) return;
+  const box = $('#r-drill'), dumb = mute() && !loading && cur.mode !== 'read', hint = wordsHint(), on = dumb || !!loop || hint || (shadow || blind) && !!tr && cur?.mode !== 'read'; drill = stage; if (stage !== 'cmp') dropSaid(); if (!box) return;
+  box.classList.toggle('on', on); box.inert = !on; drawLoop(); if (!on) return;
   if (dumb) return drawMute(box);
+  if (loop) { box.firstElementChild.innerHTML = loopPanel(); return bindLoop(box); }
+  if (hint) { drill = 'hint'; box.firstElementChild.innerHTML = hintPanel(); box.querySelector('.lnk').onclick = wordsSheet; return; }
   const st = blindStats(), n = st.all + st.some + st.little, B = (a, t, c = 'onc') => `<button class="btn ${c}" data-d="${a}">${t}</button>`;
   const off = '<button class="lnk" data-d="off">Выключить</button>';
   const [head, acts] = {
@@ -2045,7 +2129,7 @@ function drawDrill(stage = 'play') {
 // the text came from a copy, the sound has to be fetched
 function drawMute(box) {
   const b = cur, lib = !!b.libId, busy = importing?.id === b.id;
-  box.firstElementChild.innerHTML = `<div class="dr-in"><div class="dr-h">${busy ? `<span>Скачиваю звук<small id="dl-more">${impText()}</small></span>` : `<span>Звука нет на телефоне<small>${!lib ? 'в копии были только текст и ваше место' : b.parts.filter(p => p.mute).length > 1 ? 'сначала эта часть, за ней остальные' : 'читать можно и без него'}</small></span>`}</div>${busy ? bar(impP()) : `<div class="dr-b"><button class="btn primary" id="dr-get">${lib ? `Скачать${libOf(b) ? `, ${mbs(muteSize(b))} МБ` : ' звук'}` : 'Добавить файлы книги'}</button></div>`}</div>`;
+  box.firstElementChild.innerHTML = `<div class="dr-in"><div class="dr-h">${busy ? `<span>Скачиваю звук<small id="dl-more">${impText()}</small></span>` : `<span>Звука нет на телефоне<small>${!lib ? 'в копии были только текст и ваше место' : b.parts.filter(p => p.mute).length > 1 ? 'сначала эта часть, за ней остальные' : 'читать можно и без него'}</small></span>`}</div>${busy ? bar(impP()) : `<div class="dr-b"><button class="btn primary" id="dr-get">${lib ? `Скачать${libOf(b) ? `, ${mbs(muteSize(b))}\u00a0МБ` : ' звук'}` : 'Добавить файлы книги'}</button></div>`}</div>`;
   $('#dr-get')?.addEventListener('click', () => lib ? wantSound(b) : pickSound(b));
 }
 function drillDo(a, el) {
@@ -2053,8 +2137,8 @@ function drillDo(a, el) {
   if (a === 'off') { recState?.drop(); recAudio.pause(); shadow ? toggleShadow() : toggleBlind(); }
   if (a === 'again') replaySentence();
   if (a === 'next') { recAudio.pause(); stopAt = null; drawDrill(); play(); }
-  if (a === 'orig' && sg) { recAudio.pause(); playRange(sg.s, sg.e); }
-  if (a === 'mine' && recUrl) { audio.pause(); recAudio.src = recUrl; recAudio.play().catch(() => {}); }
+  if (a === 'orig' && sg) { recAudio.pause(); stopMine(); playRange(sg.s, sg.e); }
+  if (a === 'mine' && recUrl) { stopMine(); audio.pause(); recAudio.src = recUrl; recAudio.play().catch(() => {}); }
   if (a === 'rec' && sg) record(sg);
   if (a === 'stop') recState?.rec.stop();
   if (a === 'little' || a === 'some' || a === 'all') {
@@ -2076,10 +2160,10 @@ async function record(sg) {
     stream.getTracks().forEach(t => t.stop()); clearTimeout(recState?.timer); recState = null; ctx?.close().catch(() => {});
     if (dropped) return;
     if (recUrl) URL.revokeObjectURL(recUrl);
-    recUrl = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }));
-    drawDrill('cmp'); recAudio.src = recUrl; recAudio.play().catch(() => {});
+    const blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }); recUrl = URL.createObjectURL(blob);
+    drawDrill('cmp'); checkSaid(sg, blob); recAudio.src = recUrl; recAudio.play().catch(() => {});
   };
-  rec.start();
+  rec.start(); if (lsGet('et-asr-ready') === '1' && !asrWorker) asrRun(new Float32Array(1600)).catch(() => {});   // the model wakes up while you speak
   const timer = setTimeout(() => rec.state === 'recording' && rec.stop(), Math.max(2.5, (sg.e - sg.s) * 1.8 + 1) * 1000);
   recState = { rec, timer, drop: () => { dropped = true; if (rec.state === 'recording') rec.stop(); } };
   drawDrill('rec');
@@ -2097,6 +2181,163 @@ async function record(sg) {
   } catch {}
 }
 
+/* ---------- one phrase in a loop: hold ↺. A lap at the usual tempo, a lap slowly, and so on ---------- */
+let loop = null, againAt = -1, againN = 0;   // loop: { t: where its phrase starts, lap }
+const LOOP_RATES = [['auto', 'Авто'], ['1', '1×'], ['0.8', '0,8×'], ['0.6', '0,6×']];
+const loopMode = () => LOOP_RATES.some(x => x[0] === lsGet('et-loop')) ? lsGet('et-loop') : 'auto';
+const loopRate = () => loopMode() !== 'auto' ? +loopMode() : loop.lap % 2 ? cur.speed || 1 : Math.max(.5, Math.min(.7, (cur.speed || 1) * .8));
+const loopSeg = () => tr?.words[Math.max(0, findWord(loop.t + .03))]?.seg ?? -1;   // by time: the text can be redrawn while it is being transcribed
+// the silence after the phrase stays in the lap, the first sound of the next one does not
+const loopEnd = si => Math.max(tr.segs[si].e, Math.min(tr.segs[si].e + .55, (tr.segs[si + 1]?.s ?? Infinity) - .08));
+function loopOn() {
+  if (!cur || loop) return;
+  if (!tr || activeSeg < 0 && !tr.segs.length) { toast('Повтор по кругу появится вместе с текстом этой части', 4000); return; }
+  if (mute()) { drawDrill(); return; }
+  if (cur.mode === 'read') setMode('listen');
+  recState?.drop(); recAudio.pause();
+  if (shadow) toggleShadow(); if (blind) toggleBlind();
+  loop = { t: tr.segs[Math.max(0, activeSeg)].s, lap: 1 }; lsSet('et-loop-tip', '2');
+  drawDrill(); setFollow(true); loopGo(); play();
+}
+function loopOff() {
+  if (!loop) return; loop = null; audio.playbackRate = cur?.speed || 1;
+  drawDrill();
+}
+function loopGo() {
+  const sg = tr.segs[loopSeg()]; stopAt = null; shadowPaused = -1;
+  audio.playbackRate = loopRate(); audio.currentTime = Math.max(0, sg.s - .03); syncWords(sg.s + .01, true); updateDock(true); drawLoop();
+}
+// every frame while the voice sounds
+function loopStep(t) {
+  const si = loopSeg(); if (si < 0) return;
+  if (t < loopEnd(si) && t > tr.segs[si].s - 1) return;
+  loop.lap++; loopGo();
+}
+// you moved to another phrase: the loop goes with you
+function loopMove(t) { const w = tr?.words[Math.max(0, findWord(t + .03))]; if (!w || w.seg === loopSeg()) return; loop = { t: tr.segs[w.seg].s, lap: 1 }; audio.playbackRate = loopRate(); drawLoop(); }
+function drawLoop() {
+  const b = $('#r-again'), n = $('#lp-s'), on = !!loop; if (!b) return;
+  const lap = on ? String(loop.lap) : '', was = b.querySelector('b').textContent; $('#tx').classList.toggle('loop', on);
+  b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Выключить повтор по кругу' : 'Повторить фразу. Удерживайте, чтобы повторять по кругу');
+  if (was !== lap) { b.querySelector('b').textContent = lap; if (on && lap !== '1') { spinAgain(); anim(b.querySelector('b'), [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], 320); } }
+  if (n && on) n.textContent = `круг ${lap}, темп ${speedText(loopRate())}`;
+}
+const spinAgain = () => anim($('#r-again').firstElementChild, [{ transform: 'none' }, { transform: 'rotate(-360deg)' }], 520);
+const loopPanel = () => `<div class="dr-in"><div class="dr-h"><span>По кругу<small id="lp-s"></small></span><button class="lnk" data-d="off">Выключить</button></div><div class="dr-s">${segHTML('lp', 'Темп', LOOP_RATES, loopMode())}</div></div>`;
+function bindLoop(box) {
+  box.querySelectorAll('[data-lp]').forEach(b => b.onclick = () => { if (!loop) return; lsSet('et-loop', b.dataset.lp); segPick(b); audio.playbackRate = loopRate(); drawLoop(); });
+  box.querySelector('[data-d=off]').onclick = loopOff; drawLoop();
+}
+// a tap says the phrase again, a hold starts the loop; the ring that fills under the finger tells about it
+function bindAgain(b) {
+  let timer = 0, held = false;
+  const drop = () => { clearTimeout(timer); timer = 0; b.classList.remove('hold'); };
+  b.addEventListener('pointerdown', e => { held = false; if (e.button || loop || !tr || mute()) return; b.classList.add('hold'); timer = setTimeout(() => { held = true; drop(); loopOn(); }, 440); });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, drop);
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.onclick = () => {
+    if (held) { held = false; if (loop && audio.paused) play(); return; }   // iOS lets the sound start only when the finger is lifted
+    if (loop) return loopOff();
+    spinAgain(); againN = againAt === activeSeg ? againN + 1 : 1; againAt = activeSeg; replaySentence();
+    if (againN === 2 && !shadow && !blind && +(lsGet('et-loop-tip') || 0) < 2) { lsSet('et-loop-tip', +(lsGet('et-loop-tip') || 0) + 1); toast('Удерживайте кнопку, и фраза пойдёт по кругу', 5000, { label: 'По кругу', fn: loopOn }); }
+  };
+  drawLoop();
+}
+
+/* ---------- pronunciation: which words of the phrase the phone made out of your recording ----------
+   It is the same recogniser that writes the texts. It does not mark an accent, it says whether a word can be understood */
+const SAME = new Map();   // these sound alike, so the spelling the recogniser chose does not matter
+'to too two|there their theyre|its|your youre|by buy bye|no know|knew new gnu|right write rite wright|hear here|for four fore|one won|son sun|sea see|be bee|i eye aye|wood would|our hour|or ore oar|wear where ware|whether weather|which witch|whole hole|week weak|way weigh whey|wait weight|waist waste|made maid|male mail|meat meet mete|piece peace|plain plane|pair pear pare|pale pail|road rode rowed|read red|role roll|sail sale|scene seen|sell cell|cent sent scent|sight site cite|some sum|steal steel|stair stare|tail tale|threw through|throne thrown|tide tied|toe tow|vain vein vane|wore war|not knot|night knight|need knead kneed|nose knows|oh owe o|passed past|poor pour pore|pray prey|principal principle|rain reign rein|ring wring|root route|sew so sow|sole soul|stake steak|story storey|bare bear|beat beet|berry bury|blew blue|board bored|bow bough|brake break|bread bred|but butt|ceiling sealing|cereal serial|chord cord|coarse course|creek creak|dear deer|dew due do|die dye|doe dough|fair fare|feat feet|find fined|fir fur|flea flee|flour flower|flew flue flu|foul fowl|gate gait|great grate|groan grown|guessed guest|hair hare|hall haul|heal heel|heard herd|hi high|him hymn|hoarse horse|idle idol|in inn|key quay|lead led|lessen lesson|loan lone|main mane|mind mined|missed mist|morning mourning|none nun|pause paws|peal peel|peer pier|pole poll|rap wrap|raise rays raze|roar raw|sauce source|shore sure|side sighed|stationary stationery|straight strait|sweet suite|swayed suede|teas tease tees|tear tier|thyme time|urn earn|wail whale|wears wares|wheel weal|whine wine|whos whose|yolk yoke|mr mister|mrs missus missis misses|dr doctor|st saint|ok okay|till til|aunt arent|allowed aloud|altar alter|ate eight|bolder boulder|cue queue|wrote rote|gray grey|towards toward|farther further'.split('|').forEach(g => { const ws = g.split(' '); ws.forEach(w => SAME.set(w, ws[0])); });
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const numWords = n => n < 20 ? [ONES[n]] : n < 100 ? [TENS[n / 10 | 0], ...(n % 10 ? [ONES[n % 10]] : [])] : n > 1099 && n < 2000 && n % 100 ? [...numWords(n / 100 | 0), ...numWords(n % 100)] : n < 1000 ? [ONES[n / 100 | 0], 'hundred', ...(n % 100 ? numWords(n % 100) : [])] : n < 1e6 ? [...numWords(n / 1000 | 0), 'thousand', ...(n % 1000 ? numWords(n % 1000) : [])] : [String(n)];
+const ORD = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+// the bits a word is made of: "eighty-seven" and 87 → eighty, seven; "didn't" → did, not
+function soundBits(words, said) {
+  const out = [];
+  words.forEach((w, i) => {
+    const from = out.length, put = a => a.forEach(n => n && out.push({ n: SAME.get(n) || n, i }));
+    const t = String(w).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’ʼ`]/g, "'").replace(/&/g, ' and ').replace(/\$\s?([\d,]+)(?:\.(\d\d))?/g, (_, a, c) => `${a} dollar${a === '1' ? '' : 's'}${c ? said ? ` and ${+c} cents` : ` ${+c}` : ''}`).replace(/%/g, ' percent ');
+    for (const raw of t.split(/[\s—–\-/…]+/)) {
+      const m = raw.match(/^[^\da-z]*(\d[\d,]*)(st|nd|rd|th)?[^\da-z]*$/);
+      if (m) { const a = numWords(+m[1].replace(/,/g, '')); if (m[2]) { const z = a[a.length - 1]; a[a.length - 1] = ORD[z] || z.replace(/y$/, 'ie') + 'th'; } put(a); continue; }
+      const y = raw.replace(/[^a-z0-9']/g, '').replace(/^'+|'+$/g, ''); if (!y) continue; let c;
+      put(y === "won't" ? ['will', 'not'] : y === "can't" || y === 'cannot' ? ['can', 'not'] : y === "shan't" ? ['shall', 'not'] : /n't$/.test(y) ? [y.slice(0, -3), 'not'] : (c = y.match(/^(.+)'(ve|ll|re|m)$/)) ? [c[1], { ve: 'have', ll: 'will', re: 'are', m: 'am' }[c[2]]] : [y.replace(/'/g, '')]);
+    }
+    const all = plainTok(w); for (let k = from; k < out.length; k++) { out[k].at = k - from; out[k].len = out.length - from; out[k].all = SAME.get(all) || all; }
+  });
+  return out;
+}
+const spelt = n => n.length < 5 ? n : n.replace(/our(ed|ing|ite|able|s|er|ers|less)?$/, 'or$1').replace(/is(e|ed|es|ing|ation)$/, 'iz$1').replace(/([tc])re$/, '$1er').replace(/ll(ed|ing|er)$/, 'l$1');
+const bones = n => n.replace(/ph/g, 'f').replace(/[ckq]+/g, 'k').replace(/z/g, 's').replace(/(.)\1+/g, '$1').replace(/(?!^)[aeiouyhw]/g, '');
+/* want: [{ w, soft }] the phrase, soft for names and rare words the recogniser spells in its own way; heard: [{ w, s, e }] → for every word { ok, heard, s, e } */
+function whatWasHeard(want, heard) {
+  const A = soundBits(want.map(x => x.w)), B = soundBits(heard.map(x => x.w), true), n = A.length, m = B.length, W = m + 1, cost = new Float32Array((n + 1) * W), step = new Array((n + 1) * W);
+  const soft = (a, b) => want[a.i].soft && (alike(a.n, b.n) >= .6 || bones(a.n) === bones(b.n)), same = (a, b) => a.n === b.n || spelt(a.n) === spelt(b.n) || soft(a, b), glue = (X, i, k) => X.slice(i, i + k).map(x => x.n).join('');
+  for (let i = 1; i <= n; i++) { cost[i * W] = i * .9; step[i * W] = [1, 0]; } for (let j = 1; j <= m; j++) { cost[j] = j * .7; step[j] = [0, 1]; }
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
+    const a = A[i - 1], b = B[j - 1], x = i * W + j; let best = Infinity, how; const go = (di, dj, c, ok) => { const v = cost[(i - di) * W + j - dj] + c; if (v < best) { best = v; how = [di, dj, ok]; } };
+    go(1, 1, same(a, b) ? 0 : 1.25 - .5 * alike(a.n, b.n), same(a, b)); go(1, 0, .9); go(0, 1, .7);
+    // "to-day" and "today", "they're" and "their"
+    for (const k of [2, 3]) {
+      if (i >= k && (glue(A, i - k, k) === b.n || a.len === k && a.at === k - 1 && a.all === b.n)) go(k, 1, 0, true);
+      if (j >= k && (glue(B, j - k, k) === a.n || b.len === k && b.at === k - 1 && b.all === a.n)) go(1, k, 0, true);
+    }
+    cost[x] = best; step[x] = how;
+  }
+  const res = want.map(() => ({ miss: 0, seen: 0, heard: [], s: null, e: null }));
+  for (let i = n, j = m; i || j;) {
+    const [di, dj, ok] = step[i * W + j];
+    if (di) for (let k = i - di; k < i; k++) { const r = res[A[k].i]; r.seen++; if (!ok) r.miss++; for (let q = j - dj; q < j; q++) { const h = heard[B[q].i]; if (r.heard[0] !== h) r.heard.unshift(h); r.s = Math.min(r.s ?? Infinity, h.s); r.e = Math.max(r.e ?? 0, h.e); } }
+    i -= di; j -= dj;
+  }
+  // a word that was not heard at all lies somewhere between its neighbours
+  res.forEach((r, k) => { if (r.s != null) return; const a = res[k - 1], z = res.slice(k).find(x => x.s != null); if (a?.e != null && z && z.s - a.e > .12) { r.s = a.e; r.e = z.s; } });
+  // "a dollar eighty-seven" is a good way to say $1.87
+  return res.map((r, k) => ({ ok: !r.miss || r.miss === 1 && r.seen > 2 && /\d/.test(want[k].w), heard: r.heard.map(h => h.w.replace(/^[^A-Za-z0-9$]+|[^A-Za-z0-9%]+$/g, '')).join(' '), s: r.s, e: r.e }));
+}
+
+let said = null, mineCtx = null, mineNode = null;   // said: { sg, state: offer | busy | done | quiet | fail, res, buf, p }
+const saidWord = i => bareWord(tr.words[i].w);
+async function checkSaid(sg, blob, go) {
+  const my = said = { sg, W: tr?.words, blob, state: go || lsGet('et-asr-ready') === '1' ? 'busy' : 'offer' }; drawSaid(); if (my.state === 'offer' || !my.W) return;
+  try {
+    mineCtx ||= new (window.AudioContext || window.webkitAudioContext)(); mineCtx.resume?.().catch(() => {});
+    my.buf = await mineCtx.decodeAudioData(await blob.arrayBuffer()); const pcm = toMono16k(my.buf); let peak = 0; for (let i = 0; i < pcm.length; i += 7) peak = Math.max(peak, Math.abs(pcm[i]));
+    if (peak < .012) my.state = 'quiet';
+    else {
+      const files = {}, chunks = await asrRun(pcm, d => { files[d.file] = [d.loaded, d.total]; const [a, z] = Object.values(files).reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0]); my.p = z > 2e7 ? a / z : 0; if (said === my) drawSaid(); });
+      lsSet('et-asr-ready', '1'); const heard = chunks.filter(c => c.timestamp?.[0] != null && /[A-Za-z0-9]/.test(c.text)).map(c => ({ w: c.text.trim(), s: c.timestamp[0], e: c.timestamp[1] ?? c.timestamp[0] + .4 }));
+      my.res = whatWasHeard(my.W.slice(sg.wi0, sg.wi1).map(x => ({ w: x.w, soft: x.name || freqRank.size > 0 && !(freqRank.get(cleanTok(x.w)) < 12000) })), heard);
+      const n = my.res.filter(r => r.ok).length; my.state = !heard.length || n < 2 && my.res.length > 4 || n / my.res.length < .2 ? 'quiet' : 'done';
+    }
+  } catch (e) { my.state = 'fail'; my.net = !navigator.onLine || /fetch|network|load/i.test(e?.message || ''); }
+  if (said === my) { my.fresh = true; drawSaid(); my.fresh = false; }
+}
+// the result lives in the phrase itself: the words that were not made out turn warm, the rest light up one after another
+function markSaid(on) {
+  $$('#tx-in .w.got,#tx-in .w.lost').forEach(el => el.classList.remove('got', 'lost')); if (!on || tr?.words !== said.W) return;
+  said.res.forEach((r, k) => { const el = tr.words[said.sg.wi0 + k]?.el; if (!el) return; el.style.setProperty('--k', k); el.classList.add(r.ok ? 'got' : 'lost'); });
+}
+function drawSaid() {
+  const head = $('#r-drill .dr-h>span'), box = $('#r-drill .dr-in'); if (drill !== 'cmp' || !head || !said) return;
+  const { state, res, sg } = said, n = res?.length, ok = res?.filter(r => r.ok).length, miss = state === 'done' ? res.map((r, k) => ({ ...r, i: sg.wi0 + k })).filter(r => !r.ok) : [];
+  head.innerHTML = { offer: 'Сравните', busy: `Сравните<small>${said.p ? `скачиваю модель, ${Math.round(said.p * 100)}%` : 'слушаю, что получилось'}</small>`, done: miss.length ? `Понятно ${ok} из ${n}<small>${miss.length > 1 ? 'тапните слово и сравните' : 'тапните его и сравните'}</small>` : `Всё понятно<small>телефон разобрал всё</small>`,
+    quiet: 'Ничего не разобрать<small>повторите ближе к микрофону</small>', fail: `Не получилось проверить<small>${said.net ? 'модель не скачалась, нужен интернет' : 'сравните на слух'}</small>` }[state];
+  let row = box.querySelector('.dr-w'); const html = state === 'offer' ? `<button class="chk" data-w="go">${I.spark || ''}<span>Проверить, всё ли понятно<small>один раз скачается модель, ${asrMB()}\u00a0МБ</small></span></button>` : miss.map((m, k) => `<button data-w="${k}">${I.speaker}<b>${esc(saidWord(m.i))}</b>${m.heard ? `<s>${esc(m.heard)}</s>` : ''}</button>`).join('');
+  if (html) { if (!row) { row = document.createElement('div'); box.querySelector('.dr-h').after(row); } row.className = 'dr-w' + (state === 'offer' ? ' one' : ''); if (row.innerHTML !== html) { row.innerHTML = html; anim(row, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 300); } row.querySelectorAll('[data-w]').forEach(b => b.onclick = () => b.dataset.w === 'go' ? checkSaid(sg, said.blob, true) : hearBoth(miss[+b.dataset.w], b)); } else row?.remove();
+  if (state === 'done') { markSaid(true); if (said.fresh) $('#tx-in').classList.toggle('told', true); } else markSaid(false);
+}
+function dropSaid() { if (!said) return; markSaid(false); $('#tx-in')?.classList.remove('told'); stopMine(); said = null; }
+function stopMine() { try { mineNode?.stop(); } catch {} mineNode = null; $$('.dr-w .on').forEach(b => b.classList.remove('on')); }
+// the reader says the word, then you
+function hearBoth(m, el) {
+  const w = tr.words[m.i], my = said; stopMine(); recAudio.pause(); el.classList.add('on'); playRange(w.s, w.e);
+  audio.addEventListener('pause', () => setTimeout(() => {
+    if (said !== my || !el.classList.contains('on')) return; if (m.s == null) { el.classList.remove('on'); return; }
+    const from = Math.max(0, m.s - .08), node = mineNode = mineCtx.createBufferSource(); node.buffer = my.buf; node.connect(mineCtx.destination); node.onended = () => { if (mineNode === node) stopMine(); }; mineCtx.resume?.().catch(() => {}); node.start(0, from, Math.max(.25, m.e - from + .1));
+  }, 220), { once: true });
+}
+
 /* ---------- speed, contents, text style, book menu ---------- */
 const speedText = s => String(s || 1).replace('.', ',') + '×';
 function speedSheet() {
@@ -2110,7 +2351,7 @@ function speedSheet() {
   });
 }
 function navSheet() {
-  const b = cur, chs = tr ? tr.segs.map((s, i) => ({ s, i })).filter(x => x.s.ch) : [], c = libOf(b);
+  const b = cur, chs = tr ? tr.segs.map((s, i) => ({ s, i })).filter(x => x.s.ch && !tr.segs[x.i - 1]?.ch) : [], c = libOf(b);
   const part = (p, i) => {
     const here = i === b.pos.part, f = i < b.pos.part ? 1 : here ? clamp((b.pos.t || 0) / (p.duration || 1), 0, 1) : 0;
     return `<button data-part="${i}"${here ? ' aria-current="true"' : ''}><span class="n">${ring(f, `<small>${i + 1}</small>`)}</span><span class="en">${esc(p.name)}</span><span class="t">${p.tr ? '' : 'без текста, '}${p.duration ? human(p.duration) : ''}</span></button>`;
@@ -2172,17 +2413,22 @@ function levelSheet(back) {
 function moreSheet() {
   const b = cur, me = () => moreSheet();
   openSheet(b.title, `${partStats || trSpeed() ? `<p>${partStats ? `В этой части вы, скорее всего, знаете ${partStats.pct}% слов. Редких слов: ${partStats.rare}. ` : ''}${trSpeed()}</p>` : ''}
+    ${tr ? `<div class="sub">Перед прослушиванием</div>${optHTML('words', 'mark', 'Новые слова', { val: tr.list ? freshWords().length || '' : '', end: true })}` : ''}
     <div class="sub">Тренировки</div>
-    ${tr ? `${swHTML('m-shadow', 'Тень', 'пауза после каждой фразы, чтобы повторить её вслух и сравнить себя с чтецом', shadow)}
+    ${tr ? `${swHTML('m-loop', 'Фраза по кругу', 'то в обычном темпе, то медленно. Быстрее: удерживайте ↺ под текстом', !!loop)}
+    ${swHTML('m-shadow', 'Тень', 'пауза после каждой фразы: повторите её вслух, а телефон покажет, какие слова он разобрал', shadow)}
     ${swHTML('m-blind', 'На слух без текста', 'слова скрыты, после каждого куска проверяете себя', blind)}
     ${optHTML('dict', '', 'Диктант', { sub: 'слушаете фразу и записываете её' })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
     <div class="sub">Книга</div>
-    ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))} МБ` : '', end: true }) : ''}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
+    ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))}\u00a0МБ` : '', end: true }) : ''}${b.libId ? '' : optHTML('exact', 'book', 'Точный текст', { val: b.txt ? 'сверен с книгой' : '' })}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
     const on = (a, f) => { const x = el.querySelector(a); if (x) x.onclick = f; };
     const sync = () => { setSw(el.querySelector('#m-shadow'), shadow); setSw(el.querySelector('#m-blind'), blind); };
+    on('[data-a=words]', wordsSheet);
+    on('#m-loop', () => { closeSheet(); loop ? loopOff() : loopOn(); });
     on('#m-shadow', () => { toggleShadow(); sync(); }); on('#m-blind', () => { toggleBlind(); sync(); });
     on('[data-a=dict]', () => dictationSheet());
     on('[data-a=snd]', () => { closeSheet(); b.libId ? wantSound(b) : pickSound(b); });
+    on('[data-a=exact]', () => exactSheet(b, me));
     on('[data-a=tr]', () => { closeSheet(); pendingAttach = b; $('#f-files').click(); });
     on('[data-a=cover]', () => { closeSheet(); pickCover(b); });
     on('[data-a=edit]', () => openSheet('Название и автор', `<div class="field"><label for="e-t">Название</label><input class="inp" id="e-t" value="${esc(b.title)}"></div><div class="field"><label for="e-a">Автор</label><input class="inp" id="e-a" value="${esc(authorOf(b))}"></div><div class="acts"><button class="btn primary" id="e-ok">Сохранить</button></div>`, e2 => {
@@ -2199,7 +2445,7 @@ async function removeBook(b) {
   if (trJob?.bookId === b.id) trJob.stop = trJob.gone = true;
   closeSheet(); audio.pause(); loadSeq++; loading = false; wantPlay = false; resumeAt = null; cur = null; tr = null; audio.removeAttribute('src'); audio.load();
   books = books.filter(x => x !== b); closeReader();
-  await delBook(b.id); for (const p of b.parts) { await delFile(p.key); if (p.tr) await delFile(p.tr); }
+  await delBook(b.id); if (b.txt) await delFile(b.id + ':txt'); for (const p of b.parts) { await delFile(p.key); if (p.tr) await delFile(p.tr); }
   toast('Книга удалена'); warmUp();
 }
 async function squareCover(file) {
@@ -2342,8 +2588,9 @@ function closeLook(quiet) {
 }
 function sentenceAround(i) {
   const W = tr.words; let a = i, b = i;
-  while (a > 0 && i - a < 60 && !sentenceEnds(W[a - 1].w)) a--;
-  while (b < W.length - 1 && b - i < 60 && !sentenceEnds(W[b].w)) b++;
+  const stop = k => sentenceEnds(W[k].w, W[k + 1].w) || tr.exact && W[k].seg !== W[k + 1].seg && tr.segs[W[k + 1].seg].k;   // a new paragraph is a new sentence
+  while (a > 0 && i - a < 60 && !stop(a - 1)) a--;
+  while (b < W.length - 1 && b - i < 60 && !stop(b)) b++;
   return { a, b, text: joinWords(W.slice(a, b + 1).map(x => x.w)) };
 }
 const PARTICLES = new Set('out up off down away back over in on through around round about along apart aside forward into onto across by'.split(' '));
@@ -2383,8 +2630,11 @@ async function lookupWord(i) {
   });
   $('#lk-pv')?.addEventListener('click', () => lookupPhrase(pair[0], pair[1]));
   $('#lk-known')?.addEventListener('click', () => { setKnown(word, true); paint(); closeLook(); toast(`«${word}» больше не подчёркивается`); });
-  const data = await explainWord(word, sa.text);
+  let data = await explainWord(word, sa.text);
   if (look !== me || !lookUi) return;
+  // a word from the list of this part has its translation with it
+  const own = !aiKey() && placeWords(tr.list).find(x => i0 >= x.i && i0 <= x.j);
+  if (own) data = { pos: '', meaning_en: '', example: '', note: '', ...(own.n > 1 || data.error ? {} : data), lemma: own.lemma, translation_ru: own.ru, expression: own.n > 1 ? own.word : '', source: 'library' };
   me.data = data;
   if (data.error) return lookBody(`<div class="lk-mean ru">${esc(data.error)}</div>`);
   // the AI says the word belongs to a phrasal verb or idiom: show and save the whole expression
@@ -2910,6 +3160,7 @@ function settingsSheet() {
 
 /* ---------- transcription on the phone: Whisper with word timestamps, 30-second chunks ---------- */
 const ASR_MODEL = 'onnx-community/whisper-base.en_timestamped';
+const asrMB = () => navigator.gpu ? 200 : 80;   // the graphics chip needs the bigger files, and answers several times faster
 const ASR_WORKER = `
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.0/+esm';
 env.allowLocalModels = false;
@@ -2929,8 +3180,10 @@ async function load(model, id, noGpu) {
   pipe = await pipeline('automatic-speech-recognition', model, { dtype: 'q8', device: 'wasm', progress_callback });
   device = 'wasm-' + env.backends.onnx.wasm.numThreads;
 }
-self.onmessage = async (e) => {
-  const { id, model, audio } = e.data;
+// one job at a time: your voice may come while a chapter is being transcribed
+let turn = Promise.resolve();
+self.onmessage = e => { turn = turn.then(() => run(e.data)); };
+async function run({ id, model, audio }) {
   try {
     if (!pipe) await load(model, id, false);
     let out;
@@ -2942,7 +3195,7 @@ self.onmessage = async (e) => {
     }
     self.postMessage({ id, type: 'done', chunks: (out && out.chunks) || [], device });
   } catch (err) { self.postMessage({ id, type: 'error', message: String(err && err.message || err) }); }
-};`;
+}`;
 let asrWorker = null, asrSeq = 0, asrDevice = '';
 const asrJobs = new Map();
 function asrRun(audio, onDownload) {
@@ -3057,11 +3310,11 @@ async function transcribePart(b, i) {
       trJob.done = Math.min(dur, done.size * STEP);
       trJob.ahead = aheadOf(done, N);
       words.sort((x, y) => x[1] - y[1]);
-      const c = wordsToCompact(words, dur, done.size < N, 0);
+      const c = await sharpen(b, p, wordsToCompact(words, dur, done.size < N, 0)); if (cur?.id === b.id && cur.pos.part === i && tr?.list) c.w = tr.list;
       if (c.partial) c.done = [...done];
       await putFile(p.key + ':tr', c);
       if (!p.tr) p.tr = p.key + ':tr';
-      p.trPartial = c.partial; p.words = words.length; await putBook(b);
+      p.trPartial = !!c.partial; p.words = words.length; await putBook(b);
       if (cur?.id === b.id && cur.pos.part === i) liveTranscript(c);
       renderTrStatus();
     }
@@ -3124,7 +3377,7 @@ function renderTrStatus() {
 }
 function trOfferHTML(b, i) {
   const missing = b.parts.filter(p => !p.tr || p.trPartial).length;
-  return `<div class="tx-empty"><span class="cov"></span><h2>У этой части пока нет текста</h2>Его можно получить прямо на телефоне: распознавание разметит каждое слово по времени. Один раз скачается модель, около 80 МБ, дальше интернет не нужен. Приложение в это время держите открытым.
+  return `<div class="tx-empty"><span class="cov"></span><h2>У этой части пока нет текста</h2>Его можно получить прямо на телефоне: распознавание разметит каждое слово по времени. Один раз скачается модель, около ${asrMB()}\u00a0МБ, дальше интернет не нужен. Приложение в это время держите открытым.
     <button class="btn primary" id="tr-one">Расшифровать эту часть</button>${missing > 1 ? `<button class="btn ghost" id="tr-all">Все части без текста, ${missing}</button>` : ''}</div>`;
 }
 
@@ -3181,7 +3434,7 @@ async function unzip(blob) {
 /* ---------- a copy of everything, one file to keep outside the phone ----------
    In it: english-tutor.json (books, words, days, settings), the texts, the covers and, if asked, the sound of your own books.
    The keys of Gemini and Claude never go in. The sound of library books doesn't either: it is downloaded again */
-const COPY_JSON = 'english-tutor.json', COPY_LS = ['et-theme', 'et-fs', 'et-font', 'et-gloss', 'et-level', 'et-goal', 'et-newday', 'et-cmode', 'et-asr-auto'];
+const COPY_JSON = 'english-tutor.json', COPY_LS = ['et-theme', 'et-fs', 'et-font', 'et-gloss', 'et-level', 'et-goal', 'et-newday', 'et-cmode', 'et-asr-auto', 'et-loop'];
 const lastCopy = () => +lsGet('et-copy') || 0;
 const dayName = t => { const d = new Date(t), k = dayKey(d), y = new Date(); y.setDate(y.getDate() - 1); return k === dayKey() ? 'сегодня' : k === dayKey(y) ? 'вчера' : d.toLocaleDateString('ru', { day: 'numeric', month: 'long', ...(d.getFullYear() !== y.getFullYear() ? { year: 'numeric' } : {}) }); };
 const nBooks = n => `${n} ${plural(n, 'книга', 'книги', 'книг')}`, nWords = n => `${n} ${plural(n, 'слово', 'слова', 'слов')}`, nDays = n => `${n} ${plural(n, 'день', 'дня', 'дней')} занятий`;
@@ -3199,6 +3452,7 @@ async function copyFiles(sound) {
       if (voice) { q.sound = `sound/${name}.${/mp4|m4/.test(voice.type) ? 'm4a' : 'mp3'}`; q.type = voice.type; files.push([q.sound, voice]); }
       out.parts.push(q);
     }
+    if (b.txt) { const t = await getFile(b.id + ':txt'); if (t) json(out.txt = `texts/${b.id}.json`, t); }
     list.push(out);
   }
   json(COPY_JSON, { app: 'english-tutor', v: 1, at: Date.now(), books: list, vocab, known: [...known], days, cache: lookCache, settings: Object.fromEntries(COPY_LS.map(k => [k, lsGet(k)]).filter(x => x[1])) });
@@ -3219,7 +3473,7 @@ function copySheet(back) {
         if (total > 3.9e9) throw new Error('big');
         const blob = await zip(files, n => { done += n; if (total > 3e7 && live(my)) btn.textContent = `Готовлю копию, ${Math.round(done / total * 100)}%`; });
         if (!live(my)) return;
-        file = new File([blob], `English Tutor ${dayKey()}.zip`, { type: 'application/zip' }); btn.disabled = false; btn.textContent = `Сохранить копию, ${mbs(blob.size)} МБ`;
+        file = new File([blob], `English Tutor ${dayKey()}.zip`, { type: 'application/zip' }); btn.disabled = false; btn.textContent = `Сохранить копию, ${mbs(blob.size)}\u00a0МБ`;
       } catch (e) { if (live(my)) btn.textContent = e.message === 'big' ? 'Файл слишком большой' : 'Не получилось собрать копию'; }
     };
     btn.onclick = async () => {
@@ -3232,7 +3486,7 @@ function copySheet(back) {
     note(); prepare();
     ownSound().then(n => {
       if (!n || !btn.isConnected) return;
-      el.querySelector('#cp-sw').innerHTML = swHTML('cp-s', 'Со звуком своих книг', `ещё ${mbs(n)} МБ. Звук книг из библиотеки скачается сам`, false);
+      el.querySelector('#cp-sw').innerHTML = swHTML('cp-s', 'Со звуком своих книг', `ещё ${mbs(n)}\u00a0МБ. Звук книг из библиотеки скачается сам`, false);
       el.querySelector('#cp-s').onclick = e => { sound = !sound; setSw(e.currentTarget, sound); prepare(); };
     });
   }, { back });
@@ -3273,7 +3527,7 @@ const doneText = r => r.books || r.words ? `Добавлено: ${listed([r.book
 function doneSheet(r) {
   const silent = books.filter(b => libOf(b) && b.parts.some(p => p.mute)), size = libSize(silent.flatMap(b => b.parts.map((p, i) => p.mute ? libOf(b).parts[i] : {})));
   if (!size) { closeSheet(); toast(doneText(r), 4000); return; }
-  openSheet('Готово', `<div class="box"><b>${doneText(r)}</b><p>Читать можно сразу. Звук книг из библиотеки в копию не входит, его нужно скачать ещё раз: сейчас или потом, из самой книги.</p><button class="btn primary" id="cp-dl">Скачать звук, ${mbs(size)} МБ</button></div>`, el => {
+  openSheet('Готово', `<div class="box"><b>${doneText(r)}</b><p>Читать можно сразу. Звук книг из библиотеки в копию не входит, его нужно скачать ещё раз: сейчас или потом, из самой книги.</p><button class="btn primary" id="cp-dl">Скачать звук, ${mbs(size)}\u00a0МБ</button></div>`, el => {
     el.querySelector('#cp-dl').onclick = async () => { closeSheet(); for (const b of silent.sort(recent)) if (books.includes(b) && !await fetchSound(b)) break; };
   });
 }
@@ -3282,13 +3536,14 @@ async function restoreCopy(data, get) {
   const back = cur?.id; audio.pause(); loadSeq++; loading = wantPlay = false; resumeAt = null; cur = tr = null; audio.removeAttribute('src'); audio.load();
   for (const c of data.books) {
     let b = twin(c); const fresh = !b;
-    if (fresh) { const { cover, coverType, parts, importing: _, ...rest } = c; b = { ...rest, id: books.some(x => x.id === c.id) ? newId('b') : c.id, cover: await get(cover, coverType), parts: [] }; if (b.cover) b.cover = new Blob([await b.cover.arrayBuffer()], { type: coverType || 'image/jpeg' }); r.books++; }
+    if (fresh) { const { cover, coverType, parts, txt, importing: _, ...rest } = c; b = { ...rest, id: books.some(x => x.id === c.id) ? newId('b') : c.id, cover: await get(cover, coverType), parts: [] }; if (b.cover) b.cover = new Blob([await b.cover.arrayBuffer()], { type: coverType || 'image/jpeg' }); r.books++; }
+    if (c.txt && !b.txt) { const t = await get(c.txt); if (t) { await putFile(b.id + ':txt', JSON.parse(await t.text())); b.txt = true; } }
     ids[c.id] = b.id;
     for (const [i, q] of c.parts.entries()) {
       const { text, sound, type, ...rest } = q; let p = b.parts[i];
       if (!p) { p = { ...rest, key: `${b.id}:${i}`, tr: null, trPartial: false, mute: true }; b.parts.push(p); }
       keys[q.key] = p.key;
-      const t = (!p.tr || p.trPartial && !q.trPartial) && await get(text); if (t) { await putFile(p.key + ':tr', JSON.parse(await t.text())); Object.assign(p, { tr: p.key + ':tr', trPartial: !!q.trPartial, words: q.words, v: q.v }); }
+      const t = (!p.tr || p.trPartial && !q.trPartial) && await get(text); if (t) { await putFile(p.key + ':tr', JSON.parse(await t.text())); Object.assign(p, { tr: p.key + ':tr', trPartial: !!q.trPartial, words: q.words, v: q.v, exact: q.exact }); }
       const a = p.mute && await get(sound, type); if (a) { await putFile(p.key, new Blob([await a.arrayBuffer()], { type: type || 'audio/mpeg' })); delete p.mute; }
     }
     if (!fresh && (c.last || 0) > (b.last || 0)) Object.assign(b, { pos: c.pos, speed: c.speed, mode: c.mode, last: c.last });
@@ -3356,6 +3611,312 @@ async function attachSound(b, files) {
   await putBook(b); toast(n ? `Звук добавлен: ${n} ${plural(n, 'часть', 'части', 'частей')}` : 'Имена файлов не совпали с частями книги', 3500);
   if (n && cur === b) loadPart(b.pos.part, at(), false);
 }
+
+/* ---------- exact text: the words, commas and paragraphs come from the book itself, their timing from the recognised speech ----------
+   From here to "own books" it is pure code: tools/exact.mjs takes it to prepare the texts of the library. Kinds of a paragraph:
+   1 prose, 2 the first line of a verse, 3 its next line, 4 a heading, 5 what the reader says and the book has not (the LibriVox announcement) */
+const PROSE = 1, VERSE = 2, LINE = 3, HEAD = 4, VOX = 5, ITALIC = 8;
+const plainTok = w => w.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+// a plain text → blocks: paragraphs are divided by empty lines, short lines together are a verse; "# " opens a heading, "~ " a remark of the reader
+function textBlocks(txt) {
+  txt = txt.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'); const all = txt.split('\n'), empty = all.filter(l => !l.trim()).length;
+  const flat = empty < all.length / 12 && all.some(l => l.length > 120), out = [];   // a file with a paragraph on every line
+  for (const raw of flat ? all : txt.split(/\n\s*\n/)) {
+    const lines = raw.split('\n').map(l => l.trimEnd()).filter(l => l.trim()), one = lines[0]?.trim();
+    if (!one || lines.every(l => /^\s*(\*\s*)+$/.test(l)) || /^\[(Illustration|Picture)/.test(one)) continue;
+    if (/^[#~] /.test(one)) out.push({ k: one[0] === '#' ? HEAD : VOX, lines: [lines.map(l => l.trim()).join(' ').slice(2)] });
+    else if (/^chapter\b/i.test(one) && lines.length < 4 && one.length < 60) for (const l of lines) out.push({ k: HEAD, lines: [l.trim()] });
+    else if (lines.length === 1 && one.length < 60 && (/^[IVXL]+\.?$/.test(one) || one === one.toUpperCase() && /[A-Z]{2}/.test(one) && !/[.!?”"]$/.test(one))) out.push({ k: HEAD, lines: [one] });
+    else if (lines.length > 1 && lines.slice(0, -1).every(l => l.length < 53)) out.push({ k: VERSE, lines: lines.map(l => l.trim()) });
+    else out.push({ k: PROSE, lines: [lines.map(l => l.trim()).join(' ')] });
+  }
+  return out;
+}
+// a book as blocks [{ k, lines }] → words [{ w, n, k }]; k stands on the first word of every paragraph, ITALIC is added to the words printed in italics
+function bookWords(blocks) {
+  const out = []; let italic = false, was = HEAD;
+  for (const b of blocks) {
+    const from = out.length;
+    b.lines.forEach((line, i) => {
+      let k = b.k === VERSE && i ? LINE : b.k, lead = '';
+      const text = line.replace(/\u00ad/g, '').replace(/\u00a0/g, ' ').replace(/-{2,}/g, m => '—'.repeat(Math.ceil(m.length / 2))).replace(/\.\s\.\s\.(\s\.)?/g, '…').replace(/\s+/g, ' ').trim();
+      for (const tok of text.split(' ')) for (const raw of tok.match(/[^—]*—+[”’"')\]_]*|[^—]+/g) || []) {
+        const on = italic || /^[^A-Za-z0-9]*_/.test(raw); if ((raw.match(/_/g) || []).length % 2) italic = !italic;
+        const w = raw.replace(/_/g, ''), n = plainTok(w);
+        if (!n) { if (!w) continue; if (/[“‘("'[]$/.test(w) || !out.length || k) lead += w; else out[out.length - 1].w += (tok === raw && /^[—–-]/.test(w) ? ' ' : '') + w; continue; }
+        const x = { w: lead + w, n }; if (k || on) x.k = (k || 0) + (on ? ITALIC : 0);
+        out.push(x); lead = ''; k = 0;
+      }
+    });
+    // "HIGH above the city": the capitals of a chapter's first words belong to the page, not to the text
+    if (b.k === PROSE && was === HEAD) { const caps = x => x && x.n.length > 1 && /[A-Z]/.test(x.w) && x.w === x.w.toUpperCase(); let z = from; while (caps(out[z]) && z - from < 5) z++; if (z > from && z - from < 5) for (let q = from; q < z; q++) out[q].w = q > from ? out[q].w.toLowerCase() : out[q].w.replace(/[A-Z].*/, m => m[0] + m.slice(1).toLowerCase()); }
+    was = b.k;
+  }
+  return out;
+}
+const alike = (a, b) => {   // 1 for the same word, 0 for nothing in common
+  if (a === b) return 1; const n = a.length, m = b.length; if (!n || !m) return 0;
+  let row = Array.from({ length: m + 1 }, (_, j) => j);
+  for (let i = 1; i <= n; i++) { let d = row[0]; row[0] = i; for (let j = 1; j <= m; j++) { const t = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = t; } }
+  return 1 - row[m] / Math.max(n, m);
+};
+// pairs [i, j] of words that are surely the same: runs of four words met only once in the book, chained in order without big leaps
+function anchors(A, B, N = 4) {
+  const key = (X, i) => { let s = ''; for (let k = 0; k < N; k++) s += X[i + k].n + ' '; return s; }, once = new Map(), hits = [];
+  for (let j = 0; j + N <= B.length; j++) { const s = key(B, j); once.set(s, once.has(s) ? -1 : j); }
+  for (let i = 0; i + N <= A.length; i++) { const j = once.get(key(A, i)); if (j >= 0) hits.push([i, j]); }
+  const score = [], from = []; let best = -1;
+  hits.forEach(([i, j], x) => {
+    score[x] = N; from[x] = -1;
+    for (let y = x - 1; y >= 0 && x - y < 240; y--) {
+      const di = i - hits[y][0], dj = j - hits[y][1]; if (dj <= 0) continue;
+      const v = score[y] + Math.min(N, di, dj) - .5 * Math.log2(1 + Math.abs(di - dj)) - .04 * Math.abs(di - dj); if (v > score[x]) { score[x] = v; from[x] = y; }
+    }
+    if (best < 0 || score[x] > score[best]) best = x;
+  });
+  const chain = []; for (let x = best; x >= 0; x = from[x]) chain.push(hits[x]); chain.reverse();
+  const pairs = []; let i1 = -1, j1 = -1;
+  for (const [i, j] of chain) for (let k = 0; k < N; k++) if (i + k > i1 && j + k > j1) pairs.push([i1 = i + k, j1 = j + k]);
+  return pairs;
+}
+// the cheapest way to turn A[a0..a1) into B[b0..b1): pairs of words, words only heard, words only printed
+function pairUp(A, B, a0, a1, b0, b1, at) {
+  const n = a1 - a0, m = b1 - b0; if (!n || !m || n * m > 6e6) return;
+  const W = m + 1, cost = new Float32Array((n + 1) * W), step = new Uint8Array((n + 1) * W);
+  for (let i = 1; i <= n; i++) { cost[i * W] = i * .72; step[i * W] = 1; } for (let j = 1; j <= m; j++) { cost[j] = j * .72; step[j] = 2; }
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
+    const s = alike(A[a0 + i - 1].n, B[b0 + j - 1].n), x = i * W + j, d = cost[x - W - 1] + (s === 1 ? 0 : 1.3 - s * .9), u = cost[x - W] + .72, l = cost[x - 1] + .72;
+    if (d <= u && d <= l) cost[x] = d; else if (u <= l) { cost[x] = u; step[x] = 1; } else { cost[x] = l; step[x] = 2; }
+  }
+  for (let i = n, j = m; i || j;) { const s = step[i * W + j]; if (i && j && !s) at[b0 + --j] = a0 + --i; else if (s === 1) i--; else j--; }
+}
+// which heard word stands for which printed one: at[j] is an index in A or -1
+function matchBook(heard, book, whole) {
+  const A = [];
+  for (const [w, s, e] of heard) {   // the recogniser cuts "look-out" and "o'clock" in two
+    const last = A[A.length - 1], n = plainTok(w);
+    if (last && (glued(w) || /^['’](clock|t|ll|re|ve|d|m)\b/i.test(w))) { last.w += w; last.e = e; last.n = plainTok(last.w); } else if (n) A.push({ w, s, e, n });
+  }
+  const sure = A.length > 3 && book.length > 3 ? anchors(A, book) : []; if (sure.length < Math.min(24, A.length / 4)) return null;
+  const [i0, j0] = sure[0], [iz, jz] = sure[sure.length - 1], b0 = whole ? 0 : Math.max(0, j0 - Math.round(i0 * 1.3) - 12), b1 = whole ? book.length : Math.min(book.length, jz + Math.round((A.length - iz) * 1.3) + 12);
+  const at = new Int32Array(book.length).fill(-1); let pi = 0, pj = b0;
+  for (const [i, j] of [...sure, [A.length, b1]]) { pairUp(A, book, pi, i, pj, j, at); if (i < A.length) at[j] = i; pi = i + 1; pj = j + 1; }
+  let first = at.findIndex(x => x >= 0), last = book.length - 1; while (at[last] < 0) last--;
+  if (!whole) {   // outside a chapter chance pairs would drag in its neighbour's words: from the sure ones go on while the words agree
+    const ok = j => at[j] >= 0 && A[at[j]].n === book[j].n, edge = (j, d) => { let z = j; for (let miss = 0, k = j + d; k >= 0 && k < book.length && miss < 6; k += d) if (ok(k)) { if (miss < 2 || ok(k + d)) z = k; miss = 0; } else miss++; return z; };
+    first = edge(j0, -1); last = edge(jz, 1); for (let j = 0; j < book.length; j++) if (j < first || j > last) at[j] = -1;
+  }
+  return { A, at, first, last };
+}
+/* heard: [[word, start, end], …]; book: bookWords(). whole: the book is exactly this recording, otherwise the recording is found inside it.
+   → { words: [[word, start, end, kind?], …], fixed: [[heard, printed, time], …], share } or null if this is another book */
+function exactText(heard, book, { whole = false, end = 0, log } = {}) {
+  const m = matchBook(heard, book, whole); if (!m) return null;
+  const { A, at } = m, first = whole ? 0 : m.first, last = whole ? book.length - 1 : m.last, out = [], fixed = [], cost = ws => ws.reduce((n, x) => n + x.n.length + 1.5, 0), mean = (A[A.length - 1].e - A[0].s) / cost(A);
+  let same = 0, lost = 0, prev = null, i = at[m.first];   // prev: { x: its row in out, n: what was heard, b: what is printed }
+  const edge = run => { if (!run.length) return; log?.('said', run.map(x => x.w).join(' '), run[0].s); run.forEach((x, k) => out.push([x.w, x.s, x.e, k ? 0 : VOX])); };
+  edge(A.slice(0, i));
+  for (let j = m.first; j <= m.last; j++) {
+    if (at[j] < 0) continue;
+    const a = { ...A[at[j]] }, b = book[j], run = A.slice(i, at[j]);
+    // heard with no pair: a piece of its neighbour ("water rat" for "Water-rat"), a few words the reader added, or noise
+    while (run.length && prev && alike(prev.n + run[0].n, prev.b.n) > alike(prev.n, prev.b.n)) { const r = run.shift(); prev.n += r.n; prev.x[2] = r.e; }
+    while (run.length && alike(run[run.length - 1].n + a.n, b.n) > alike(a.n, b.n)) { const r = run.pop(); a.n = r.n + a.n; a.w = r.w + ' ' + a.w; a.s = r.s; }
+    if (run.length) {
+      const t = run.map(x => x.n).join(' '), near = book.slice(Math.max(0, j - 14), j + 14).map(x => x.n).join(' '), keep = run.length > 4 && !near.includes(t);
+      log?.(keep ? 'extra' : 'drop', run.map(x => x.w).join(' '), run[0].s); if (keep) { for (const x of run) out.push([x.w, x.s, x.e, 0]); prev = null; }
+    }
+    // printed with no pair: the recogniser lost it if there is time for it, the reader left it out if there is none
+    let q = j; while (q > first && at[q - 1] < 0) q--;
+    if (q < j) {
+      const ws = book.slice(q, j), p = out[out.length - 1], from = p ? p[2] : 0, room = a.s - from, want = cost(ws) * mean, text = ws.map(x => x.w).join(' ');
+      if (room >= want * .45) {
+        log?.('fill', text, from); const k = Math.min(room, want * 1.6) / want; let t = from + Math.max(0, room - want * 1.6) / 2;
+        for (const x of ws) { const d = cost([x]) * mean * k; out.push([x.w, t, t + d * .94, x.k || 0]); t += d; }
+      } else if (ws.length < 3 && p) {   // a short word swallowed by its neighbour shares its time
+        log?.('squeeze', text, from); const all = [{ n: plainTok(p[0]) }, ...ws], sum = cost(all), s0 = p[1], len = Math.max(p[2], a.s - .02) - s0; let t = s0;
+        all.forEach((x, k) => { const d = len * cost([x]) / sum; if (k) out.push([x.w, t, t + d, x.k || 0]); else p[2] = t + d; t += d; });
+      } else { log?.('skip', text, from); lost = [...ws].reverse().find(z => z.k & 7)?.k & 7 || lost; }
+    }
+    let k = b.k || 0; if (!(k & 7) && lost) k += lost; lost = 0;
+    const x = [b.w, a.s, a.e, k]; out.push(x); prev = { x, n: a.n, b }; if (a.n === b.n) same++; else fixed.push([a.w, b.w, a.s]);
+    i = at[j] + 1;
+  }
+  const rest = book.slice(m.last + 1, last + 1), left = A.slice(i);
+  if (rest.length && !left.length && end) { let t = out[out.length - 1][2] + .2; const k = Math.min(1, (end - t) / (cost(rest) * mean)); if (k > .45) for (const x of rest) { const d = cost([x]) * mean * k; out.push([x.w, t, t + d * .94, x.k || 0]); t += d; } }
+  edge(left);
+  let t = 0; const words = out.map(([w, s, e, k]) => { s = Math.max(s, t); e = Math.max(e, s + .02); t = s; const r = [w, +s.toFixed(2), +e.toFixed(2)]; if (k) r.push(k); return r; });
+  return { words, fixed, share: same / A.length };
+}
+// words with paragraphs → the compact transcript, a segment is a paragraph
+function exactCompact(words, d) {
+  const s = []; for (const w of words) { if (!s.length || (w[3] || 0) & 7) s.push([w[1], w[2], []]); const g = s[s.length - 1]; g[2].push(w); g[1] = Math.max(g[1], w[2]); }
+  return { d, s, exact: true };
+}
+
+/* ---------- own books: the exact text comes from an epub, fb2 or txt of the same book ---------- */
+const TEXT_RE = /\.(epub|fb2|fb2\.zip|txt|md|html?|xhtml)$/i;
+const decodeText = async (blob, html) => {
+  const bytes = new Uint8Array(await blob.arrayBuffer()), said = new TextDecoder('latin1').decode(bytes.subarray(0, 600)).match(/(?:encoding|charset)=["']?([\w-]+)/i)?.[1];
+  if (bytes[0] === 0xFF && bytes[1] === 0xFE) return new TextDecoder('utf-16le').decode(bytes);
+  if (html && said) try { return new TextDecoder(said).decode(bytes); } catch {}
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { return new TextDecoder('windows-1252').decode(bytes); }
+};
+// a page of an epub or an fb2 → blocks. Italics are written as _word_, the way plain texts of books do it
+function pageBlocks(doc) {
+  const out = [], text = el => { let s = ''; for (const n of el.childNodes) { if (n.nodeType === 3) s += n.data; else if (n.nodeType === 1) { const t = n.localName.toLowerCase(); if (t === 'br') s += '\n'; else if (!/^(sup|script|style|image|img|binary|table)$/.test(t) && !/noteref|note/.test(n.getAttribute('type') || n.getAttribute('epub:type') || '')) { const x = text(n); s += /^(i|em|emphasis)$/.test(t) && x.trim() ? x.replace(/^(\s*)([\s\S]*?)(\s*)$/, '$1_$2_$3') : x; } } } return s; };
+  const add = (k, s) => { const lines = s.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean); if (!lines.length) return; if (k === PROSE && lines.length > 1 && lines.every(l => l.length < 70)) out.push({ k: VERSE, lines }); else if (k === VERSE) out.push({ k, lines }); else out.push({ k, lines: [lines.join(' ')] }); };
+  (function walk(el) {
+    for (const n of el.children) {
+      const t = n.localName.toLowerCase();
+      if (/^(script|style|head|binary|description|nav|table|svg|image)$/.test(t) || t === 'body' && n.getAttribute('name') === 'notes') continue;
+      if (/^h[1-6]$|^subtitle$/.test(t) || t === 'p' && n.parentNode.localName === 'title') add(HEAD, text(n).replace(/\n/g, ' '));
+      else if (t === 'stanza') { const v = [...n.children].filter(x => x.localName === 'v').map(text); if (v.length) add(VERSE, v.join('\n')); }
+      else if (t === 'p' || t === 'li' || t === 'text-author' || !n.children.length || ![...n.children].some(x => /^(p|div|h[1-6]|ul|ol|li|section|blockquote|body|title|poem|stanza|epigraph|cite|article|main|subtitle|figure|hr|table)$/i.test(x.localName))) add(PROSE, text(n));
+      else walk(n);
+    }
+  })(doc.documentElement);
+  return out;
+}
+async function readBookText(file) {
+  const page = (s, type) => pageBlocks(new DOMParser().parseFromString(s, type)), head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+  if (head[0] === 0x50 && head[1] === 0x4B) {
+    const z = await unzip(file), names = [...z.keys()], get = async n => decodeText(await z.get(n)(), true), fb = names.find(n => /\.fb2$/i.test(n)); if (fb) return page(await get(fb), 'application/xml');
+    const box = names.includes('META-INF/container.xml') && new DOMParser().parseFromString(await get('META-INF/container.xml'), 'application/xml').querySelector('rootfile')?.getAttribute('full-path');
+    if (!box || !z.has(box)) throw new Error('format');
+    const opf = new DOMParser().parseFromString(await get(box), 'application/xml'), dir = box.replace(/[^/]*$/, ''), href = new Map([...opf.getElementsByTagNameNS('*', 'item')].map(i => [i.getAttribute('id'), i.getAttribute('href')])), out = [];
+    for (const r of opf.getElementsByTagNameNS('*', 'itemref')) { const n = new URL(href.get(r.getAttribute('idref')) || '', 'http://x/' + dir).pathname.slice(1), name = [n, decodeURIComponent(n)].find(x => z.has(x)); if (name) out.push(...page(await get(name), 'text/html')); }
+    return out;
+  }
+  const s = await decodeText(file, /\.(fb2|x?html?)$/i.test(file.name));
+  return /^\s*(<\?xml[\s\S]{0,300}?)?<FictionBook/i.test(s) ? page(s, 'application/xml') : /^\s*<(!doctype|html|\?xml)/i.test(s) ? page(s, 'text/html') : textBlocks(s);
+}
+const heardOf = c => c.s.flatMap(sg => sg[2]);
+// a part that has just been transcribed takes the words from the book, if you gave it one
+async function sharpen(b, p, c) {
+  if (!b.txt || c.partial || c.exact) return c;
+  const blocks = await getFile(b.id + ':txt'), r = blocks && exactText(heardOf(c), bookWords(blocks)); if (!r || r.share < .55) return c;
+  p.exact = true; return { ...exactCompact(r.words, c.d), ...(c.w && { w: c.w }) };
+}
+const textFixed = n => `${n} ${plural(n, 'слово', 'слова', 'слов')}`;
+let pendingText = null;
+$('#f-text').onchange = e => { const f = e.target.files[0], b = pendingText; e.target.value = ''; pendingText = null; if (f && b) exactBook(b, f); };
+async function exactBook(b, file) {
+  const parts = b.parts.filter(p => p.tr && !p.trPartial), fixed = []; let n = 0, book, blocks;
+  openSheet('Точный текст', `<div class="box" id="ex-box"><b>Сверяю с книгой</b><p id="ex-t">Читаю файл</p>${bar(0)}</div>`, () => {});
+  const say = (t, p) => { const x = $('#ex-t'); if (x) { x.textContent = t; $('#ex-box .track').style.setProperty('--p', pct(p) + '%'); } return new Promise(r => setTimeout(r, 30)); };
+  const end = (title, text, more = '') => { if ($('#ex-box')) openSheet('Точный текст', `<div class="box"><b>${title}</b><p>${text}</p>${more ? '' : '<button class="btn primary" id="ex-again">Выбрать другой файл</button>'}</div>${more}`, el => { el.querySelector('#ex-again')?.addEventListener('click', () => pickText(b)); el.querySelector('#ex-ok')?.addEventListener('click', () => closeSheet()); }); else toast(title); };
+  try { blocks = await readBookText(file); book = bookWords(blocks); } catch { return end('Не получилось прочитать файл', 'Подойдут epub, fb2 и txt без защиты от копирования.'); }
+  if (book.length < 40) return end('В этом файле нет английского текста', 'Нужна та же книга на английском: epub, fb2 или txt.');
+  for (const [i, p] of parts.entries()) {
+    await say(`Часть ${i + 1} из ${parts.length}`, i / parts.length);
+    const c = await getFile(p.tr), r = c && exactText(heardOf(c), book); if (!r || r.share < .55) continue;
+    const t = { ...exactCompact(r.words, c.d), ...(c.w && { w: c.w }) }; await putFile(p.tr, t); p.exact = true; p.words = r.words.length; n++; fixed.push(...r.fixed.filter(x => plainTok(x[0]) !== plainTok(x[1])));
+    if (cur === b && b.parts[b.pos.part] === p) liveTranscript(t);
+  }
+  if (parts.length && !n) return end('Это другая книга', 'Ни одна часть записи не совпала с этим текстом. Нужна та же книга на английском.');
+  await putFile(b.id + ':txt', blocks); b.txt = true; await putBook(b); if (curTab === 'books' && !readerOpen()) render();
+  if (!parts.length) return end('Текст книги сохранён', 'Как только часть расшифруется, её слова сразу станут точными.', '<div class="acts"><button class="btn primary" id="ex-ok">Понятно</button></div>');
+  // the names and the rare words tell most about the work done
+  const seen = new Set(), odd = ([, w]) => (/^[A-Z]/.test(w) ? 1e4 : 0) + (freqRank.get(cleanTok(w)) ?? 25000), near = ([h, w]) => { const s = alike(plainTok(h), plainTok(w)); return s > .4 && s < .95; };
+  const show = fixed.map(([h, w]) => [h.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ''), bareWord(w)]).filter(x => !/\d/.test(x.join('')) && x[1].length > 3 && x[0].length > 2 && near(x) && !seen.has(x[1].toLowerCase()) && seen.add(x[1].toLowerCase())).sort((x, y) => odd(y) - odd(x)).slice(0, 5);
+  end(fixed.length ? `Исправлено ${textFixed(fixed.length)}` : 'Текст уже был точным', `${n < b.parts.length ? `Сверено ${n} из ${b.parts.length} частей. Остальные станут точными, когда у них появится расшифровка.` : 'Слова, знаки и абзацы теперь как в книге.'}`, `${show.length ? `<div class="sub">Было и стало</div>${show.map(([h, w]) => `<div class="opt st ex-r"><span class="v">${esc(h)}</span><b>${esc(w)}</b></div>`).join('')}` : ''}<div class="acts"><button class="btn primary" id="ex-ok">Понятно</button></div>`);
+}
+const pickText = b => { pendingText = b; $('#f-text').click(); };
+const exactSheet = (b, back) => openSheet('Точный текст', `<div class="box"><b>Распознавание путает имена и редкие слова</b><p>Добавьте эту же книгу файлом epub, fb2 или txt. Слова, знаки и абзацы станут как на странице, а время каждого слова останется от записи.</p><button class="btn primary" id="ex-pick">Выбрать файл книги</button></div>${b.txt ? '<p class="cap">Текст этой книги уже сверен. Можно заменить файл.</p>' : ''}`, el => { el.querySelector('#ex-pick').onclick = () => pickText(b); }, { back });
+// the texts of the library were checked against the printed books: the new ones come by themselves, the sound stays
+async function freshTexts() {
+  for (const b of books.slice()) {
+    const c = libOf(b); if (!c || b.importing) continue; let n = 0;
+    for (const [i, p] of b.parts.entries()) {
+      const q = c.parts[i]; if (!q?.v || !p.tr || p.v === q.v) continue;
+      try { const r = await fetch(q.tr); if (!r.ok) break; const t = await r.json(); await putFile(p.tr, t); p.v = q.v; p.words = heardOf(t).length; n++; if (cur === b && b.pos.part === i && tr) liveTranscript(t); } catch { break; }
+    }
+    if (n && books.includes(b)) await putBook(b);
+  }
+}
+
+/* ---------- new words of a part, to look through before listening ----------
+   The library brings them with its texts (tools/words.txt). For your own books they are chosen by frequency and translated on request */
+const NEW_N = 10, AHEAD = 900;   // from a long file: the words of the next fifteen minutes
+// list: [[time, how many words, dictionary form, translation], …], the time finds the place whatever text the part has
+const placeWords = list => (tr && list || []).map(([t, n, lemma, ru]) => {
+  const W = tr.words, i = Math.max(0, findWord(t + .02)), j = Math.min(W.length - 1, i + n - 1);
+  return { t, n, i, j, lemma, ru, word: bareWord(joinWords(W.slice(i, j + 1).map(x => x.w))).toLowerCase() };
+});
+const inVocab = x => findVocab(x.word) || findVocab(x.lemma), isKnown = x => x.n === 1 && (known.has(cleanTok(x.word)) || known.has(cleanTok(x.lemma)));
+const freshWords = () => placeWords(tr?.list).filter(x => !isKnown(x) && !inVocab(x));
+const nNew = n => `${n} ${plural(n, 'новое слово', 'новых слова', 'новых слов')}`;
+const looked = new Set();   // parts whose list was opened: no need to offer it again
+function pickNew() {
+  const W = tr.words, long = partDur() > 2400, a = long ? at() - 5 : 0, z = long ? a + AHEAD : Infinity, seen = new Map();
+  W.forEach((w, i) => {
+    const k = tr.segs[w.seg].k; if (w.s < a || w.s > z || k === HEAD || k === VOX) return;
+    const t = cleanTok(w.w), b = baseForm(t), e = seen.get(b) || { i, n: 0, t }; e.n++; if (w.name) e.name = true; seen.set(b, e);
+  });
+  // not the everyday ones and not the oddities: around the ten thousandth word, the ones met more than once first
+  const use = e => Math.abs(Math.min(e.r, 21000) - 10500) - 1500 * Math.min(e.n, 4);
+  return [...seen].map(([b, e]) => ({ ...e, b, r: freqRank.get(b) ?? 30000 })).filter(e => e.t.length > 3 && !e.name && e.r > 6500 && !known.has(e.t) && !known.has(e.b) && wordStatus(e.t) !== 'learning')
+    .sort((x, y) => use(x) - use(y)).slice(0, NEW_N).sort((x, y) => x.i - y.i).map(e => ({ t: W[e.i].s, n: 1, i: e.i, j: e.i, word: e.t, lemma: e.b, ru: null }));
+}
+// the commonest of the forms a word can come from: "ransacking" → ransack
+function baseForm(t) {
+  const c = [t], add = (re, to) => { if (re.test(t)) c.push(t.replace(re, to)); };
+  add(/'s$/, ''); add(/ies$/, 'y'); add(/ied$/, 'y'); add(/es$/, ''); add(/s$/, ''); add(/ed$/, ''); add(/ed$/, 'e'); add(/ing$/, ''); add(/ing$/, 'e'); add(/(.)\1(ed|ing)$/, '$1');
+  return c.filter(x => x.length > 2).reduce((m, x) => (freqRank.get(x) ?? 1e6) < (freqRank.get(m) ?? 1e6) ? x : m, t);
+}
+async function translateNew(rows, each) {
+  const near = x => sentenceAround(x.i).text;
+  if (aiKey()) {
+    const S = { type: 'object', properties: Object.fromEntries(rows.map((_, k) => ['w' + (k + 1), { type: 'string' }])), required: rows.map((_, k) => 'w' + (k + 1)), additionalProperties: false };
+    try {
+      const r = await askJSON(`You are a concise English tutor for a Russian-speaking learner. Before listening to a chapter the learner looks through its new words. For every numbered word below, AS USED in its sentence, return in the field with its number: the dictionary form, then " | ", then a short Russian translation that fits this context (one to three words, no explanations). If the word is part of a phrasal verb or idiom in the sentence, translate it with that meaning.\n\n${rows.map((x, k) => `w${k + 1}: "${x.word}" in "${near(x).slice(0, 300)}"`).join('\n')}`, S);
+      rows.forEach((x, k) => { const [l, ru] = String(r['w' + (k + 1)] || '').split('|').map(s => s.trim()); if (ru) { x.lemma = l || x.lemma; x.ru = ru; } else x.ru = ''; each(x, k); }); if (rows.some(x => x.ru)) return;
+    } catch (e) { if (AI_ERR[e?.code]) toast(AI_ERR[e.code], 4000); }
+  }
+  const left = rows.map((x, k) => [x, k]), one = async () => { for (let q; (q = left.shift());) { const [x, k] = q, d = await dictWord(x.lemma); x.ru = d.translation_ru || ''; each(x, k); } };
+  await Promise.all([one(), one(), one()]);
+}
+function newEntry(x) {
+  const W = tr.words, s = sentenceAround(x.i);
+  return { id: newId('w'), word: x.word, lemma: x.lemma, pos: '', translation_ru: x.ru, meaning_en: '', example: '', note: '', sentence: s.text, bookId: cur.id, partKey: cur.parts[cur.pos.part].key, wordStart: W[x.i].s, wordEnd: W[x.j].e, sentStart: tr.segs[W[s.a].seg].s, sentEnd: tr.segs[W[s.b].seg].e, phrase: x.n > 1, added: Date.now(), box: 0, due: Date.now(), reps: 0 };
+}
+function wordsSheet() {
+  if (!tr) return; if (!tr.list && !freqRank.size) { toast('Список частых слов ещё не загрузился. Нужен интернет', 4000); return; }
+  const b = cur, p = b.parts[b.pos.part], T = tr, part = b.pos.part, ready = !!T.list; let rows = ready ? placeWords(T.list).filter(x => !isKnown(x)) : pickNew(), open = -1;
+  audio.pause(); looked.add(p.key);
+  openSheet('Новые слова', `<p>${rows.length ? `Встретятся ${partDur() > 2400 && !ready ? 'в ближайшие 15 минут' : b.parts.length > 1 ? 'в этой части' : 'в этой книге'}. Отметьте те, что хотите выучить.` : 'Все слова этой части вам, похоже, знакомы.'}</p><div class="nw" id="nw">${rows.map((x, k) => `<div data-k="${k}"><button class="w1" aria-expanded="false"><b><span class="en">${esc(x.lemma)}</span>${I.speaker}</b><small></small></button><button class="ib bm">${I.mark}${I.markOn}</button><div class="ex"><div><p class="en"></p><button class="lnk dim">Уже знаю</button></div></div></div>`).join('')}</div>${rows.length ? '<div class="acts stick"><button class="btn primary" id="nw-all"></button></div>' : ''}`, el => {
+    const row = k => el.querySelector(`[data-k="${k}"]`), all = el.querySelector('#nw-all'), can = () => rows.filter(x => x && x.ru && !inVocab(x));
+    const mark = k => { const x = rows[k], on = !!inVocab(x), m = row(k).querySelector('.bm'); m.setAttribute('aria-pressed', on); m.setAttribute('aria-label', on ? 'Убрать из словаря' : 'В словарь'); m.disabled = x.ru === null; };
+    const text = k => { const x = rows[k]; row(k).querySelector('small').innerHTML = x.ru === null ? '<i class="wbars"></i>' : esc(x.ru || 'перевод не нашёлся'); row(k).querySelector('.en').textContent = x.lemma; mark(k); };
+    const foot = () => { if (!all) return; const n = can().length, wait = rows.some(x => x && x.ru === null), some = rows.some(x => x && inVocab(x)); all.disabled = wait || !n; all.classList.toggle('saved', !wait && !n); all.innerHTML = wait ? 'Ищу перевод' : n ? `Добавить ${some ? 'остальные' : 'все'}, ${n}` : `${I.check}Все в словаре`; };
+    const pop = k => anim(row(k).querySelector('.bm'), [{ transform: 'scale(.72)' }, { transform: 'scale(1.16)', offset: .55 }, { transform: 'none' }], 380);
+    const save = async ks => { const add = ks.map(k => rows[k]); for (const x of add.slice().reverse()) { vocab.unshift(newEntry(x)); setKnown(x.word, false); } ks.forEach((k, n) => setTimeout(() => { if (el.isConnected && row(k)) { mark(k); pop(k); } }, n * 55)); foot(); await saveVocab(); if (tr === T) paint(); };
+    rows.forEach((x, k) => {
+      const r = row(k); text(k);
+      r.querySelector('.w1').onclick = () => {
+        const s = sentenceAround(x.i), i = x.i - s.a, W = T.words.slice(s.a, s.b + 1); if (open >= 0 && open !== k) { row(open)?.classList.remove('open'); row(open)?.querySelector('.w1').setAttribute('aria-expanded', 'false'); }
+        open = k; r.classList.add('open'); r.querySelector('.w1').setAttribute('aria-expanded', 'true');
+        r.querySelector('.ex .en').innerHTML = W.map((w, q) => `${q ? gapOf(W[q - 1].w, w.w) : ''}${q >= i && q < i + x.n ? `<mark>${esc(w.w)}</mark>` : esc(w.w)}`).join('');
+        const g = T.segs[T.words[x.i].seg]; playClip(p.mute ? null : p.key, g.s, Math.max(g.e, T.words[x.j].e), r.querySelector('b'), g.t);
+      };
+      r.querySelector('.bm').onclick = () => { const v = inVocab(x); if (v) { dropWord(v, () => { if (el.isConnected) { mark(k); foot(); } }).then(() => { mark(k); foot(); }); mark(k); foot(); } else save([k]); };
+      r.querySelector('.lnk').onclick = () => {
+        for (const w of [x.word, x.lemma]) setKnown(w, true); if (tr === T) paint(); clip.pause(); open = -1; rows[k] = null; foot();
+        anim(r, [{ height: r.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], 260, GLIDE); setTimeout(() => r.remove(), calm.matches ? 0 : 250); toast(`«${x.lemma}» больше не предложу`, 3000);
+      };
+    });
+    foot(); if (all) all.onclick = () => save(rows.map((x, k) => x && x.ru && !inVocab(x) ? k : -1).filter(k => k >= 0));
+    // your own book: the translations come one by one and stay with its text
+    if (!ready && rows.length) translateNew(rows, (x, k) => { if (el.isConnected && rows[k]) { text(k); anim(row(k)?.querySelector('small'), [{ opacity: 0 }, { opacity: 1 }], 260); foot(); } }).then(async () => {
+      const list = rows.filter(x => x?.ru).map(x => [x.t, x.n, x.lemma, x.ru]); if (list.length < rows.length / 2 || partDur() > 2400) return;
+      const c = books.includes(b) && b.parts[part] === p && await getFile(p.tr); if (c) { c.w = list; await putFile(p.tr, c); if (tr === T) tr.list = list; }
+    });
+  }, { onClose: () => { clip.pause(); if (cur === b) drawDrill(); } });
+}
+// at the very start of a part, before the voice: the words that wait in it
+const wordsHint = () => !!tr?.list && !shadow && !blind && !loop && audio.paused && !wantPlay && cur.mode !== 'read' && at() < 3 && !looked.has(cur.parts[cur.pos.part].key) && freshWords().length > 2;
+const hintPanel = () => `<div class="dr-in"><div class="dr-h"><span>${nNew(freshWords().length)}<small>встретятся в этой ${cur.parts.length > 1 ? 'части' : 'книге'}</small></span><button class="lnk" data-d="words">Посмотреть</button></div></div>`;
 
 /* ---------- daily goal: minutes of listening, reading and cards ---------- */
 let days = {}, lastAct = 0, readTick = 0, daysT = null;
@@ -3442,6 +4003,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') sentenceStep(-1);
   else if (e.key === 'ArrowRight') sentenceStep(1);
   else if (e.key === 'r' || e.key === 'к') replaySentence();
+  else if ((e.key === 'l' || e.key === 'д') && readerOpen()) loop ? loopOff() : loopOn();
 });
 
 /* ---------- boot ---------- */

@@ -259,6 +259,8 @@ button.row:active{opacity:.55}
 .get::after{content:"";position:absolute;inset:-4px}
 .warn{margin-top:24px;padding:14px 18px;border-radius:var(--box);background:var(--bg-2);font-size:15px;line-height:1.42}
 .col>.warn:first-child{margin-top:20px}
+.warn-b{display:flex;gap:22px;margin:2px 0 -10px}
+.lnk.dim{color:var(--ink-2)}
 
 /* ---------- sheets: сгруппированные списки, как в «Настройках» ---------- */
 .sheet-wrap{position:fixed;inset:0 0 var(--kb,0px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--st) + 12px) 8px 8px;color:var(--ink)}
@@ -283,6 +285,11 @@ button.row:active{opacity:.55}
 .sheet:has(.lib-top) .sh-bar .ib{color:#fff;background:rgba(0,0,0,.2)}
 .sh-view p{padding:0 6px;color:var(--ink-2);font-size:15px;line-height:1.42;margin-bottom:14px}
 @media (min-width:600px){.sheet-wrap{align-items:center}.sheet{border-radius:36px}}
+.box{padding:18px 20px 20px;border-radius:var(--box);background:var(--cell)}
+.box b{display:block;font-size:20px;line-height:1.22;letter-spacing:-.018em;font-weight:700;text-wrap:balance}
+.sh-view .box p{text-wrap:pretty;padding:0;margin:6px 0 16px}
+.box .btn{width:100%;font-variant-numeric:tabular-nums}
+.sh-view .cap{text-wrap:pretty;margin:10px 0 20px;padding:0 20px;font-size:14px;line-height:1.4}
 .sub{font-size:15px;font-weight:600;color:var(--ink-2);margin:22px 6px 8px}
 .sub:first-child{margin-top:2px}
 .opt{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:54px;padding:10px 16px;background:var(--cell);line-height:1.25;transition:background .15s}
@@ -290,7 +297,13 @@ button.row:active{opacity:.55}
 .opt:not(:has(+ .opt)){border-radius:0 0 var(--box) var(--box)}
 :not(.opt)+.opt:not(:has(+ .opt)),.opt:first-child:not(:has(+ .opt)){border-radius:var(--box)}
 .opt+.opt::before{content:"";position:absolute;top:0;left:16px;right:16px;height:.5px;background:var(--line)}
-.opt:active{background:var(--fill-2)}
+.opt:not(.st):active{background:var(--fill-2)}
+#cp-sw:not(:empty)+.opt{margin-top:16px}
+.opt.bk-r .cov{width:46px;border-radius:10px}
+.opt.bk-r .ph{font-size:20px}
+.opt.bk-r>span:nth-child(2){flex:1;min-width:0}
+.opt.bk-r>.cov{flex:none}
+.opt.bk-r+.opt.bk-r::before{left:75px}
 .opt>svg:first-child{color:var(--ink)}
 .opt>svg:first-child+span{position:relative}
 .opt>span:first-of-type{flex:1;min-width:0}
@@ -467,6 +480,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .dr-h small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
 .dr-h .lnk{min-height:44px;margin:-6px -4px -6px 0;padding:0 4px;font-size:15px}
 .dr-b{display:flex;gap:7px;margin-top:8px}
+.dr-in>.track{margin:10px 8px 6px}
 .dr-b .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px}
 .dr-b .btn.sm{flex:0 0 48px}
 .lv{display:flex;align-items:center;gap:3px;height:22px}
@@ -684,6 +698,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 <div class="drop-ov">Отпустите, чтобы добавить книгу</div>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="f-files" accept="audio/*,.mp3,.m4a,.m4b,.json,application/json" multiple hidden>
+<input type="file" id="f-copy" accept=".zip,application/zip" hidden>
 <input type="file" id="f-dir" webkitdirectory multiple hidden>
 <audio id="audio" preload="metadata"></audio>
 
@@ -721,6 +736,7 @@ const I = {
   folder: ic('<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
   load: ic('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'), trash: ic('<path d="M4 7h16M9.5 7V4h5v3M6 7l1 13h10l1-13"/>'),
   edit: ic('<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8.5 19z"/>'), image: ic('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 3.5 3.5L16 13l4.5 4.5"/>'),
+  box: ic('<path d="M4 9v9.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V9M3 5h18v4H3zM9.5 13h5"/>', 24),
   lines: ic('<path d="M5 7h14M5 12h9M5 17h12"/>'), ru: ic('<path d="M3 6h10M8 4v2c0 5-2.2 8-5 9.5M5.5 10c1 2.5 3 4.5 5.5 5.5"/><path d="M12.5 20l4.2-10 4.3 10M14 16.7h5.5"/>'),
   here: solid('<path d="M4 6.2v11.6a1 1 0 0 0 1.5.86l9-5.8a1 1 0 0 0 0-1.72l-9-5.8A1 1 0 0 0 4 6.2z"/><rect x="17.5" y="5" width="2.6" height="14" rx="1.3"/>', 20),
   copy: ic('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
@@ -1157,7 +1173,8 @@ function compactTranscript(j) {
 /* ---------- import ---------- */
 const nat = (a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' });
 const stripExt = n => n.replace(/\.[^.]+$/, '');
-const baseKey = n => stripExt(n).toLowerCase().replace(/\s+/g, ' ').trim();
+const nameKey = n => n.toLowerCase().replace(/\s+/g, ' ').trim(), baseKey = n => nameKey(stripExt(n));   // a part is kept without its extension: "01. The Boy" has none to cut
+const isAudio = f => (f.type || '').startsWith('audio/') || AUDIO_RE.test(f.name);
 function commonPrefix(names) {
   if (names.length < 2) return '';
   let p = names[0];
@@ -1178,12 +1195,14 @@ function drawImport() {
     const row = $('#imp'), more = $('#imp-more');
     if (row) { row.querySelector('.track, .ring').style.setProperty('--p', pct(impP())); row.querySelector('b').textContent = importing.title; row.querySelector('small').textContent = impText() + (importing.at === 'own' ? '. Не закрывайте приложение' : ''); }
     if (more) more.textContent = `Докачиваю: ${impText()}`;
+    const here = $('#dl-more'); if (here) { here.textContent = impText(); here.closest('.dr-in').querySelector('.track').style.setProperty('--p', pct(impP())  + '%'); }
   });
 }
 const startImport = o => { importing = { got: 0, ...o }; if (curTab === 'books') render(); };
 async function importFiles(files, folderName) {
   if (importing) { toast('Подождите, добавляю предыдущую книгу'); return; }
-  const audios = files.filter(f => (f.type || '').startsWith('audio/') || AUDIO_RE.test(f.name));
+  const copy = files.find(f => /\.zip$/i.test(f.name)); if (copy) return openCopy(copy);
+  const audios = files.filter(isAudio);
   const jsons = files.filter(f => /\.json$/i.test(f.name));
   if (!audios.length) { toast('Нужны аудиофайлы книги, а рядом файлы расшифровки .json', 4000); return; }
   audios.sort((a, b) => nat(a.webkitRelativePath || a.name, b.webkitRelativePath || b.name));
@@ -1300,7 +1319,7 @@ async function attachTranscripts(b, files) {
   const map = new Map(files.filter(f => /\.json$/i.test(f.name)).map(f => [baseKey(f.name), f]));
   let n = 0;
   for (const p of b.parts) {
-    const jf = map.get(baseKey(p.name)); if (!jf) continue;
+    const jf = map.get(nameKey(p.name)); if (!jf) continue;
     try { const c = compactTranscript(JSON.parse(await jf.text())); await putFile(p.key + ':tr', c); p.tr = p.key + ':tr'; p.trPartial = false; p.words = c.s.reduce((k, sg) => k + sg[2].length, 0); if (c.d) p.duration = c.d; n++; } catch {}
   }
   await putBook(b);
@@ -1309,11 +1328,11 @@ async function attachTranscripts(b, files) {
   if (curTab === 'books') render();
 }
 let pendingAttach = null;
-$('#f-files').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; const t = pendingAttach; pendingAttach = null; if (!fs.length) return; t ? attachTranscripts(t, fs) : importFiles(fs, ''); };
+$('#f-files').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; const t = pendingAttach, s = pendingSound; pendingAttach = pendingSound = null; if (!fs.length) return; s ? attachSound(s, fs) : t ? attachTranscripts(t, fs) : importFiles(fs, ''); };
 $('#f-dir').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) importFiles(fs, (fs[0].webkitRelativePath || '').split('/')[0]); };
 const addSheet = () => openSheet('Своя книга', `<p>Выберите сразу все аудиофайлы книги. Если рядом есть расшифровка .json с тем же именем, она подхватится сама. Без неё текст можно получить прямо на телефоне.</p>
   ${optHTML('files', 'files', 'Выбрать файлы')}${matchMedia('(pointer:fine)').matches ? optHTML('dir', 'folder', 'Выбрать папку') : ''}`, el => {
-  el.querySelector('[data-a=files]').onclick = () => { closeSheet(); $('#f-files').click(); };
+  el.querySelector('[data-a=files]').onclick = () => { pendingAttach = pendingSound = null; closeSheet(); $('#f-files').click(); };
   el.querySelector('[data-a=dir]')?.addEventListener('click', () => { closeSheet(); $('#f-dir').click(); });
 });
 $('#add-btn').onclick = () => curTab === 'vocab' ? cardForm() : addSheet();
@@ -1383,10 +1402,10 @@ function heroNote(b) {
   return `<small>${bookTotal(b) ? `${left}, дослушаете ${finishWhen(bookLeft(b))}` : 'длительность пока неизвестна'}</small>`;
 }
 function rowNote(b) {
-  const n = b.parts.length, c = libOf(b), bare = b.parts.filter(p => !p.tr).length;
+  const n = b.parts.length, c = libOf(b), bare = b.parts.filter(p => !p.tr).length, dumb = b.parts.filter(p => p.mute).length;
   if (importing?.id === b.id) return `<small id="imp-more">Докачиваю: ${impText()}</small>`;
   const a = finished(b) ? 'дослушана' : (started(b) ? 'осталось ' : '') + human(bookLeft(b));
-  return `<small>${a}${c && n < c.parts.length ? `, скачано ${n} из ${c.parts.length} частей` : bare === n ? ', пока без текста' : bare ? `, без текста ${bare} из ${n} частей` : ''}</small>`;
+  return `<small>${a}${dumb ? dumb === n ? ', звук не скачан' : `, без звука ${dumb} из ${n} частей` : c && n < c.parts.length ? `, скачано ${n} из ${c.parts.length} частей` : bare === n ? ', пока без текста' : bare ? `, без текста ${bare} из ${n} частей` : ''}</small>`;
 }
 let heroSeen = true, heroShown = null, heroC = null, demoT = 0;
 const heroIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { heroSeen = es[es.length - 1].isIntersecting; renderMini(); }, { root: $('#main'), rootMargin: '-56px 0px -84px' }) : null;
@@ -1440,15 +1459,16 @@ function renderBooks() {
   if (iOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
     warn += '<div class="warn"><b>Сначала установите приложение.</b> В Safari откройте меню, нажмите «Поделиться», затем «На экран „Домой“», и дальше открывайте с иконки. У Safari и приложения разные полки.</div>';
   const add = `<button class="row" id="e-add"><span class="cov add">${I.plus}</span><span class="tx1"><b>Своя книга</b><small>MP3 с телефона, текст расшифруется на месте</small></span></button>`;
+  const back = hero || vocab.length ? '' : `<button class="row" id="e-copy"><span class="cov add">${I.box}</span><span class="tx1"><b>Восстановить из копии</b><small>если приложение уже было на другом телефоне</small></span></button>`;
   const lane = lib.length ? `<h2 class="sec">${hero ? 'Библиотека' : 'Начните с одной из этих книг'}</h2><div class="lane">${lib.map(libCard).join('')}</div>` : '';
   m.innerHTML = (hero ? heroHTML(hero) : `<section class="hero demo" style="${toneCSS(firstTone())}"><i class="glow"></i><div class="hero-in tone">${LIVE}<button class="hero-q lyr" id="demo" aria-label="${DEMO.join(' ')} Показать ещё раз"></button><div class="demo-c">Книга звучит, и слова загораются вслед за голосом. Тап по любому слову даёт перевод, сохранённые слова приходят в карточках.</div></div></section>`) +
-    `<div class="col">${warn}${hero ? goalHTML() : lane}
-    <h2 class="sec">На полке</h2>${own ? `<div class="row"><span class="cov add">${I.load}</span><span class="tx1" id="imp">${impHTML()}</span></div>` : ''}${rest.map(shelfRow).join('')}${add}
+    `<div class="col">${warn}${hero ? goalHTML() : lane}${warn ? '' : nudgeHTML()}
+    <h2 class="sec">На полке</h2>${own ? `<div class="row"><span class="cov add">${I.load}</span><span class="tx1" id="imp">${impHTML()}</span></div>` : ''}${rest.map(shelfRow).join('')}${add}${back}
     ${hero ? lane : ''}</div>`;
   m.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openBook(books.find(x => x.id === el.dataset.open)));
   m.querySelectorAll('[data-lib]').forEach(el => el.onclick = () => libSheet(catalog.find(c => c.id === el.dataset.lib)));
   m.querySelectorAll('[data-get]').forEach(el => el.onclick = () => addFromLibrary(catalog.find(c => c.id === el.dataset.get)));
-  $('#e-add').onclick = addSheet; $('#goal')?.addEventListener('click', () => goalSheet());
+  $('#e-add').onclick = addSheet; $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge(); $('#goal')?.addEventListener('click', () => goalSheet());
   if (hero) bindHero(hero); else { heroShown = null; $('#demo').onclick = demoHero; demoHero(); }
 }
 function bindHero(b) {
@@ -1484,18 +1504,18 @@ function seekTo(t) {
   if (!loading) { syncWords(t, true); updateDock(true); }
 }
 async function setBook(b, start) {
-  if (cur === b && (audio.src || loading)) { if (start && !playing()) toggle(); return; }
+  if (cur === b && (audio.src || loading || mute())) { if (start && !playing()) toggle(); return; }
   if (cur) save();
   cur = b; b.last = Date.now();
   const c = libOf(b); if (c && b.parts.length < c.parts.length) resumeLibrary(b, c);
   if (start && finished(b)) return loadPart(0, 0, true);
-  return loadPart(b.pos.part, b.pos.t, start);
+  return loadPart(b.pos.part, b.pos.t, start, start);
 }
 // the shelf plays in place, a tap on the text or the title opens the reader
 let opening = false;   // the shelf stays as it was until the reader covers it
 const playBook = b => cur === b ? toggle() : setBook(b, true);
 function openBook(b, start) { if (!b) return; opening = !readerOpen(); setBook(b, start); b.last = Date.now(); openReader(); }
-async function loadPart(i, t = 0, start = true) {
+async function loadPart(i, t = 0, start = true, need) {   // need: you pressed play, so a missing sound has to be fetched
   const b = cur, p = b?.parts[i]; if (!p) return;
   const my = ++loadSeq;
   loading = true; wantPlay = !!start; tr = null; activeW = activeSeg = -1; shadowPaused = blindPaused = -1; blindReplay = false; stopAt = null; shownParas.clear();
@@ -1505,7 +1525,11 @@ async function loadPart(i, t = 0, start = true) {
   const [blob, c] = await Promise.all([getFile(p.key), p.tr ? getFile(p.tr) : null]).catch(() => []);
   if (my !== loadSeq) return;
   loading = false;
-  if (!blob) { wantPlay = false; resumeAt = null; audio.removeAttribute('src'); bookChanged(); toast('Файл этой части не найден. Добавьте книгу заново', 4000); return; }
+  if (!blob) {   // the text is here, the sound is not: the book can still be read
+    if (!p.mute) { p.mute = true; putBook(b); }
+    wantPlay = false; audio.removeAttribute('src'); if (c?.s?.length) buildTranscript(c);
+    bookChanged(); syncWords(t, true); updateDock(true); if (need) wantSound(b); return;
+  }
   const old = curUrl; curUrl = URL.createObjectURL(blob);
   audio.src = curUrl; if (old) URL.revokeObjectURL(old);
   audio.defaultPlaybackRate = audio.playbackRate = b.speed || 1;
@@ -1521,7 +1545,7 @@ function bookChanged() {
 function toggle() {
   if (!cur) return;
   if (loading) { wantPlay = !wantPlay; playIcon(); return; }
-  if (!audio.src) return loadPart(cur.pos.part, cur.pos.t, true);
+  if (!audio.src) return loadPart(cur.pos.part, cur.pos.t, true, true);
   if (!audio.paused) return audio.pause();
   stopAt = null;
   if (finished(cur)) loadPart(0, 0, true); else play();
@@ -1560,7 +1584,7 @@ audio.addEventListener('pause', () => { voice(); if (loading) return; if (cur) c
 audio.addEventListener('seeked', () => { if (blind) { if (!blindReplay) blindPaused = -1; applyBlind(); } if (audio.paused && !loading) tick(); });
 audio.addEventListener('ended', () => {
   if (!cur) return;
-  if (cur.pos.part < cur.parts.length - 1) return loadPart(cur.pos.part + 1, 0, true);
+  if (cur.pos.part < cur.parts.length - 1) return loadPart(cur.pos.part + 1, 0, true, true);
   toast(importing?.id === cur.id ? 'Следующая часть ещё скачивается' : `«${cur.title}» дослушана`, 5000);
 });
 function autoTranscribe() {
@@ -1598,17 +1622,17 @@ function voice(el) { voiceEl?.classList.remove('on'); voiceEl = el || null; voic
 // a clip from any book/part (vocabulary, cards)
 const clip = new Audio(); let clipKey = null, clipUrl = null;
 clip.addEventListener('pause', () => voice());
-async function prepClip(key) { if (clipKey === key) return; const blob = await getFile(key); if (!blob) return; if (clipUrl) URL.revokeObjectURL(clipUrl); clipUrl = URL.createObjectURL(blob); clipKey = key; clip.src = clipUrl; clip.load(); }
-function playClip(key, start, end, el) {
-  if (!key || start == null) return false;
+async function prepClip(key) { if (clipKey === key) return true; const blob = await getFile(key); if (!blob) return false; if (clipUrl) URL.revokeObjectURL(clipUrl); clipUrl = URL.createObjectURL(blob); clipKey = key; clip.src = clipUrl; clip.load(); return true; }
+// the voice of the book if it is on the phone, the voice of the phone if not
+function playClip(key, start, end, el, text) {
+  if (!key || start == null) return speak(text, el);
   const go = () => {
     audio.pause(); clip.currentTime = Math.max(0, start - .05);
     clip.ontimeupdate = () => { if (clip.currentTime >= end + .1) { clip.pause(); clip.ontimeupdate = null; } };
     clip.play().then(() => voice(el)).catch(() => {});
   };
   if (clipKey === key && clip.readyState >= 1) go();
-  else prepClip(key).then(() => clip.addEventListener('loadedmetadata', go, { once: true }));
-  return true;
+  else prepClip(key).then(ok => { if (!ok) speak(text, el); else if (clip.readyState >= 1) go(); else clip.addEventListener('loadedmetadata', go, { once: true }); });
 }
 function speak(text, el) {
   if (!('speechSynthesis' in window) || !text) return;
@@ -1621,8 +1645,8 @@ function speak(text, el) {
   };
   if (speechSynthesis.getVoices().length) say(); else speechSynthesis.addEventListener('voiceschanged', say, { once: true });
 }
-const sayWord = (v, el) => playClip(v.partKey, v.wordStart, v.wordEnd, el) || speak(v.word, el);
-const saySentence = (v, el) => playClip(v.partKey, v.sentStart ?? v.wordStart - 2, v.sentEnd ?? v.wordEnd + 2, el) || speak(v.sentence || v.word, el);
+const sayWord = (v, el) => playClip(v.partKey, v.wordStart, v.wordEnd, el, v.word);
+const saySentence = (v, el) => playClip(v.partKey, v.sentStart ?? v.wordStart - 2, v.sentEnd ?? v.wordEnd + 2, el, v.sentence || v.word);
 
 /* ---------- transcript ---------- */
 // "Mr." and "Mrs." end with a dot but don't end the sentence
@@ -1821,7 +1845,7 @@ function renderReader(keep) {
     if (p.trPartial && !trJob) { box.insertAdjacentHTML('beforeend', '<div class="tr-more">Дальше текст ещё не расшифрован.<button class="btn primary" id="tr-cont">Продолжить расшифровку</button></div>'); $('#tr-cont').onclick = () => startTranscription(cur, [cur.pos.part]); }
     if (was === 'load') anim(box, [{ opacity: 0 }, { opacity: 1 }], 260);
   } else {
-    box.innerHTML = busy ? `<div class="tx-empty">${bars([97, 88, 94, 61])}<h2>Расшифровка началась</h2>Текст появится здесь через минуту и будет дополняться, пока вы слушаете.</div>` : trOfferHTML(cur, cur.pos.part);
+    box.innerHTML = busy ? `<div class="tx-empty">${bars([97, 88, 94, 61])}<h2>Расшифровка началась</h2>Текст появится здесь через минуту и будет дополняться, пока вы слушаете.</div>` : p.mute ? '<div class="tx-empty"><span class="cov"></span><h2>Здесь нужны файлы книги</h2>Место и слова сохранились, а звука и текста этой части в копии не было.</div>' : trOfferHTML(cur, cur.pos.part);
     $('#tr-one')?.addEventListener('click', () => startTranscription(cur, [cur.pos.part]));
     $('#tr-all')?.addEventListener('click', () => startTranscription(cur, cur.parts.map((x, k) => (!x.tr || x.trPartial) ? k : -1).filter(k => k >= 0)));
   }
@@ -2019,8 +2043,9 @@ function drillStop(t) {
 function drillPlay() { drillSeg = -1; if (!blindReplay && drill !== 'cmp' || stopAt == null) { if (drill !== 'play') drawDrill(); } }
 function drillPause() { if (blindReplay && blindPaused >= 0) { blindReplay = false; drawDrill('check'); } }
 function drawDrill(stage = 'play') {
-  const box = $('#r-drill'), on = (shadow || blind) && !!tr && cur?.mode !== 'read'; drill = stage; if (!box) return;
+  const box = $('#r-drill'), dumb = mute() && !loading && cur.mode !== 'read', on = dumb || (shadow || blind) && !!tr && cur?.mode !== 'read'; drill = stage; if (!box) return;
   box.classList.toggle('on', on); box.inert = !on; if (!on) return;
+  if (dumb) return drawMute(box);
   const st = blindStats(), n = st.all + st.some + st.little, B = (a, t, c = 'onc') => `<button class="btn ${c}" data-d="${a}">${t}</button>`;
   const off = '<button class="lnk" data-d="off">Выключить</button>';
   const [head, acts] = {
@@ -2034,6 +2059,12 @@ function drawDrill(stage = 'play') {
   box.firstElementChild.innerHTML = `<div class="dr-in"><div class="dr-h">${head}</div>${acts ? `<div class="dr-b">${acts}</div>` : ''}</div>`;
   anim(box.querySelector('.dr-b'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 260);
   box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => drillDo(b.dataset.d, b));
+}
+// the text came from a copy, the sound has to be fetched
+function drawMute(box) {
+  const b = cur, lib = !!b.libId, busy = importing?.id === b.id;
+  box.firstElementChild.innerHTML = `<div class="dr-in"><div class="dr-h">${busy ? `<span>Скачиваю звук<small id="dl-more">${impText()}</small></span>` : `<span>Звука нет на телефоне<small>${!lib ? 'в копии были только текст и ваше место' : b.parts.filter(p => p.mute).length > 1 ? 'сначала эта часть, за ней остальные' : 'читать можно и без него'}</small></span>`}</div>${busy ? bar(impP()) : `<div class="dr-b"><button class="btn primary" id="dr-get">${lib ? `Скачать${libOf(b) ? `, ${mbs(muteSize(b))} МБ` : ' звук'}` : 'Добавить файлы книги'}</button></div>`}</div>`;
+  $('#dr-get')?.addEventListener('click', () => lib ? wantSound(b) : pickSound(b));
 }
 function drillDo(a, el) {
   const sg = tr?.segs[shadowPaused >= 0 ? shadowPaused : activeSeg], k = blindPaused;
@@ -2164,11 +2195,12 @@ function moreSheet() {
     ${swHTML('m-blind', 'На слух без текста', 'слова скрыты, после каждого куска проверяете себя', blind)}
     ${optHTML('dict', '', 'Диктант', { sub: 'слушаете фразу и записываете её' })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
     <div class="sub">Книга</div>
-    ${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
+    ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))} МБ` : '', end: true }) : ''}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
     const on = (a, f) => { const x = el.querySelector(a); if (x) x.onclick = f; };
     const sync = () => { setSw(el.querySelector('#m-shadow'), shadow); setSw(el.querySelector('#m-blind'), blind); };
     on('#m-shadow', () => { toggleShadow(); sync(); }); on('#m-blind', () => { toggleBlind(); sync(); });
     on('[data-a=dict]', () => dictationSheet());
+    on('[data-a=snd]', () => { closeSheet(); b.libId ? wantSound(b) : pickSound(b); });
     on('[data-a=tr]', () => { closeSheet(); pendingAttach = b; $('#f-files').click(); });
     on('[data-a=cover]', () => { closeSheet(); pickCover(b); });
     on('[data-a=edit]', () => openSheet('Название и автор', `<div class="field"><label for="e-t">Название</label><input class="inp" id="e-t" value="${esc(b.title)}"></div><div class="field"><label for="e-a">Автор</label><input class="inp" id="e-a" value="${esc(authorOf(b))}"></div><div class="acts"><button class="btn primary" id="e-ok">Сохранить</button></div>`, e2 => {
@@ -2881,11 +2913,13 @@ function settingsSheet() {
     ${optHTML('goal', '', 'Цель на день', { val: `${goalMin()} мин` })}${optHTML('newd', '', 'Новых карточек в день', { val: newPerDay() })}
     <div class="sub">Перевод и текст</div>
     ${optHTML('ai', '', 'Разбор слов', { val: aiLabel() })}${optHTML('lvl', '', 'Подчёркивать редкие слова', { val: levelText[level] })}
-    ${swHTML('s-auto', 'Расшифровывать на ходу', 'в книгах без текста он появляется чуть впереди того места, где вы слушаете', lsGet('et-asr-auto') !== '0')}`, el => {
+    ${swHTML('s-auto', 'Расшифровывать на ходу', 'в книгах без текста он появляется чуть впереди того места, где вы слушаете', lsGet('et-asr-auto') !== '0')}
+    <div class="sub">Данные</div>
+    ${optHTML('copy', '', 'Резервная копия', { val: lastCopy() ? dayName(lastCopy()) : 'ещё не делали' })}`, el => {
     const on = (a, f) => { el.querySelector(`[data-a=${a}]`).onclick = f; };
     el.querySelector('#s-auto').onclick = e => { const v = lsGet('et-asr-auto') === '0'; lsSet('et-asr-auto', v ? '1' : '0'); setSw(e.currentTarget, v); };
     bindTheme(el);
-    on('goal', () => goalSheet(me)); on('lvl', () => levelSheet(me)); on('ai', () => keySheet(undefined, me));
+    on('goal', () => goalSheet(me)); on('lvl', () => levelSheet(me)); on('ai', () => keySheet(undefined, me)); on('copy', () => copySheet(me));
     on('newd', () => openSheet('Новых карточек в день', `<p>Столько новых слов приходит на повторение за день. Остальные подождут, а уже начатые повторяются всегда.</p><div class="picks five">${[5, 10, 20, 30, 50].map(n => `<button data-n="${n}" class="${n === newPerDay() ? 'sel' : ''}" aria-pressed="${n === newPerDay()}">${n}</button>`).join('')}</div>`, e2 => {
       e2.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { lsSet('et-newday', b.dataset.n); session = null; render(); sheetL.back(); });
     }, { back: me }));
@@ -3112,6 +3146,235 @@ function trOfferHTML(b, i) {
     <button class="btn primary" id="tr-one">Расшифровать эту часть</button>${missing > 1 ? `<button class="btn ghost" id="tr-all">Все части без текста, ${missing}</button>` : ''}</div>`;
 }
 
+/* ---------- a zip is enough for a copy: files lie in it as they are, one after another, with a list at the end ---------- */
+const CRC_T = Int32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? n >>> 1 ^ 0xEDB88320 : n >>> 1; return n; });
+async function crc32(blob, onBytes) {
+  let c = -1;
+  for (let a = 0; a < blob.size; a += 4194304) {   // in pieces: a whole audiobook would not fit in the memory of a phone
+    const d = new Uint8Array(await blob.slice(a, a + 4194304).arrayBuffer());
+    for (let i = 0; i < d.length; i++) c = CRC_T[(c ^ d[i]) & 255] ^ c >>> 8;
+    onBytes?.(d.length);
+  }
+  return ~c >>> 0;
+}
+async function zip(files, onBytes) {   // [[name, blob], …]
+  const enc = new TextEncoder(), out = [], list = [], d = new Date(); let at = 0, listed = 0;
+  const time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, date = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate();
+  // the same fields go before the file and into the list; the list also remembers where the file starts
+  const head = (sig, n, blob, crc, start) => {
+    const long = start != null, v = new DataView(new ArrayBuffer(long ? 46 : 30)); let p = 0;
+    const u16 = x => { v.setUint16(p, x, true); p += 2; }, u32 = x => { v.setUint32(p, x, true); p += 4; };
+    u32(sig); if (long) u16(20); u16(20); u16(0x800); u16(0); u16(time); u16(date); u32(crc); u32(blob.size); u32(blob.size); u16(n.length); u16(0);
+    if (long) { u16(0); u16(0); u16(0); u32(0); u32(start); }
+    return v.buffer;
+  };
+  for (const [name, blob] of files) {
+    const n = enc.encode(name), crc = await crc32(blob, onBytes);
+    out.push(head(0x04034b50, n, blob, crc), n, blob); list.push(head(0x02014b50, n, blob, crc, at), n);
+    at += 30 + n.length + blob.size; listed += 46 + n.length;
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, listed, true); end.setUint32(16, at, true);
+  return new Blob([...out, ...list, end.buffer], { type: 'application/zip' });
+}
+// name → a function that gives the file. Reads packed zips too: an .epub is one, and so is a copy zipped again by hand
+async function unzip(blob) {
+  const tail = new DataView(await blob.slice(Math.max(0, blob.size - 65557)).arrayBuffer()); let p = tail.byteLength - 22;
+  while (p >= 0 && tail.getUint32(p, true) !== 0x06054b50) p--;
+  if (p < 0) throw new Error('zip');
+  const at = tail.getUint32(p + 16, true), v = new DataView(await blob.slice(at, at + tail.getUint32(p + 12, true)).arrayBuffer()), files = new Map();
+  for (let q = 0; q + 46 <= v.byteLength && v.getUint32(q, true) === 0x02014b50;) {
+    const how = v.getUint16(q + 10, true), size = v.getUint32(q + 20, true), nl = v.getUint16(q + 28, true), start = v.getUint32(q + 42, true);
+    files.set(new TextDecoder().decode(new Uint8Array(v.buffer, q + 46, nl)), async (type = '') => {
+      const h = new DataView(await blob.slice(start, start + 30).arrayBuffer()), a = start + 30 + h.getUint16(26, true) + h.getUint16(28, true), raw = blob.slice(a, a + size, type);
+      if (how === 0) return raw;
+      if (how !== 8) throw new Error('zip');
+      return new Blob([await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()], { type });
+    });
+    q += 46 + nl + v.getUint16(q + 30, true) + v.getUint16(q + 32, true);
+  }
+  return files;
+}
+
+/* ---------- a copy of everything, one file to keep outside the phone ----------
+   In it: english-tutor.json (books, words, days, settings), the texts, the covers and, if asked, the sound of your own books.
+   The keys of Gemini and Claude never go in. The sound of library books doesn't either: it is downloaded again */
+const COPY_JSON = 'english-tutor.json', COPY_LS = ['et-theme', 'et-fs', 'et-font', 'et-gloss', 'et-level', 'et-goal', 'et-newday', 'et-cmode', 'et-asr-auto'];
+const lastCopy = () => +lsGet('et-copy') || 0;
+const dayName = t => { const d = new Date(t), k = dayKey(d), y = new Date(); y.setDate(y.getDate() - 1); return k === dayKey() ? 'сегодня' : k === dayKey(y) ? 'вчера' : d.toLocaleDateString('ru', { day: 'numeric', month: 'long', ...(d.getFullYear() !== y.getFullYear() ? { year: 'numeric' } : {}) }); };
+const nBooks = n => `${n} ${plural(n, 'книга', 'книги', 'книг')}`, nWords = n => `${n} ${plural(n, 'слово', 'слова', 'слов')}`, nDays = n => `${n} ${plural(n, 'день', 'дня', 'дней')} занятий`;
+const listed = xs => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} и ${xs[xs.length - 1]}` : xs[0] || '';
+async function ownSound() { let n = 0; for (const b of onShelf()) if (!b.libId) for (const p of b.parts) n += (await getFile(p.key))?.size || 0; return n; }
+async function copyFiles(sound) {
+  await save();
+  const files = [], list = [], json = (name, x) => files.push([name, new Blob([JSON.stringify(x)], { type: 'application/json' })]);
+  for (const b of onShelf()) {
+    const { cover, parts, importing: _, ...rest } = b, out = { ...rest, parts: [] };
+    if (cover) { out.cover = `covers/${b.id}.${/png/.test(cover.type) ? 'png' : 'jpg'}`; out.coverType = cover.type; files.push([out.cover, cover]); }
+    for (const [i, p] of parts.entries()) {
+      const { mute, ...q } = p, name = `${b.id}-${String(i + 1).padStart(2, '0')}`, text = p.tr && await getFile(p.tr), voice = sound && !b.libId && await getFile(p.key);
+      if (text) json(q.text = `texts/${name}.json`, text);
+      if (voice) { q.sound = `sound/${name}.${/mp4|m4/.test(voice.type) ? 'm4a' : 'mp3'}`; q.type = voice.type; files.push([q.sound, voice]); }
+      out.parts.push(q);
+    }
+    list.push(out);
+  }
+  json(COPY_JSON, { app: 'english-tutor', v: 1, at: Date.now(), books: list, vocab, known: [...known], days, cache: lookCache, settings: Object.fromEntries(COPY_LS.map(k => [k, lsGet(k)]).filter(x => x[1])) });
+  return files.reverse();   // the list goes first
+}
+function saveFile(file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+function copySheet(back) {
+  let job = 0, file = null, sound = false;
+  openSheet('Резервная копия', `<div class="box"><b>Всё хранится только на этом телефоне</b><p>Если удалить приложение или потерять телефон, пропадут книги, слова и прогресс. Копию можно положить в «Файлы» или отправить себе в чат.</p><button class="btn primary" id="cp-do" disabled>Готовлю копию</button></div>
+    <p class="cap" id="cp-cap"></p><div id="cp-sw"></div>${optHTML('restore', '', 'Восстановить из копии', { sub: 'на новом телефоне или после переустановки' })}`, el => {
+    const btn = el.querySelector('#cp-do'), cap = el.querySelector('#cp-cap'), live = my => my === job && btn.isConnected;
+    const note = () => { cap.textContent = `В файле ${listed([books.length && nBooks(onShelf().length), vocab.length && nWords(vocab.length), Object.keys(days).length && nDays(Object.keys(days).length)].filter(Boolean)) || 'пока пусто'}. ${lastCopy() ? `Последняя копия: ${dayName(lastCopy())}.` : 'Копию ещё не делали.'}${aiKey() ? ' Ключ ИИ в файл не попадает.' : ''}`; };
+    // the file is ready before the tap: the share window opens only right after a touch
+    const prepare = async () => {
+      const my = ++job; file = null; btn.disabled = true; btn.textContent = 'Готовлю копию';
+      try {
+        const files = await copyFiles(sound), total = files.reduce((s, f) => s + f[1].size, 0); let done = 0;
+        if (total > 3.9e9) throw new Error('big');
+        const blob = await zip(files, n => { done += n; if (total > 3e7 && live(my)) btn.textContent = `Готовлю копию, ${Math.round(done / total * 100)}%`; });
+        if (!live(my)) return;
+        file = new File([blob], `English Tutor ${dayKey()}.zip`, { type: 'application/zip' }); btn.disabled = false; btn.textContent = `Сохранить копию, ${mbs(blob.size)} МБ`;
+      } catch (e) { if (live(my)) btn.textContent = e.message === 'big' ? 'Файл слишком большой' : 'Не получилось собрать копию'; }
+    };
+    btn.onclick = async () => {
+      if (!file) return;
+      try { if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }); else saveFile(file); }
+      catch (e) { if (e.name === 'AbortError') return; saveFile(file); }
+      lsSet('et-copy', Date.now()); note(); anim(cap, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 320); toast('Копия сохранена'); if (curTab === 'books' && !readerOpen()) render();
+    };
+    el.querySelector('[data-a=restore]').onclick = () => $('#f-copy').click();
+    note(); prepare();
+    ownSound().then(n => {
+      if (!n || !btn.isConnected) return;
+      el.querySelector('#cp-sw').innerHTML = swHTML('cp-s', 'Со звуком своих книг', `ещё ${mbs(n)} МБ. Звук книг из библиотеки скачается сам`, false);
+      el.querySelector('#cp-s').onclick = e => { sound = !sound; setSw(e.currentTarget, sound); prepare(); };
+    });
+  }, { back });
+}
+
+/* ---------- opening a copy: it only adds. Nothing on the phone is erased, and the later place in a book wins ---------- */
+$('#f-copy').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) openCopy(f); };
+const twin = c => books.find(b => c.libId ? b.libId === c.libId : b.id === c.id || !b.libId && b.title === c.title && b.parts.length === c.parts.length && b.parts.every((p, i) => p.name === c.parts[i].name));
+const wordKey = v => String(v.word).toLowerCase(), further = (a, b) => (a.reps || 0) > (b.reps || 0);
+async function openCopy(file) {
+  if (importing) { toast('Подождите, добавляю книгу'); return; }
+  let data, files, root;
+  try {
+    files = await unzip(file); const name = [...files.keys()].find(n => n.split('/').pop() === COPY_JSON); root = name.slice(0, -COPY_JSON.length);
+    data = JSON.parse(await (await files.get(name)()).text()); if (data.app !== 'english-tutor' || !Array.isArray(data.books)) throw 0;
+  } catch { toast('Это не копия English Tutor. Нужен файл .zip, который сохранило приложение', 5000); return; }
+  if (data.v > 1) { toast('Копию сделала более новая версия. Обновите приложение и попробуйте снова', 5000); return; }
+  const get = async (name, type) => { const f = name && files.get(root + name); return f ? f(type) : null; }, have = new Map(vocab.map(v => [wordKey(v), v]));
+  const say = c => { const b = twin(c); return !b ? 'добавится' : (c.last || 0) > (b.last || 0) + 1000 ? 'место в копии новее, возьму его' : c.parts.some((p, i) => p.text && !b.parts[i]?.tr) ? 'добавится текст' : ''; };
+  const words = data.vocab.filter(v => !have.has(wordKey(v))).length, newDays = Object.keys(data.days || {}).filter(k => !days[k]).length, urls = [], row = (a, b) => `<div class="opt st"><span>${a}</span><span class="v">${b}</span></div>`;
+  const pics = await Promise.all(data.books.map(async c => { const x = await get(c.cover, c.coverType); if (x) urls.push(URL.createObjectURL(x)); return x ? urls[urls.length - 1] : ''; }));
+  const fresh = (n, all) => n === all ? all : n ? `${all}, новых ${n}` : `${all}, уже есть`;
+  const isNew = data.books.some(say) || words || newDays || data.vocab.some(v => have.has(wordKey(v)) && further(v, have.get(wordKey(v))));
+  const day = dayName(data.at);
+  openSheet({ сегодня: 'Сегодняшняя копия', вчера: 'Вчерашняя копия' }[day] || `Копия от ${day.replace(/ (\d{4}) г\.$/, ' $1')}`, `${data.books.map((c, i) => `<div class="opt st bk-r"><span class="cov">${pics[i] ? `<img src="${pics[i]}" alt="">` : `<span class="ph" style="${toneCSS(c.tone || plainTone(c.title))}">${esc((String(c.title).match(/[\p{L}\d]/u) || ['•'])[0].toUpperCase())}</span>`}</span><span>${esc(c.title)}<small>${say(c) || 'уже есть'}</small></span></div>`).join('')}
+    <div class="sub">Учёба</div>${row('Слова', fresh(words, data.vocab.length))}${row('Дни занятий', fresh(newDays, Object.keys(data.days || {}).length))}
+    <p class="cap">${isNew ? 'То, что уже есть на телефоне, останется: копия только добавит недостающее.' : 'Всё это уже есть на телефоне.'}</p><div class="acts"><button class="btn primary" id="cp-go">${isNew ? 'Восстановить' : 'Понятно'}</button></div>`, el => {
+    const go = el.querySelector('#cp-go');
+    go.onclick = async () => {
+      if (!isNew) return closeSheet();
+      go.disabled = true; go.textContent = 'Восстанавливаю';
+      try { const r = await restoreCopy(data, get); if (go.isConnected) doneSheet(r); else toast(doneText(r)); }
+      catch (e) { go.disabled = false; go.textContent = 'Попробовать ещё раз'; toast(e?.name === 'QuotaExceededError' ? 'На телефоне не хватает места' : 'Не получилось восстановить всё. То, что успело добавиться, осталось', 5000); }
+    };
+  }, { onClose: () => setTimeout(() => urls.forEach(u => URL.revokeObjectURL(u)), 400) });
+}
+const doneText = r => r.books || r.words ? `Добавлено: ${listed([r.books && nBooks(r.books), r.words && nWords(r.words)].filter(Boolean))}` : 'Прогресс восстановлен';
+function doneSheet(r) {
+  const silent = books.filter(b => libOf(b) && b.parts.some(p => p.mute)), size = libSize(silent.flatMap(b => b.parts.map((p, i) => p.mute ? libOf(b).parts[i] : {})));
+  if (!size) { closeSheet(); toast(doneText(r), 4000); return; }
+  openSheet('Готово', `<div class="box"><b>${doneText(r)}</b><p>Читать можно сразу. Звук книг из библиотеки в копию не входит, его нужно скачать ещё раз: сейчас или потом, из самой книги.</p><button class="btn primary" id="cp-dl">Скачать звук, ${mbs(size)} МБ</button></div>`, el => {
+    el.querySelector('#cp-dl').onclick = async () => { closeSheet(); for (const b of silent.sort(recent)) if (books.includes(b) && !await fetchSound(b)) break; };
+  });
+}
+async function restoreCopy(data, get) {
+  const empty = !books.length && !vocab.length, ids = {}, keys = {}, r = { books: 0, words: 0 }; await save();
+  const back = cur?.id; audio.pause(); loadSeq++; loading = wantPlay = false; resumeAt = null; cur = tr = null; audio.removeAttribute('src'); audio.load();
+  for (const c of data.books) {
+    let b = twin(c); const fresh = !b;
+    if (fresh) { const { cover, coverType, parts, importing: _, ...rest } = c; b = { ...rest, id: books.some(x => x.id === c.id) ? newId('b') : c.id, cover: await get(cover, coverType), parts: [] }; if (b.cover) b.cover = new Blob([await b.cover.arrayBuffer()], { type: coverType || 'image/jpeg' }); r.books++; }
+    ids[c.id] = b.id;
+    for (const [i, q] of c.parts.entries()) {
+      const { text, sound, type, ...rest } = q; let p = b.parts[i];
+      if (!p) { p = { ...rest, key: `${b.id}:${i}`, tr: null, trPartial: false, mute: true }; b.parts.push(p); }
+      keys[q.key] = p.key;
+      const t = (!p.tr || p.trPartial && !q.trPartial) && await get(text); if (t) { await putFile(p.key + ':tr', JSON.parse(await t.text())); Object.assign(p, { tr: p.key + ':tr', trPartial: !!q.trPartial, words: q.words, v: q.v }); }
+      const a = p.mute && await get(sound, type); if (a) { await putFile(p.key, new Blob([await a.arrayBuffer()], { type: type || 'audio/mpeg' })); delete p.mute; }
+    }
+    if (!fresh && (c.last || 0) > (b.last || 0)) Object.assign(b, { pos: c.pos, speed: c.speed, mode: c.mode, last: c.last });
+    if (b.pos.part >= b.parts.length) b.pos = { part: 0, t: 0 };
+    await putBook(b); if (fresh) books.push(b);
+  }
+  // JSON has no dates: give them back to the cards
+  const have = new Map(vocab.map(v => [wordKey(v), v])), plan = v => v.fsrs && { ...v.fsrs, due: new Date(v.fsrs.due), ...(v.fsrs.last_review ? { last_review: new Date(v.fsrs.last_review) } : {}) };
+  for (const v of data.vocab) {
+    const old = have.get(wordKey(v));
+    if (!old) { vocab.push({ ...v, fsrs: plan(v), bookId: ids[v.bookId] || v.bookId, partKey: keys[v.partKey] || v.partKey }); r.words++; }
+    else if (further(v, old)) Object.assign(old, { fsrs: plan(v), due: v.due, reps: v.reps });
+  }
+  vocab.sort((a, b) => (b.added || 0) - (a.added || 0));
+  for (const w of data.known || []) if (!have.has(w)) known.add(w);
+  for (const k in data.days) days[k] = Math.max(days[k] || 0, data.days[k]);
+  lookCache = { ...data.cache, ...lookCache };
+  await saveVocab(); await saveKnown(); await putMeta('days', days); await putMeta('cache', lookCache);
+  // your settings stay; an empty phone takes them from the copy
+  if (empty) { for (const k of COPY_LS) if (data.settings?.[k]) lsSet(k, data.settings[k]); setTheme(getTheme()); textStyle(); glosses = lsGet('et-gloss') !== '0'; if (LEVELS[lsGet('et-level')] !== undefined) level = lsGet('et-level'); }
+  if ((data.at || 0) > lastCopy()) lsSet('et-copy', data.at);
+  session = null; miniKey = ''; heroShown = null; goalAt = -1;
+  const b = books.find(x => x.id === back); if (readerOpen() && b) { cur = b; await loadPart(b.pos.part, b.pos.t, false); } else { render(); warmUp(); }
+  return r;
+}
+// a quiet reminder on the shelf once there is something to lose
+const copyLater = () => +lsGet('et-copy-later') || 0;
+const needCopy = () => (vocab.length >= 15 || Object.keys(days).length >= 5) && Date.now() - Math.max(lastCopy(), copyLater()) > 30 * 864e5;
+const nudgeHTML = () => needCopy() ? `<div class="warn" id="nudge"><b>${lastCopy() ? 'Последней копии больше месяца.' : 'Слова и прогресс есть только на этом телефоне.'}</b> Сохраните копию, чтобы не потерять ${lastCopy() ? 'новые слова' : 'их'}.<div class="warn-b"><button class="lnk" id="nd-go">Сохранить копию</button><button class="lnk dim" id="nd-no">Позже</button></div></div>` : '';
+function bindNudge() {
+  const el = $('#nudge'); if (!el) return;
+  $('#nd-go').onclick = () => copySheet();
+  $('#nd-no').onclick = () => { lsSet('et-copy-later', Date.now()); anim(el, [{ height: el.offsetHeight + 'px', opacity: 1 }, { height: 0, opacity: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0 }], 300, GLIDE, { fill: 'forwards' }); setTimeout(() => el.remove(), calm.matches ? 0 : 300); toast('Копию можно сделать в настройках'); };
+}
+
+/* ---------- books that have a text but no sound yet: they came from a copy ---------- */
+const mute = () => !!cur?.parts[cur.pos.part]?.mute, muteSize = b => libSize(b.parts.map((p, i) => p.mute ? libOf(b)?.parts[i] || {} : {}));
+// the part you are in comes first, so you can listen in a few seconds
+async function fetchSound(b, start) {
+  if (importing) { if (importing.id !== b.id) toast('Подождите, скачивается другая книга'); else if (start) importing.play = true; return false; }
+  const c = libOf(b), from = b.pos.part, order = [...b.parts.keys()].filter(i => b.parts[i].mute && c.parts[i]).sort((x, y) => (x < from) - (y < from) || x - y); let ok = true;
+  startImport({ id: b.id, title: b.title, at: 'more', total: libSize(order.map(i => c.parts[i])), play: !!start }); if (cur === b) drawDrill();
+  try {
+    for (const i of order) {
+      const p = b.parts[i]; await putFile(p.key, await fetchBlob(c.parts[i].audio, d => { importing.got += d; drawImport(); }));
+      if (!books.includes(b)) { await delFile(p.key); throw 0; }
+      delete p.mute; if (b.last !== undefined) await putBook(b);
+      if (cur === b && b.pos.part === i && !audio.src) loadPart(i, at(), importing.play);
+    }
+  } catch { ok = false; }
+  importing = null; if (curTab === 'books' && !readerOpen()) render(); updateDock(true); if (cur === b) drawDrill();
+  if (books.includes(b)) toast(ok ? `«${b.title}»: звук на телефоне` : 'Звук не докачался. Проверьте интернет и попробуйте ещё раз', 3500);
+  return ok;
+}
+let pendingSound = null;
+const pickSound = b => { pendingSound = b; $('#f-files').click(); };
+async function wantSound(b) {
+  if (b.libId && !libOf(b)) await loadCatalog();
+  if (libOf(b)) fetchSound(b, true); else if (b.libId) toast('Нет связи. Звук скачается, когда появится интернет', 4000); else toast('Звука этой книги нет на телефоне', 6000, { label: 'Добавить файлы', fn: () => pickSound(b) });
+}
+async function attachSound(b, files) {
+  const au = files.filter(isAudio).sort((x, y) => nat(x.name, y.name)), named = new Map(au.map(f => [baseKey(f.name), f])); let n = 0;
+  try { for (const [i, p] of b.parts.entries()) { const f = p.mute && (named.get(nameKey(p.name)) || au.length === b.parts.length && au[i]); if (f) { await putFile(p.key, new Blob([await f.arrayBuffer()], { type: f.type || 'audio/mpeg' })); delete p.mute; n++; } } }
+  catch { toast('На телефоне не хватает места для звука', 4000); }
+  await putBook(b); toast(n ? `Звук добавлен: ${n} ${plural(n, 'часть', 'части', 'частей')}` : 'Имена файлов не совпали с частями книги', 3500);
+  if (n && cur === b) loadPart(b.pos.part, at(), false);
+}
+
 /* ---------- daily goal: minutes of listening, reading and cards ---------- */
 let days = {}, lastAct = 0, readTick = 0, daysT = null;
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -3207,7 +3470,7 @@ async function warmUp() { const b = onShelf()[0]; if (b && !cur) { cur = b; awai
   try { vocab = (await getMeta('vocab')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; } catch {}
   rebuildVocabSet(); render(); warmUp();
   loadFrequency().then(paint);
-  await loadCatalog(); if (curTab === 'books' && !readerOpen()) render();
+  await loadCatalog(); if (curTab === 'books' && !readerOpen()) render(); else if (mute()) drawDrill();
   if (location.hash === '#demo' || location.hash === '#holmes') { history.replaceState(null, '', location.pathname); const c = catalog.find(x => x.id === 'holmes'); if (c) addFromLibrary(c, true); }
   setTimeout(fsrsReady, 1500);
 })();

@@ -12,9 +12,9 @@
   --cover:#E8F0F3; --cover-2:#D5E1E7; --cover-3:#C2D2DA; --on-cover:#10303B; --on-cover-2:#4C636E;
   --page:#FFFFFF; --raise:#FFFFFF; --mist:#EDF3F5; --mist-2:#D9E4E9; --ink:#10303B; --ink-2:#506771; --ink-3:#5F757E; --line:#E4EBEE;
   --mk:#FFD3B6; --mk-0:rgba(255,211,182,0); --mk-1:rgba(255,211,182,.75); --mkb:#F2A277; --on-mk:#2B1608;
-  --teal:#0B7D79; --teal-2:#086561; --on-teal:#FFFFFF; --teal-soft:#DCF1EE; --red:#B33B27; --red-soft:#FBE9E4; --on-red:#FFFFFF;
+  --teal:#0B7D79; --teal-2:#086561; --on-teal:#FFFFFF; --teal-soft:#DCF1EE; --red:#A93622; --red-soft:#FBE9E4; --on-red:#FFFFFF;
   --glass:rgba(255,255,255,.6); --glass-on:rgba(16,48,59,.09); --rim:inset 0 0 0 .5px rgba(255,255,255,.9),inset 0 1px .5px #fff,0 0 0 .5px rgba(16,48,59,.08),0 6px 22px rgba(16,48,59,.13);
-  --seg-on:#FFFFFF; --pop:#FFD3B6; --scrim:rgba(16,48,59,.32); --shadow:0 12px 40px rgba(16,48,59,.2); --strip:linear-gradient(#5F7F8B 76%,rgba(95,127,139,0));
+  --seg-on:#FFFFFF; --pop:#FFD3B6; --scrim:rgba(16,48,59,.32); --shadow:0 12px 40px rgba(16,48,59,.2); --strip:linear-gradient(#54747F,#7F9BA6 52%,#B9CAD2 82%,rgba(232,240,243,0));
   --ui:"Commissioner",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; --book:"Literata",Georgia,"Times New Roman",serif;
   --out:cubic-bezier(.2,.8,.2,1); --glide:cubic-bezier(.32,.72,0,1);
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
@@ -39,7 +39,7 @@
 :root{padding:0!important;height:100%;background:var(--cover)}
 body{margin:0;position:fixed;inset:0 0 var(--kb,0px);display:flex;flex-direction:column;overflow:hidden;background:var(--cover);color:var(--on-cover);font:400 16px/1.4 var(--ui);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* у значка, установленного раньше, часы и батарея всегда белые: на светлой рамке им нужна подложка */
-body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);z-index:90;pointer-events:none;background:var(--strip);display:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--st)*1.25);z-index:35;pointer-events:none;background:var(--strip);display:none}
 @media (display-mode:standalone){body::before{display:block}}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 input,textarea{font:inherit;color:inherit}
@@ -95,7 +95,7 @@ p a,.facts a{color:var(--teal);font-weight:600;text-decoration:underline;text-de
 /* переключатель: бегунок едет под выбранный пункт */
 .seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--mist);border-radius:13px;padding:3px;isolation:isolate}
 .seg::before{content:"";position:absolute;z-index:-1;inset-block:3px;left:3px;width:calc((100% - 6px)/var(--n,2));border-radius:10px;background:var(--seg-on);box-shadow:0 1px 4px rgba(16,48,59,.14);transform:translateX(calc(var(--i,0)*100%));transition:transform .34s var(--glide)}
-.seg button{min-height:38px;padding:0 12px;font-size:15px;font-weight:600;line-height:1.1;text-align:center;color:var(--ink-2);transition:color .2s}
+.seg button{min-height:38px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:600;line-height:1.1;text-align:center;color:var(--ink-2);transition:color .2s}
 .seg button[aria-pressed="true"]{color:var(--ink)}
 .seg.onc{background:var(--cover-2)}
 .seg.onc button{color:var(--on-cover-2)}
@@ -108,7 +108,7 @@ p a,.facts a{color:var(--teal);font-weight:600;text-decoration:underline;text-de
 .top{display:flex;justify-content:flex-end;pointer-events:none}
 .top>*{pointer-events:auto}
 .edge{position:absolute;inset:0 0 auto;z-index:-1;height:calc(var(--st) + 92px);pointer-events:none!important;opacity:0;transition:opacity .22s}
-.under>.edge{opacity:1}
+.under>.edge,.rd-top .edge{opacity:1}
 .edge::before,.edge::after{content:"";position:absolute;inset:0}
 .edge::before{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 calc(var(--st) + 46px),transparent calc(var(--st) + 84px));mask-image:linear-gradient(#000 calc(var(--st) + 46px),transparent calc(var(--st) + 84px))}
 .edge::after{background:var(--cover);-webkit-mask-image:linear-gradient(#000 calc(var(--st) + 6px),rgba(0,0,0,.93) calc(var(--st) + 42px),rgba(0,0,0,.5) calc(var(--st) + 64px),transparent calc(var(--st) + 90px));mask-image:linear-gradient(#000 calc(var(--st) + 6px),rgba(0,0,0,.93) calc(var(--st) + 42px),rgba(0,0,0,.5) calc(var(--st) + 64px),transparent calc(var(--st) + 90px))}
@@ -259,7 +259,8 @@ button.row:active{opacity:.6}
 textarea.inp{min-height:92px;resize:none}
 .inp.en{font-family:var(--book)}
 .f-row{display:flex;gap:8px}
-.f-row .inp{flex:1;min-width:0}
+.f-row .inp,.f-row .btn{min-width:0}
+.f-row .inp{flex:1}
 .step{display:flex;align-items:center;gap:8px}
 .step .btn{width:64px;padding:0;font-family:var(--book)}
 .step output{flex:1;text-align:center;font:500 var(--fs,19px)/1.2 var(--read-font,var(--book));min-height:50px;display:grid;place-items:center;overflow:hidden;white-space:nowrap}
@@ -267,7 +268,7 @@ textarea.inp{min-height:92px;resize:none}
 /* ---------- toast ---------- */
 .toast{position:fixed;left:0;right:0;top:calc(var(--st) + 6px);z-index:80;display:flex;justify-content:center;padding:0 12px;pointer-events:none;visibility:hidden;transform:translateY(-130%);opacity:0;transition:transform .36s var(--glide),opacity .2s,visibility 0s .36s}
 .toast.show{visibility:visible;transform:none;opacity:1;transition:transform .42s var(--glide),opacity .15s,visibility 0s}
-.ts{pointer-events:auto;display:flex;align-items:center;gap:6px;max-width:520px;min-height:50px;padding:10px 18px;border-radius:17px;background:var(--ink);color:var(--page);box-shadow:var(--shadow);font-size:15px;font-weight:500;line-height:1.35}
+.ts{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;max-width:440px;min-height:52px;padding:10px 18px;border-radius:17px;background:var(--ink);color:var(--page);box-shadow:var(--shadow);font-size:15px;font-weight:500;line-height:1.35}
 .ts button{flex:none;min-height:44px;margin:-8px -10px -8px 4px;padding:0 12px;color:var(--pop);font-weight:700}
 .drop-ov{position:fixed;inset:10px;z-index:70;border-radius:26px;background:var(--mk);color:var(--on-mk);display:none;place-items:center;text-align:center;font-size:26px;font-weight:700}
 .dropping .drop-ov{display:grid}
@@ -280,7 +281,7 @@ textarea.inp{min-height:92px;resize:none}
 .rd-bar .caps{justify-self:end}
 .rd-bar .seg{border-radius:22px;background:var(--glass)}
 .rd-bar .seg::before{border-radius:19px;background:var(--glass-on);box-shadow:none}
-.rd-bar .seg button{font-size:15px;padding:0 11px}
+.rd-bar .seg button{border-radius:19px;font-size:15px;padding:0 11px}
 .aa{font:600 20px/1 var(--book);letter-spacing:-.02em}
 .tr-status{display:flex;align-items:center;gap:8px;max-width:520px;margin:8px auto 0;padding:0 6px 0 16px;border-radius:21px;font-size:14px;font-weight:600;line-height:1.3}
 .tr-status>span{flex:1;padding:8px 0}
@@ -350,7 +351,7 @@ textarea.inp{min-height:92px;resize:none}
 .dr-h{display:flex;align-items:center;gap:12px;min-height:32px;padding:0 4px;font-size:16px;font-weight:600;line-height:1.25}
 .dr-h>span:first-child{flex:1}
 .dr-h small{display:block;font-size:14px;font-weight:400;color:var(--on-cover-2)}
-.dr-h .lnk{min-height:44px;margin:-6px -4px -6px 0;padding:0 4px;font-size:15px}
+.dr-h .lnk{color:var(--teal-2);min-height:44px;margin:-6px -4px -6px 0;padding:0 4px;font-size:15px}
 .dr-b{display:flex;gap:7px;margin-top:8px}
 .dr-b .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px}
 .dr-b .btn.onc{background:var(--cover-3)}
@@ -396,7 +397,7 @@ textarea.inp{min-height:92px;resize:none}
 .lk-main .btn{flex:1}
 .lk-main .btn.ghost{flex:0 0 auto}
 .btn .ck path{stroke-dasharray:22;stroke-dashoffset:22}
-.btn.saved{background:var(--teal-soft);color:var(--teal)}
+.btn.saved{background:var(--teal-soft);color:var(--teal-2)}
 .btn.saved .ck path{stroke-dashoffset:0;transition:stroke-dashoffset .34s .08s var(--out)}
 .btn:not(.saved)>.ck{display:none}
 .cta b{display:block;font-size:18px;line-height:1.25}
@@ -708,7 +709,8 @@ function pushLayer(l) {
 function dropLayer(l) {
   const i = layers.indexOf(l); if (i < 0) return;
   layers.splice(i, 1); syncInert();
-  if (l.ret && l.ret !== document.body && l.ret.isConnected && !l.ret.closest('[inert]')) l.ret.focus({ preventScroll: true });
+  const ret = l.ret?.isConnected || !l.ret?.id ? l.ret : document.getElementById(l.ret.id);   // the screen may have been redrawn meanwhile
+  if (ret && ret !== document.body && ret.isConnected && !ret.closest('[inert]')) ret.focus({ preventScroll: true });
   clearTimeout(disarmT);
   disarmT = setTimeout(() => { if (!layers.length && history.state?.g) { popSkip = true; history.back(); } }, 60);
 }
@@ -911,6 +913,7 @@ async function mp3Duration(file) {
 }
 /* ---------- transcripts: compact {d, s:[[start,end,text,[[w,s,e],...]],...]} ---------- */
 function compactTranscript(j) {
+  if (Array.isArray(j.s)) return { d: +j.d || 0, s: j.s };   // already in the app's own short form
   const segs = (j.segments || []).map(sg => {
     let ws = (sg.words || []).map(w => [String(w.w ?? w.word ?? '').trim(), +(+w.start).toFixed(2), +(+w.end).toFixed(2)]).filter(w => w[0]);
     if (!ws.length) {
@@ -919,6 +922,7 @@ function compactTranscript(j) {
     }
     return [+(+sg.start).toFixed(2), +(+sg.end).toFixed(2), ws];
   }).filter(sg => sg[2].length);
+  if (!segs.length) throw new Error('empty');
   return { d: +j.duration || 0, s: segs };
 }
 
@@ -1158,8 +1162,7 @@ function heroHTML(b) {
     <div class="hero-b"><button class="play${audio.paused ? '' : ' on'}" id="h-play" aria-label="${audio.paused ? 'Слушать' : 'Пауза'}">${PP}</button>
       <button class="hero-t" id="h-open"><b>${esc(text ? b.title : authorOf(b) || 'Аудиокнига')}</b>${heroNote(b)}</button><span class="cov">${coverHTML(b)}</span></div></section>`;
 }
-// like subtitles: a whole sentence when it is short, a clause when it is long
-// the text is cut into screenfuls of three or four lines: at the end of a sentence, else at a comma, else where the reader pauses
+// the shelf shows the text in screenfuls of three or four lines, like subtitles
 function chunksOf() {
   if (tr.chunks) return tr.chunks;
   // the cheapest way to cut the whole part: at sentence ends if possible, then at commas, then at the longest pauses
@@ -1200,7 +1203,7 @@ function demoHero() {
     if (!q.isConnected) return;
     els[k - 1]?.classList.remove('on'); els[k].classList.add('on'); moveMark(mk, els[k], !k);
     if (DEMO[k] === 'tired') els[k].classList.add('up');
-    if (k < els.length - 1) demoT = setTimeout(step, 150 + DEMO[k].length * 34, k + 1);
+    if (k < els.length - 1 && !calm.matches) demoT = setTimeout(step, 150 + DEMO[k].length * 34, k + 1);
   };
   if (calm.matches) step(6); else demoT = setTimeout(step, 700, 0);
 }
@@ -1531,7 +1534,6 @@ function bindReader(R) {
   tx.addEventListener('touchmove', moved, { passive: true }); tx.addEventListener('wheel', moved, { passive: true });
   let quiet = 0;
   tx.addEventListener('scroll', () => {
-    $('.rd-top').classList.toggle('under', tx.scrollTop > 3);
     if (!tr) return;
     clearTimeout(quiet);
     if (cur.mode === 'read') { if (readMoved) quiet = setTimeout(() => { const si = firstVisibleSeg(); if (si >= 0 && audio.paused && cur.mode === 'read') { seekTo(tr.segs[si].s); save(); } }, 400); return; }
@@ -1552,7 +1554,7 @@ function closeReader(dy, v = 0) {
   const R = $('#reader'), L = layers.find(l => l.id === 'reader'); if (!readerOpen()) return;
   closeSheet(true); closeLook(true); recState?.drop(); try { getSelection().removeAllRanges(); } catch {}
   save(); glideId++;
-  const gone = () => { R.classList.remove('open'); document.body.classList.remove('rd'); dropLayer(L); mark = null; render(); };
+  const gone = () => { R.classList.remove('open'); document.body.classList.remove('rd'); mark = null; render(); dropLayer(L); };
   const slide = from => {
     const ms = calm.matches ? 10 : clamp((innerHeight - from) / Math.max(v, 1.9), 160, 360);
     R.classList.add('closing'); const a = anim(R, [{ transform: `translateY(${from}px)` }, { transform: 'translateY(102%)' }], ms, from ? 'ease-out' : 'cubic-bezier(.4,0,.7,.2)', { fill: 'both' });
@@ -1869,7 +1871,7 @@ function navSheet() {
   };
   openSheet(b.title, `${tr ? `<div class="v-tools">${I.search}<input class="inp en" id="n-q" type="search" enterkeyhint="search" placeholder="Найти в тексте этой части" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Найти в тексте этой части"></div><div class="sr" id="n-res"></div>` : ''}
     <div id="n-all">${chs.length > 1 ? `<div class="sub">Главы в этой части</div><div class="sr">${chs.map(x => `<button data-seg="${x.i}"><span class="en">${esc(x.s.t.slice(0, 70))}</span><span class="t">${fmt(x.s.s)}</span></button>`).join('')}</div>` : ''}
-    <div class="sub">${b.parts.length > 1 ? `Части, ${b.parts.length}` : 'Часть'}</div><div class="sr">${b.parts.map(part).join('')}</div>${c && c.parts.length > b.parts.length ? `<p style="margin-top:12px">Ещё ${c.parts.length - b.parts.length} ${plural(c.parts.length - b.parts.length, 'часть', 'части', 'частей')} докачиваются.</p>` : ''}</div>`, el => {
+    <div class="sub">${b.parts.length > 1 ? `Части, ${b.parts.length}` : 'Часть'}</div><div class="sr">${b.parts.map(part).join('')}</div>${c && c.parts.length > b.parts.length ? `<p style="margin-top:12px">Ещё ${c.parts.length - b.parts.length} ${plural(c.parts.length - b.parts.length, 'часть докачивается', 'части докачиваются', 'частей докачиваются')}.</p>` : ''}</div>`, el => {
     const jump = root => root.querySelectorAll('[data-seg]').forEach(x => x.onclick = () => { closeSheet(); jumpToSeg(+x.dataset.seg); });
     jump(el);
     el.querySelectorAll('[data-part]').forEach(x => x.onclick = () => {
@@ -2559,6 +2561,9 @@ function openCard(still) {
     if (still) cover?.remove();
     else { anim(cover, [{ transform: 'skewX(-5deg) scaleX(1)' }, { transform: 'skewX(-5deg) scaleX(0)' }], 360, GLIDE, { fill: 'both' }); setTimeout(() => cover?.remove(), 380); anim(more, [{ opacity: 0 }, { opacity: 1 }], 320, 'ease-out', { delay: calm.matches ? 0 : 140 }); }
   }
+  // on a small phone the answer may land below the fold
+  const card = more.closest('.card'), top = (typed ? more : $('#c-a')).offsetTop - 14;
+  if (!still && card.scrollHeight > card.clientHeight + 4) glide(card, Math.min(top, card.scrollHeight - card.clientHeight), 420);
   const rec = fsrsInst.repeat(cardOf(v), new Date()), sugg = an ? { ok: 2, almost: 1, no: 0 }[an.ok] : -1, names = ['Не помню', 'Трудно', 'Помню', 'Легко'];
   cardActs(RATING().map((r, k) => `<button class="btn onc g${k}${k === sugg ? ' sugg' : ''}" data-r="${k}">${names[k]}<small>${fmtIvl(rec[r].card.due - Date.now())}</small></button>`).join(''));
   $$('#c-acts [data-r]').forEach(b => b.onclick = () => rateCard(+b.dataset.r));
@@ -2924,11 +2929,14 @@ function renderMini() {
 }
 
 /* ---------- keyboard ---------- */
+let byTab = false;   // the focus was moved by keyboard: then Space belongs to the focused button, after a mouse click it is play and pause
+addEventListener('pointerdown', () => { byTab = false; }, true);
 addEventListener('keydown', e => {
+  if (e.key === 'Tab') byTab = true;
   if (e.key === 'Escape') { if (topLayer()) { e.preventDefault(); topLayer().back(); } return; }
   if (sheetL || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea')) return;
   const press = s => { const b = $(s); if (b) { e.preventDefault(); b.click(); } };
-  if (e.code === 'Space' && e.target.closest('button')) return;          // a focused button gets its own press
+  if (byTab && (e.code === 'Space' || e.key === 'Enter') && e.target.closest('button, a')) return;
   if (curTab === 'cards' && !readerOpen()) { if (e.code === 'Space' || e.key === 'Enter') press('#c-open'); else if (/^[1-4]$/.test(e.key)) press(`[data-r="${e.key - 1}"]`); return; }
   if (!cur) return;
   if (e.code === 'Space') { e.preventDefault(); toggle(); }

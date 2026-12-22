@@ -11,14 +11,20 @@
    "source": "https://archive.org/details/giftofmagi",
    "cover": "library/magi/cover.jpg",
    "was": 106903,
-   "tone": ["#36A06A", "#0F6B4E", "#6FA83C", "#CFF7D6"],
+   "tone": [
+    "#36A06A",
+    "#0F6B4E",
+    "#6FA83C",
+    "#CFF7D6"
+   ],
    "parts": [
     {
      "name": "Рассказ",
      "audio": "https://archive.org/download/giftofmagi/gift_of_the_magi_henry_blb_64kb.mp3",
-     "tr": "library/magi/01.json",
+     "tr": "library/magi/01.json?v=2",
      "size": 6420608,
-     "duration": 796.32
+     "duration": 796.32,
+     "v": 2
     }
    ]
   },
@@ -26,49 +32,59 @@
    "id": "wilde",
    "title": "The Happy Prince and Other Tales",
    "author": "Oscar Wilde",
-   "reader": "LibriVox",
+   "reader": "Phil Chenevert",
    "level": "Лёгкий",
    "about": "Пять сказок Оскара Уайльда: «Счастливый принц», «Соловей и роза», «Великан-эгоист» и другие. Короткие истории, красивый и понятный язык.",
    "first": "High above the city, on a tall column, stood the statue of the Happy Prince.",
    "source": "https://archive.org/details/thehappyprinceandothertales_1411_librivox",
    "cover": "library/wilde/cover.jpg",
    "was": 225504,
-   "tone": ["#E06E61", "#91297A", "#C2457E", "#FFDFA6"],
+   "tone": [
+    "#E06E61",
+    "#91297A",
+    "#C2457E",
+    "#FFDFA6"
+   ],
    "parts": [
     {
      "name": "The Happy Prince",
      "audio": "https://archive.org/download/thehappyprinceandothertales_1411_librivox/thehappyprinceandothertales_01_wilde_64kb.mp3",
-     "tr": "library/wilde/01.json",
+     "tr": "library/wilde/01.json?v=2",
      "size": 11528192,
-     "duration": 1435.68
+     "duration": 1435.68,
+     "v": 2
     },
     {
      "name": "The Nightingale and the Rose",
      "audio": "https://archive.org/download/thehappyprinceandothertales_1411_librivox/thehappyprinceandothertales_02_wilde_64kb.mp3",
-     "tr": "library/wilde/02.json",
+     "tr": "library/wilde/02.json?v=2",
      "size": 7650304,
-     "duration": 956.0
+     "duration": 956,
+     "v": 2
     },
     {
      "name": "The Selfish Giant",
      "audio": "https://archive.org/download/thehappyprinceandothertales_1411_librivox/thehappyprinceandothertales_03_wilde_64kb.mp3",
-     "tr": "library/wilde/03.json",
+     "tr": "library/wilde/03.json?v=2",
      "size": 5448192,
-     "duration": 675.76
+     "duration": 675.76,
+     "v": 2
     },
     {
      "name": "The Devoted Friend",
      "audio": "https://archive.org/download/thehappyprinceandothertales_1411_librivox/thehappyprinceandothertales_04_wilde_64kb.mp3",
-     "tr": "library/wilde/04.json",
+     "tr": "library/wilde/04.json?v=2",
      "size": 13217792,
-     "duration": 1651.94
+     "duration": 1651.94,
+     "v": 2
     },
     {
      "name": "The Remarkable Rocket",
      "audio": "https://archive.org/download/thehappyprinceandothertales_1411_librivox/thehappyprinceandothertales_05_wilde_64kb.mp3",
-     "tr": "library/wilde/05.json",
+     "tr": "library/wilde/05.json?v=2",
      "size": 15623680,
-     "duration": 1942.04
+     "duration": 1942.04,
+     "v": 2
     }
    ]
   },
@@ -83,91 +99,108 @@
    "source": "https://archive.org/details/alices_adventures_1003",
    "cover": "library/alice/cover.jpg",
    "was": 230226,
-   "tone": ["#4E89DF", "#3D43BF", "#5B66DD", "#C4E2FF"],
+   "tone": [
+    "#4E89DF",
+    "#3D43BF",
+    "#5B66DD",
+    "#C4E2FF"
+   ],
    "parts": [
     {
      "name": "Down the Rabbit Hole",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_01_carroll_64kb.mp3",
-     "tr": "library/alice/01.json",
+     "tr": "library/alice/01.json?v=2",
      "size": 6371811,
-     "duration": 790.84
+     "duration": 790.84,
+     "v": 2
     },
     {
      "name": "The Pool of Tears",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_02_carroll_64kb.mp3",
-     "tr": "library/alice/02.json",
+     "tr": "library/alice/02.json?v=2",
      "size": 6202326,
-     "duration": 768.8
+     "duration": 768.8,
+     "v": 2
     },
     {
      "name": "A Caucus-Race and a Long Tale",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_03_carroll_64kb.mp3",
-     "tr": "library/alice/03.json",
+     "tr": "library/alice/03.json?v=2",
      "size": 5061100,
-     "duration": 626.42
+     "duration": 626.42,
+     "v": 2
     },
     {
      "name": "The Rabbit Sends in a Little Bill",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_04_carroll_64kb.mp3",
-     "tr": "library/alice/04.json",
+     "tr": "library/alice/04.json?v=2",
      "size": 7490701,
-     "duration": 929.82
+     "duration": 929.82,
+     "v": 2
     },
     {
      "name": "Advice from a Caterpillar",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_05_carroll_64kb.mp3",
-     "tr": "library/alice/05.json",
+     "tr": "library/alice/05.json?v=2",
      "size": 6651222,
-     "duration": 825.04
+     "duration": 825.04,
+     "v": 2
     },
     {
      "name": "Pig and Pepper",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_06_carroll_64kb.mp3",
-     "tr": "library/alice/06.json",
+     "tr": "library/alice/06.json?v=2",
      "size": 7897983,
-     "duration": 980.88
+     "duration": 980.88,
+     "v": 2
     },
     {
      "name": "A Mad Tea-Party",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_07_carroll_64kb.mp3",
-     "tr": "library/alice/07.json",
+     "tr": "library/alice/07.json?v=2",
      "size": 7154853,
-     "duration": 888.74
+     "duration": 888.74,
+     "v": 2
     },
     {
      "name": "The Queen's Croquet-Ground",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_08_carroll_64kb.mp3",
-     "tr": "library/alice/08.json",
+     "tr": "library/alice/08.json?v=2",
      "size": 7337721,
-     "duration": 911.3
+     "duration": 911.3,
+     "v": 2
     },
     {
      "name": "The Mock Turtle's Story",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_09_carroll_64kb.mp3",
-     "tr": "library/alice/09.json",
+     "tr": "library/alice/09.json?v=2",
      "size": 7287145,
-     "duration": 905.06
+     "duration": 905.06,
+     "v": 2
     },
     {
      "name": "The Lobster Quadrille",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_10_carroll_64kb.mp3",
-     "tr": "library/alice/10.json",
+     "tr": "library/alice/10.json?v=2",
      "size": 6646620,
-     "duration": 830.62
+     "duration": 830.62,
+     "v": 2
     },
     {
      "name": "Who Stole the Tarts?",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_11_carroll_64kb.mp3",
-     "tr": "library/alice/11.json",
+     "tr": "library/alice/11.json?v=2",
      "size": 5863573,
-     "duration": 725.5
+     "duration": 725.5,
+     "v": 2
     },
     {
      "name": "Alice's Evidence",
      "audio": "https://archive.org/download/alices_adventures_1003/alices_adventures_12_carroll_64kb.mp3",
-     "tr": "library/alice/12.json",
+     "tr": "library/alice/12.json?v=2",
      "size": 6410469,
-     "duration": 795.76
+     "duration": 795.76,
+     "v": 2
     }
    ]
   },
@@ -182,21 +215,28 @@
    "source": "https://archive.org/details/adventures_sherlock_holmes_rg_librivox",
    "cover": "library/holmes/cover.jpg",
    "was": 191652,
-   "tone": ["#DB5558", "#9C1F41", "#E2664A", "#FFD3A1"],
+   "tone": [
+    "#DB5558",
+    "#9C1F41",
+    "#E2664A",
+    "#FFD3A1"
+   ],
    "parts": [
     {
      "name": "Часть 1",
      "audio": "https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_01_doyle_64kb.mp3",
-     "tr": "library/holmes/01.json",
+     "tr": "library/holmes/01.json?v=2",
      "size": 13366784,
-     "duration": 1665.38
+     "duration": 1665.38,
+     "v": 2
     },
     {
      "name": "Часть 2",
      "audio": "https://archive.org/download/adventures_sherlock_holmes_rg_librivox/adventuresholmes_02_doyle_64kb.mp3",
-     "tr": "library/holmes/02.json",
+     "tr": "library/holmes/02.json?v=2",
      "size": 18802176,
-     "duration": 2340.02
+     "duration": 2340.02,
+     "v": 2
     }
    ]
   }

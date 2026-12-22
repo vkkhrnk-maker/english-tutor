@@ -1,0 +1,264 @@
+Слова перед прослушиванием: по десятку на каждую часть библиотеки.
+Строка: как в тексте = словарная форма: перевод для этого места. Словарную форму можно не писать, если она такая же.
+Берётся первое такое место в части; слова в скобках только уточняют место. Проверить и записать: node tools/exact.mjs --write
+
+# magi 1
+flop down: плюхнуться
+shabby: потёртый, обшарпанный
+sniffles: всхлипывания, шмыганье носом
+pier glass: узкое высокое зеркало между окнами
+ransacking = ransack: обшаривать, перерывать
+prudence: благоразумие, расчётливость
+fob chain: цепочка для карманных часов
+on the sly: украдкой, тайком
+truant: прогульщик
+craved = crave: страстно желать
+combs = comb: гребень
+singed = singe: опалить, подпалить
+
+# wilde 1
+gilded = gild: покрывать позолотой
+weathercock: флюгер
+Swallow: ласточка
+Reed: тростник, тростинка
+beggars = beggar: нищий
+seamstress: швея
+embroidering = embroider: вышивать
+thimble: напёрсток
+Pluck out: вырвать, выдернуть
+garret: каморка под крышей
+gutter: сточная канава
+dust-heap: мусорная куча
+
+# wilde 2
+Nightingale: соловей
+for want of: из-за отсутствия, за неимением
+wretched: несчастный, жалкий
+heed: внимание
+buckles = buckle: пряжка
+thorn: шип
+(became) crimson: алый, багряный
+pang: острая боль
+ebbed = ebb: утекать, убывать
+plucked = pluck: сорвать
+
+# wilde 3
+blossoms = blossom: цветок на дереве
+ogre: великан-людоед
+gruff: грубый, хриплый
+trespassers = trespasser: тот, кто зашёл без разрешения
+Hail: град
+slates = slate: плитка кровли, шифер
+linnet: коноплянка, певчая птичка
+casement: створка окна
+crept in = creep in: пробраться, прокрасться
+twittering = twitter: щебетать
+feeble: слабый, немощный
+
+# wilde 4
+devoted: преданный
+Miller: мельник
+nosegay: букетик
+wheelbarrow: тачка
+plank: доска
+sack: мешок
+barn: амбар
+mend: чинить, латать
+lantern: фонарь
+Idleness: безделье, праздность
+moor: вересковая пустошь
+mourner: тот, кто пришёл на похороны
+
+# wilde 5
+let off: запустить (фейерверк)
+Squib: шутиха, петарда
+supercilious: высокомерный, надменный
+gunpowder: порох
+damp: сырой, отсыревший
+ill-bred: невоспитанный
+misfortune: несчастье, беда
+burst into: разразиться (слезами, смехом)
+ditch: канава
+sensation: сенсация, фурор
+
+# alice 1
+peeped into = peep into: заглянуть украдкой
+daisy-chain: венок из маргариток
+burning with curiosity = burn with curiosity: сгорать от любопытства
+hedge: живая изгородь
+waistcoat-pocket: жилетный карман
+cupboards = cupboard: шкафчик, буфет
+curtsey: делать реверанс
+dozing off = doze off: задремать
+thump: глухой удар, «бух»
+poker: кочерга
+shutting up = shut up: складываться (о подзорной трубе)
+
+# alice 2
+Curiouser: «чудесатее»; по правилам more curious
+Hearthrug: коврик у камина
+trotting = trot: бежать рысцой, семенить
+kid gloves: лайковые перчатки
+skurried = scurry: удирать, поспешно убегать
+pattering = patter: топотать, быстро и легко
+hoarse: хриплый
+shrinking = shrink: уменьшаться, съёживаться
+narrow escape: чудесное спасение, «еле-еле спаслась»
+offended = offend: обидеть
+bristling = bristle: ощетиниться
+
+# alice 3
+draggled: замызганный, намокший
+dripping wet: насквозь мокрый
+sulky: надутый, обиженный
+driest = dry: самый сухой и самый скучный (игра слов)
+solemnly: торжественно, с серьёзным видом
+thimble: напёрсток
+comfits = comfit: драже, засахаренный орех
+tale: рассказ; звучит как tail, «хвост»
+knot: узел; звучит как not
+melancholy: печальный
+adjourn: прервать собрание, разойтись
+
+# alice 4
+fetch: сходить и принести
+housemaid: горничная
+ferrets = ferret: хорёк
+cucumber-frame: парник для огурцов
+ladder: приставная лестница
+chimney: дымоход, труба
+barrowful: полная тачка
+pebbles = pebble: камешек, галька
+coaxing = coax: уговаривать лаской
+thistle: чертополох
+head over heels: кубарем
+
+# alice 5
+Caterpillar: гусеница
+hookah: кальян
+languid: томный, вялый
+Keep your temper = keep one’s temper: держать себя в руках
+chrysalis: куколка бабочки
+contemptuously: презрительно
+nibbled = nibble: откусывать понемножку
+morsel: кусочек
+Serpent: змея
+hatching = hatch: высиживать
+wriggling = wriggle: извиваться
+
+# alice 6
+Footman: лакей
+livery: ливрея, форма слуг
+sneezing = sneeze: чихать
+cauldron: котёл
+grinned = grin: ухмыляться, улыбаться до ушей
+saucepans = saucepan: кастрюля
+lullaby: колыбельная
+howling = howl: выть, вопить
+grunted = grunt: хрюкать
+snout: рыльце, пятачок
+raving mad: буйно помешанный
+vanished = vanish: исчезнуть
+
+# alice 7
+Hatter: шляпник
+Dormouse: соня, маленький зверёк
+riddles = riddle: загадка
+crumbs = crumb: крошка
+beat time: отбивать такт; здесь ещё и «бить Время»
+tea-tray: чайный поднос
+pinched = pinch: щипать
+treacle: патока
+much of a muchness: почти одно и то же
+rudeness: грубость
+
+# alice 8
+tulip-roots = tulip root: луковица тюльпана
+courtiers = courtier: придворный
+fury: ярость
+Off with her head: голову ей с плеч!
+hedgehogs = hedgehog: ёж
+mallets = mallet: молоток для крокета
+furrows = furrow: борозда
+tucked away = tuck away: спрятать, пристроить
+executioner: палач
+beheaded = behead: обезглавить
+
+# alice 9
+temper: нрав, настроение
+vinegar: уксус
+camomile: ромашка
+mustard: горчица
+Mock Turtle: «Как бы черепаха»: mock turtle soup варят из телятины
+ledge: уступ, выступ скалы
+sobbing = sob: рыдать, всхлипывать
+Tortoise: черепаха; звучит как taught us, «учил нас»
+Reeling and Writhing: «шатание и корчи» вместо reading and writing
+lessen: уменьшаться; звучит как lesson
+
+# alice 10
+lobsters = lobster: омар
+shingle: галечный берег
+somersault: кувырок, сальто
+capering = caper: скакать, прыгать
+whiting: мерланг, рыба вроде трески
+snail: улитка
+porpoise: морская свинья; звучит похоже на purpose, «цель»
+treading on = tread on: наступать на
+eels = eel: угорь
+sluggard: лентяй
+tureen: супница
+
+# alice 11
+trial: суд, судебный процесс
+tarts = tart: пирожное, тарталетка
+jurors = juror: присяжный
+slates = slate: грифельная доска
+squeaked = squeak: скрипеть, пищать
+herald: глашатай
+scroll: свиток
+witness: свидетель
+fidgeted = fidget: ёрзать
+suppressed = suppress: подавить, усмирить
+stand down: сойти с места свидетеля; Шляпник понял буквально, «стать ниже»
+
+# alice 12
+evidence: показания в суде, доказательства
+tipped over = tip over: опрокинуть
+sprawling = sprawl: растянуться, раскинув руки и ноги
+flurry: суматоха
+dismay: смятение, испуг
+handwriting: почерк
+fit: приступ; а ещё «подходить» (игра слов)
+cardboard: картон
+pack of cards: колода карт
+brushing away = brush away: смахнуть
+rustled = rustle: шелестеть
+
+# holmes 1
+eclipses = eclipse: затмевать
+loathed = loathe: ненавидеть, не выносить
+drifted us away = drift away: отдалиться друг от друга
+pacing = pace: расхаживать
+deduce: выводить, делать вывод
+clumsy: неуклюжий
+brougham: двухместная карета
+blackmailing = blackmail: шантажировать
+adventuress: авантюристка
+compromised = compromise: скомпрометировать
+waylaid = waylay: подстеречь
+carte blanche: полная свобода действий
+
+# holmes 2
+groom: конюх
+ill-kempt: неопрятный, нечёсаный
+ostlers = ostler: конюх на постоялом дворе
+mews: конюшни в переулке
+altar: алтарь
+clergyman: священник
+smoke-rocket: дымовая шашка
+broke out = break out: вспыхнуть, начаться
+bell-pull: шнур звонка
+sliding panel: сдвижная панель
+make merry over: посмеиваться над
+wit: ум, находчивость

@@ -62,6 +62,8 @@ time,output,.c-prog,.bars{font-variant-numeric:tabular-nums}
 .live i:nth-child(1){--c:var(--t3);left:-48%;top:-22%;opacity:.85}
 .live i:nth-child(2){--c:var(--t1);right:-58%;top:26%;opacity:.8;animation-name:drift-2;animation-duration:15s}
 .live i:nth-child(3){--c:var(--t2);left:-34%;bottom:-46%;opacity:.9;animation-name:drift-3;animation-duration:23s}
+/* wherever the lights drift, the words stay on a calm ground */
+.live::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,color-mix(in srgb,var(--t2) 26%,transparent) 55%,color-mix(in srgb,var(--t2) 74%,transparent))}
 .sound .live i{animation-play-state:running}
 @keyframes drift{50%{transform:translate(34%,22%) scale(1.12)}to{transform:translate(58%,-6%) scale(.92)}}
 @keyframes drift-2{50%{transform:translate(-40%,-16%) scale(.9)}to{transform:translate(-62%,18%) scale(1.15)}}
@@ -187,7 +189,10 @@ main.fit+.foot::before{display:none}
 
 /* ---------- полка ---------- */
 .hero{position:relative;width:100%;max-width:720px;margin:0 auto;padding:6px 16px 0}
-.glow{position:absolute;inset:36% 46px 16px;border-radius:60px;box-shadow:0 18px 60px 10px var(--t2);opacity:.42}
+.glow{--g:.42;position:absolute;inset:36% 46px 16px;border-radius:60px;box-shadow:0 18px 60px 10px var(--t2);opacity:var(--g)}
+/* the book is in the hands: its place on the shelf stays empty until it is back, there are never two cards of one book */
+.away .hero::before{content:'';position:absolute;inset:6px 16px 0;border-radius:34px;background:var(--fill)}
+.away .hero-in,.away .glow{opacity:0}
 .hero-in{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:0 20px 18px;border-radius:34px;transform:translateZ(0)}
 .hero-pic{display:block;flex:none;width:calc(100% + 40px);height:clamp(150px,min(58vw,31vh),300px);margin:0 -20px -14px;-webkit-mask-image:linear-gradient(#000 38%,transparent 98%);mask-image:linear-gradient(#000 38%,transparent 98%)}
 .hero-pic .cov{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:none}
@@ -1875,7 +1880,7 @@ function bindReader(R) {
   }, { passive: true });
   let lift = false;
   swipeDown($('.rd-top'), () => null, dy => {
-    if (!lift) { lift = true; render(); R.style.borderRadius = '28px 28px 0 0'; }
+    if (!lift) { lift = true; render(); slot(nest()?.live); R.style.borderRadius = '28px 28px 0 0'; }
     R.style.transform = `translateY(${dy}px)`;
   }, (dy, v) => {
     lift = false;
@@ -1890,9 +1895,9 @@ function closeReader(dy, v = 0) {
   const early = flight?.dir === 'in' && dy == null; if (!early) flight?.end();
   R.classList.remove('open'); document.body.classList.remove('rd', 'rd-song'); barTint(); render(); dropLayer(L); R.classList.add('closing');
   const clear = () => { R.classList.remove('closing'); R.style.transform = R.style.borderRadius = ''; if (!readerOpen()) R.innerHTML = ''; };
-  if (calm.matches || document.hidden) { flight?.end(); return clear(); }
+  if (calm.matches || document.hidden) { flight?.end(); slot(false); return clear(); }
   if (early) return flight.back(clear);   // changed your mind on the way: the same road back
-  const A = nest(); if (A) { fly('out', A, dy || 0).then = clear; return; }
+  const A = nest(); slot(A?.live); if (A) { fly('out', A, dy || 0).then = clear; return; }
   const ms = clamp((innerHeight - (dy || 0)) / Math.max(v, 1.9), 160, 360), a = anim(R, [{ transform: `translateY(${dy || 0}px)` }, { transform: 'translateY(102%)' }], ms, dy ? 'ease-out' : 'cubic-bezier(.4,0,.7,.2)', { fill: 'both' });
   setTimeout(() => { a?.cancel(); clear(); }, ms);
 }
@@ -2090,6 +2095,8 @@ const footOf = w => { const i = document.createElement('i'); i.style.cssText = '
 // the number of the line every word stands in
 const rowsOf = rs => { let y = null, n = -1; return rs.map(r => { if (y === null || Math.abs(r.y - y) > r.h * .5) { y = r.y; n++; } return n; }); };
 
+// the book is out, and its place on the shelf is empty
+const slot = on => document.body.classList.toggle('away', !!on);
 // where the book lives on the shelf at this moment
 function nest(from) {
   const hero = curTab === 'books' && heroShown === cur && $('.hero-in'), p = hero && boxOf($('#h-play')), near = p && p.y + p.h > 56 && p.y < innerHeight - 84;
@@ -2174,8 +2181,10 @@ function fly(dir, A, dy = 0) {
     if (trail) e.style.transformOrigin = `${from.x - r.x}px ${from.y - r.y}px`;
     go(e, STAY, { transform: trail ? `translate(${trail.x}px,${trail.y}px) scale(${trail.k})` : `translateY(${-lift}px)` }); fade(e, 1, 0, into ? 0 : page ? .24 : .5, into ? same ? .36 : .21 : page ? .68 : 1);
   }
+  // a line that ends up under the top bar has nothing to show on the way either
+  const gone = e => { const q = boxOf(e, dy), h = Math.min(q.h, sizeOf(e) * 1.3); return e !== B.line && q.y < H / 2 && B.see({ y: q.y + q.h - h, h }) < .08; };
   B.lines.forEach((e, i) => {
-    if (same && e === B.line || e.classList.contains('lines')) return; const s = getComputedStyle(e), below = Math.min(6, Math.max(0, i - n - 1)), far = Math.min(6, Math.abs(i - n)), rest = s.transform === 'none' ? '' : ' ' + s.transform;
+    if (same && e === B.line || e.classList.contains('lines')) return; if (gone(e)) return fade(e, 0, 0); const s = getComputedStyle(e), below = Math.min(6, Math.max(0, i - n - 1)), far = Math.min(6, Math.abs(i - n)), rest = s.transform === 'none' ? '' : ' ' + s.transform;
     if (trail && e === next) go(e, { transform: trail.a }, { transform: trail.b });
     else go(e, { transform: `translateY(${into ? lift + below * 22 : lift * .7}px)${rest}` }, { transform: `translateY(0px)${rest}` }, into ? .06 * below : 0, into ? 1 + .06 * below : 1);
     // what stands in place of the phrase comes up only when the phrase has gone. On the way back the lines clear the road for the title and the button
@@ -2215,11 +2224,13 @@ function fly(dir, A, dy = 0) {
   const shelf = dy ? [] : ['#main', '#foot', '#top'].map(s => $(s));
   shelf.forEach(e => { const r = boxOf(e); pin(e, `${W / 2 - r.x}px ${c.y + c.h / 2 - r.y}px`); go(e, { ...STAY, opacity: 1 }, { transform: 'scale(.94)', opacity: .3 }); });
 
+  if (A.live) { const e = $('.hero .glow'); fade(e, getComputedStyle(e).getPropertyValue('--g'), 0); jobs.push(() => slot(true)); }
+
   $('.rd-bg').after(back); $('.rd-dock').after(front); jobs.forEach(f => f());
   // the lights and the word being said go on in the copies from where they are
   twins.map(p => p.map(e => e.getAnimations({ subtree: true }))).forEach(([was, now]) => now.forEach((a, i) => { if (was[i]) a.currentTime = was[i].currentTime; }));
   const me = flight = { dir, words, back(then) { me.then = then; me.dir = 'out'; list.forEach(a => a.reverse()); clearTimeout(me.t); me.t = setTimeout(me.end, Math.max(...list.map(a => +a.currentTime || 0)) + 30); },
-    end() { if (flight !== me) return; flight = null; clearTimeout(me.t); list.forEach(a => a.cancel()); back.remove(); front.remove(); hidden.forEach(e => { e.style.visibility = ''; }); pins.forEach(e => { e.style.transformOrigin = ''; }); me.then?.(); } };
+    end() { if (flight !== me) return; flight = null; clearTimeout(me.t); list.forEach(a => a.cancel()); back.remove(); front.remove(); slot(false); hidden.forEach(e => { e.style.visibility = ''; }); pins.forEach(e => { e.style.transformOrigin = ''; }); me.then?.(); } };
   me.t = setTimeout(me.end, Math.max(...list.map(a => a.effect.getComputedTiming().endTime)) + 30);
   return me;
 }

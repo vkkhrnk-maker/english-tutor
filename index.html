@@ -61,7 +61,8 @@
 :root{padding:0!important;height:100%;background:var(--bg)}
 body{margin:0;position:fixed;inset:0 0 var(--kb,0px);display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:400 17px/1.36 var(--ui);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* у значка, установленного раньше, часы и батарея всегда белые: в светлой теме строка состояния чёрная, а страница начинается под ней со скруглённых углов */
-body::before{content:"";position:fixed;z-index:35;top:var(--st);left:0;right:0;height:min(24px,var(--st));border-radius:min(24px,var(--st)) min(24px,var(--st)) 0 0;box-shadow:0 0 0 60px #000;clip-path:inset(calc(var(--st)*-1) 0 0 0);pointer-events:none;display:none}
+body::before{content:"";position:fixed;z-index:35;top:var(--st);left:0;right:0;height:min(24px,var(--st));border-radius:min(24px,var(--st)) min(24px,var(--st)) 0 0;box-shadow:0 0 0 60px #000;clip-path:inset(calc(var(--st)*-1) 0 0 0);pointer-events:none;display:none;transition:opacity .3s}
+body.rd-song::before{opacity:0}
 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 input,textarea{font:inherit;letter-spacing:inherit;color:inherit}
 svg{display:block;flex:none}
@@ -82,7 +83,10 @@ time,output,.c-prog,.bars{font-variant-numeric:tabular-nums}
 @keyframes drift{50%{transform:translate(34%,22%) scale(1.12)}to{transform:translate(58%,-6%) scale(.92)}}
 @keyframes drift-2{50%{transform:translate(-40%,-16%) scale(.9)}to{transform:translate(-62%,18%) scale(1.15)}}
 @keyframes drift-3{50%{transform:translate(26%,-18%) scale(1.1)}to{transform:translate(48%,-34%) scale(.94)}}
-.lyr{--wait:rgba(255,255,255,.8);--next:rgba(255,255,255,.87)}
+/* the colours of the word being said are named to the browser: only then they can flow from the card into the book */
+@property --next{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --sung{syntax:"<color>";inherits:true;initial-value:#fff}
+.lyr{--wait:rgba(255,255,255,.8);--next:rgba(255,255,255,.87);text-wrap:balance;text-wrap:pretty}
 .song .tx-in{--wait:rgba(255,255,255,.64);--next:rgba(255,255,255,.7)}
 .lyr .w,.song .w{color:var(--wait);transition:color .4s}
 .lyr .on .w,.song .on .w{color:var(--next)}
@@ -186,7 +190,7 @@ main.fit+.foot::before{display:none}
 .tb-badge{position:absolute;top:-5px;left:15px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:var(--on-red);font-size:11.5px;font-style:normal;font-weight:700;line-height:18px;text-align:center}
 .mini{max-width:420px;margin:0 auto;height:0;opacity:0;visibility:hidden;transform:translateY(20px) scale(.94);transition:transform .38s var(--glide),opacity .2s,height .34s var(--glide),visibility 0s .34s}
 .mini.on{height:66px;opacity:1;visibility:visible;transform:none;transition:transform .42s var(--glide),opacity .24s,height .34s var(--glide),visibility 0s}
-.mini-in{--glass:color-mix(in srgb,var(--cell) 82%,transparent);display:flex;align-items:center;gap:2px;height:58px;padding:0 10px 0 9px;border-radius:var(--pill)}
+.mini-in{--glass:color-mix(in srgb,var(--cell) 88%,transparent);display:flex;align-items:center;gap:2px;height:58px;padding:0 10px 0 9px;border-radius:var(--pill)}
 .mini-in .t{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:11px}
 .mini-in .cov{width:40px;border-radius:12px}
 .mini-in .ph{font-size:18px}
@@ -208,7 +212,7 @@ main.fit+.foot::before{display:none}
 .hero-pic img{object-position:50% 0}
 .hero-pic:has(.ph){height:26px}
 .hero-pic .ph{display:none}
-.hero-q{position:relative;display:block;width:100%;font-weight:700;font-size:clamp(22px,6.3vw,27px);line-height:1.24;letter-spacing:-.022em}
+.hero-q{position:relative;display:block;width:100%;font-weight:700;font-size:var(--hq,clamp(22px,6.3vw,27px));line-height:1.24;letter-spacing:-.022em}
 .hero-q.lyr{height:calc(1.24em*5.6);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 70%,transparent)}
 .hl{position:relative;display:block;padding-top:.24em}
 .hl .sg{display:block;margin-bottom:.62em}
@@ -396,7 +400,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .w{white-space:nowrap;cursor:pointer;border-radius:.24em;-webkit-tap-highlight-color:transparent}
 .w.new{text-decoration:underline dotted currentColor;text-underline-offset:.24em;text-decoration-thickness:1.5px}
 .song .tx-in{font:700 calc(var(--fs,19px)*1.36)/1.24 var(--ui);letter-spacing:-.022em}
-.song .sg{display:block;margin-bottom:.74em;transform:scale(.97);transform-origin:0 50%;transition:transform .5s var(--out),opacity .4s}
+.song .sg{display:block;margin-bottom:.74em;text-wrap:balance;text-wrap:pretty;transform:scale(.97);transform-origin:0 50%;transition:transform .5s var(--out),opacity .4s}
 .song .sg.on{transform:none}
 .song .para{margin-bottom:1.3em}
 .free .tx-in{--wait:rgba(255,255,255,.9)}
@@ -528,7 +532,8 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .tx-empty h2{font-size:26px;line-height:1.16;font-weight:700;letter-spacing:-.024em;color:var(--ink);margin:0 0 8px}
 .tx-empty .btn{width:100%;margin-top:10px}
 .tx-empty .btn.primary{margin-top:20px}
-.lines{display:grid;gap:18px;padding-top:8px}
+.lines{display:grid;gap:18px;padding-top:8px;animation:late .3s .3s both}
+@keyframes late{from{opacity:0}}
 .lines .wbars{height:20px}
 .lines+h2{margin-top:28px}
 .tr-more{margin-top:26px;font:400 16px/1.4 var(--ui);letter-spacing:-.01em;color:var(--ink-2)}
@@ -723,21 +728,26 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .facts{margin:0 6px;font-size:15px;line-height:1.42;color:var(--ink-2)}
 .facts b{color:var(--ink);font-weight:600}
 
-/* ---------- полка ↔ книга: карточка вырастает в экран, фраза, кнопка и обложка перетекают на свои места ---------- */
-.vt body:not(.rd) .hero .play,.vt body.rd .rd-dock .play{view-transition-name:play}
-.vt body:not(.rd) .hero-in,.vt body.rd .rd-bg{view-transition-name:card}
-.vt body:not(.rd) .hero .sg.on,.vt body.rd .rd-page .sg.on{view-transition-name:line}
-.vt body:not(.rd) .top .caps,.vt body.rd .rd-top .caps{view-transition-name:caps}
-::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
-::view-transition-group(card){overflow:hidden;border-radius:34px}
-::view-transition-old(card),::view-transition-new(card){width:100%;height:100%;object-fit:cover;object-position:top}
-::view-transition-old(line),::view-transition-new(line){height:100%;width:auto;object-fit:contain;object-position:0 0}
+/* ---------- полка ↔ книга: карточка вырастает в экран. Здесь только слои, на которых всё летит, движение в fly() ---------- */
+.fly{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fly-b{z-index:0}
+.fly-f{z-index:2}
+.fly>*,.fly-w .w{position:absolute;margin:0;transform-origin:0 0}
+.fly-w{inset:0}
+.fly-w .w{display:block;white-space:pre;border-radius:0;transition:none}
+.song .fly-w{--wait:rgba(255,255,255,.64);--next:rgba(255,255,255,.7)}
+.fly .live{inset:auto}
+.fly .hero-pic{max-width:none}
+.fly .hl .sg{margin-bottom:.62em;transform:none;transition:none}
+.fly .play{background:none}
+.fly-p{inset:0;background:var(--cell)}
+.fly-o{border-radius:50%}
+.reader.closing{pointer-events:none}
 
 @media (min-width:700px){.hero-in{display:grid;grid-template-columns:minmax(0,280px) 1fr;column-gap:28px;align-content:center;padding:0 26px 22px 0}.hero-pic{grid-row:1/4;width:100%;height:100%;min-height:320px;margin:0 0 -22px;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}.hero-q{margin-top:26px}.demo .hero-in{display:flex;padding:30px 26px 22px}.demo .hero-q{margin-top:0}}
 @media (max-width:340px){.lt{font-size:30px}.rd-bar{gap:4px}.rd-bar .seg button{font-size:13.5px;padding:0 4px}.ctl .ib{width:46px}.ctl #r-again{height:46px}.dr-b .btn{flex:1 1 auto;padding:0 8px}.dr-b .btn.sm{flex:0 0 44px;padding:0}.c-acts:has([data-r]){gap:5px}.c-acts [data-r]{font-size:13px;letter-spacing:-.03em}.c-acts .btn small{font-size:12px}}
 @media (max-height:640px){.hero-pic{height:120px}.hero-q.lyr{height:calc(1.24em*4.6)}.c-prog{padding:9px 4px}.c-acts{padding:16px 0 0}.card{padding:18px 18px 16px}.ctl{margin-top:-2px}.ctl .play{width:62px;height:62px}.dk-t{min-height:48px}.dk-t .cov{width:38px}}
-@media (display-mode:standalone){:root:not([data-theme="dark"]) body:not(.rd-song)::before{display:block}}
+@media (display-mode:standalone){:root:not([data-theme="dark"]) body::before{display:block}}
 @media (display-mode:standalone) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{display:none!important}}
 @media (prefers-reduced-transparency:reduce){:root{--glass:var(--sheet)!important}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important}.wbars,.live i{animation:none!important}.rd-bg canvas{animation:none!important}}
@@ -969,15 +979,6 @@ function openLink(href) { const a = document.createElement('a'); a.href = href; 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const OUT = 'cubic-bezier(.2,.8,.2,1)', GLIDE = 'cubic-bezier(.32,.72,0,1)';
 const anim = (el, frames, ms, ease = OUT, more) => el?.animate?.(frames, { duration: calm.matches ? 1 : ms, easing: ease, fill: 'backwards', ...more });
-// shelf ↔ reader: the card grows into the screen, its cover, phrase and play button fly to their places where the browser can do it
-function morph(change, fallback) {
-  if (!document.startViewTransition || calm.matches || document.hidden) { change(); fallback?.(); return; }
-  const root = document.documentElement; root.classList.add('vt');
-  try {
-    const t = document.startViewTransition(change), off = () => root.classList.remove('vt');
-    t.ready.catch(() => {}); t.finished.then(off, off);
-  } catch { root.classList.remove('vt'); change(); fallback?.(); }
-}
 
 /* ---------- toast ---------- */
 let toastT = 0;
@@ -1537,7 +1538,7 @@ function renderBooks() {
     `<div class="col">${warn}${hero ? goalHTML() : lane}${warn ? '' : nudgeHTML()}
     <h2 class="sec">На полке</h2>${own ? `<div class="row"><span class="cov add">${I.load}</span><span class="tx1" id="imp">${impHTML()}</span></div>` : ''}${rest.map(shelfRow).join('')}${add}${back}
     ${hero ? lane : ''}</div>`;
-  m.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openBook(books.find(x => x.id === el.dataset.open)));
+  m.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openBook(books.find(x => x.id === el.dataset.open), false, el));
   m.querySelectorAll('[data-lib]').forEach(el => el.onclick = () => libSheet(catalog.find(c => c.id === el.dataset.lib)));
   m.querySelectorAll('[data-get]').forEach(el => el.onclick = () => addFromLibrary(catalog.find(c => c.id === el.dataset.get)));
   $('#e-add').onclick = addSheet; $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge(); $('#goal')?.addEventListener('click', () => goalSheet());
@@ -1587,7 +1588,7 @@ async function setBook(b, start) {
 // the shelf plays in place, a tap on the text or the title opens the reader
 let opening = false;   // the shelf stays as it was until the reader covers it
 const playBook = b => cur === b ? toggle() : setBook(b, true);
-function openBook(b, start) { if (!b) return; opening = !readerOpen(); setBook(b, start); b.last = Date.now(); openReader(); }
+function openBook(b, start, from) { if (!b) return; opening = !readerOpen(); setBook(b, start); b.last = Date.now(); openReader(from); }
 async function loadPart(i, t = 0, start = false, need) {   // need: you pressed play, so a missing sound has to be fetched
   const b = cur, p = b?.parts[i]; if (!p) return;
   const my = ++loadSeq;
@@ -1800,21 +1801,26 @@ const fsAt = () => lsGet('et-fs') === '' ? 2 : clamp(Math.round(+lsGet('et-fs'))
 let glosses = lsGet('et-gloss') !== '0';   // translations of saved words over the line
 function textStyle() {
   const s = document.documentElement.style;
-  s.setProperty('--fs', FS[fsAt()] + 'px');
+  const w = innerWidth, fs = FS[fsAt()]; s.setProperty('--fs', fs + 'px');
+  // the phrase on the card is as much smaller than in the book as the card is narrower: then its lines break in the same places
+  s.setProperty('--hq', (w < 700 ? Math.min(27, fs * 1.36 * (w - 72) / (w - 48)) : 27).toFixed(2) + 'px');
   if (lsGet('et-font') === 'ui') s.setProperty('--read-font', 'var(--ui)'); else s.removeProperty('--read-font');
 }
-textStyle();
+textStyle(); addEventListener('resize', textStyle);
 let dockAt = 0, seeking = false, readMoved = false, partStats = null;
-function openReader() {
+function openReader(from) {
   if (readerOpen()) return renderReader();
   if (cur.mode === 'read' && playing()) cur.mode = 'listen';
+  flight?.end();
+  const R = $('#reader'), still = calm.matches || document.hidden, A = still ? null : nest(from);   // the place on the shelf is taken before the shelf changes
   pushLayer({ id: 'reader', modal: false, back: () => closeReader() });
-  const R = $('#reader');
-  morph(() => { opening = false; drawReader(R); }, () => anim(R, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 440, GLIDE));
+  opening = false; drawReader(R);
+  if (A) fly('in', A); else if (!still) anim(R, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 440, GLIDE);
 }
 // the phone was turned: the phrase goes back to its place
 addEventListener('resize', () => { if (readerOpen() && tr && follow && cur.mode !== 'read') followLine(tr.segs[Math.max(0, activeSeg)].el, true); });
 function drawReader(R) {
+  R.classList.toggle('song', cur.mode !== 'read');
   R.innerHTML = `<div class="rd-bg"><canvas width="${HAZE}" height="${HAZE}"></canvas><canvas width="${HAZE}" height="${HAZE}"></canvas></div>
     <div class="rd-top"><i class="edge"></i><div class="rd-bar"><button class="ib glass" id="r-close" aria-label="Свернуть книгу">${I.down}</button>
       ${segHTML('mode', 'Режим', [['listen', 'Слушать'], ['read', 'Читать']], cur.mode === 'read' ? 'read' : 'listen', 'glass')}
@@ -1874,6 +1880,7 @@ function bindReader(R) {
     lookupWord(i);
   });
   box.addEventListener('animationend', e => e.target.classList.remove('flash'));
+  tx.addEventListener('touchstart', () => flight?.dir === 'in' && flight.end(), { passive: true });
   // the text is moved by hand: stop following the voice until it is back on screen
   const moved = () => { glideId++; if (cur?.mode === 'read') readMoved = true; else if (follow && tr) setFollow(false); };
   tx.addEventListener('touchmove', moved, { passive: true }); tx.addEventListener('wheel', moved, { passive: true });
@@ -1898,21 +1905,21 @@ function closeReader(dy, v = 0) {
   const R = $('#reader'), L = layers.find(l => l.id === 'reader'); if (!readerOpen()) return;
   closeSheet(true); closeLook(true); recState?.drop(); loopOff(); try { getSelection().removeAllRanges(); } catch {}
   save(); glideId++;
-  const gone = () => { R.classList.remove('open'); document.body.classList.remove('rd', 'rd-song'); barTint(); render(); dropLayer(L); };
-  const slide = from => {
-    const ms = calm.matches ? 10 : clamp((innerHeight - from) / Math.max(v, 1.9), 160, 360);
-    R.classList.add('closing'); const a = anim(R, [{ transform: `translateY(${from}px)` }, { transform: 'translateY(102%)' }], ms, from ? 'ease-out' : 'cubic-bezier(.4,0,.7,.2)', { fill: 'both' });
-    setTimeout(() => { R.classList.remove('closing'); a?.cancel(); R.style.transform = R.style.borderRadius = ''; if (!readerOpen()) R.innerHTML = ''; }, ms);
-  };
-  if (dy != null) { gone(); slide(dy); }
-  else morph(() => { gone(); if (document.documentElement.classList.contains('vt')) R.innerHTML = ''; }, () => slide(0));
+  const early = flight?.dir === 'in' && dy == null; if (!early) flight?.end();
+  R.classList.remove('open'); document.body.classList.remove('rd', 'rd-song'); barTint(); render(); dropLayer(L); R.classList.add('closing');
+  const clear = () => { R.classList.remove('closing'); R.style.transform = R.style.borderRadius = ''; if (!readerOpen()) R.innerHTML = ''; };
+  if (calm.matches || document.hidden) { flight?.end(); return clear(); }
+  if (early) return flight.back(clear);   // changed your mind on the way: the same road back
+  const A = nest(); if (A) { fly('out', A, dy || 0).then = clear; return; }
+  const ms = clamp((innerHeight - (dy || 0)) / Math.max(v, 1.9), 160, 360), a = anim(R, [{ transform: `translateY(${dy || 0}px)` }, { transform: 'translateY(102%)' }], ms, dy ? 'ease-out' : 'cubic-bezier(.4,0,.7,.2)', { fill: 'both' });
+  setTimeout(() => { a?.cancel(); clear(); }, ms);
 }
 const partDur = () => (isFinite(audio.duration) && audio.duration) || cur?.parts[cur.pos.part]?.duration || 0;
 const partName = () => cur.parts.length > 1 ? cur.parts[cur.pos.part].name : cur.title;
 const bars = ws => `<div class="lines" aria-hidden="true">${ws.map(w => `<i class="wbars" style="width:${w}%"></i>`).join('')}</div>`;
 // keep: the same text has grown, the page stays where it is
 function renderReader(keep) {
-  if (!readerOpen() || !cur) return;
+  if (!readerOpen() || !cur) return; if (flight?.words) flight.end();
   const top = $('#tx').scrollTop, held = follow;
   const p = cur.parts[cur.pos.part], box = $('#tx-in'), was = box.dataset.s, busy = trJob && trJob.bookId === cur.id && trJob.part === cur.pos.part;
   const state = loading ? 'load' : tr ? 'text' : 'none';
@@ -1921,7 +1928,6 @@ function renderReader(keep) {
   else if (state === 'text') {
     fillText(box); paint(); applyBlind();
     if (p.trPartial && !trJob) { box.insertAdjacentHTML('beforeend', '<div class="tr-more">Дальше текст ещё не расшифрован.<button class="btn primary" id="tr-cont">Продолжить расшифровку</button></div>'); $('#tr-cont').onclick = () => startTranscription(cur, [cur.pos.part]); }
-    if (was === 'load') anim(box, [{ opacity: 0 }, { opacity: 1 }], 260);
   } else {
     box.innerHTML = busy ? `<div class="tx-empty">${bars([97, 88, 94, 61])}<h2>Расшифровка началась</h2>Текст появится здесь через минуту и будет дополняться, пока вы слушаете.</div>` : p.mute ? '<div class="tx-empty"><span class="cov"></span><h2>Здесь нужны файлы книги</h2>Место и слова сохранились, а звука и текста этой части в копии не было.</div>' : trOfferHTML(cur, cur.pos.part);
     $('#tr-one')?.addEventListener('click', () => startTranscription(cur, [cur.pos.part]));
@@ -1932,7 +1938,7 @@ function renderReader(keep) {
   $('#r-prev').setAttribute('aria-label', tr ? 'Предыдущая фраза' : 'Назад на 10 секунд'); $('#r-next').setAttribute('aria-label', tr ? 'Следующая фраза' : 'Вперёд на 10 секунд');
   showMode(); drawDrill(); renderTrStatus(); playIcon();
   $('#tx').scrollTop = keep ? top : 0; follow = !keep || held; $('#r-follow').hidden = true; activeW = activeSeg = -1;
-  if (state === 'text') { syncWords(at(), true); if (!keep) placeText(); else if (!follow) aimFollow(); }
+  if (state === 'text') { syncWords(at(), true); if (!keep) placeText(); else if (!follow) aimFollow(); if (was && was !== 'text') rise(); }
   $('#tx').classList.toggle('free', !follow); updateDock(true);
 }
 // speech segments break on pauses, not on sentences: flow them into paragraphs,
@@ -2006,6 +2012,7 @@ function markWord(was, i, jump) {
     sg.el.classList.add('on');
   }
   sing(sg.el.children, i - sg.wi0, tr.words[i]);
+  if (flight) old && old !== sg.el && flight.dir === 'in' ? flight.end() : flight.words && sing(flight.words, i - sg.wi0, tr.words[i]);
   litTrl(sg.el, i);
   if (follow && cur.mode !== 'read' && !selRange && (old !== sg.el || jump)) followLine(sg.el, jump && !old);
 }
@@ -2081,6 +2088,168 @@ function updateDock(force) {
   $('#r-rem').textContent = `${d ? Math.round(t / d * 100) : 0}%`;
   if (seeking) return;
   drawTime(t); s.value = d ? t / d * 1000 : 0; s.setAttribute('aria-valuetext', `${fmt(t)} из ${fmt(d)}`);
+}
+/* ---------- shelf ↔ book ----------
+   The card is a window. It grows into the whole screen like the lyrics card in Spotify, and the phrase is one and the same all the way: its words fly to their places in the text.
+   The lines around it come up a moment later one after another, like in Apple Music. The picture melts into the background, the title and the play button go down with the edge.
+   On the way back it all folds into the card, or into the small player when the card is out of sight */
+let flight = null;
+const FLY = { in: 680, out: 540 };
+// a spring without a bounce, like the system one: it sets off softly, so nothing jerks under the finger. Written as a plain curve on purpose: such moves an iPhone carries out by itself, even while the page is busy
+const SPRING = 'cubic-bezier(.28,.5,.04,1)';
+const boxOf = (el, dy = 0) => { const r = el?.getBoundingClientRect(); return r?.width ? { x: r.left, y: r.top - dy, w: r.width, h: r.height } : null; };
+const wordsIn = sg => sg ? [...sg.children].filter(x => x.classList.contains('w')) : [];
+const sizeOf = el => parseFloat(getComputedStyle(el).fontSize);
+// how much of a line is seen through the soft edges of its window: from a to b it comes up, from c to d it goes out
+const veil = (r, box, a, b, c, d) => { const y = r.y + r.h / 2 - box.y; return clamp(Math.min((y - a) / (b - a || 1), (d - y) / (d - c || 1)), 0, 1); };
+
+// how deep the letters stand in the box of a word. It is rounded differently at every size, and without it the phrase would give a tiny jump at the end of the way
+const footOf = w => { const i = document.createElement('i'); i.style.cssText = 'display:inline-block;width:0;height:0'; w.after(i); const d = i.getBoundingClientRect().bottom - w.getBoundingClientRect().top; i.remove(); return d; };
+// the number of the line every word stands in
+const rowsOf = rs => { let y = null, n = -1; return rs.map(r => { if (y === null || Math.abs(r.y - y) > r.h * .5) { y = r.y; n++; } return n; }); };
+
+// where the book lives on the shelf at this moment
+function nest(from) {
+  const hero = curTab === 'books' && heroShown === cur && $('.hero-in'), p = hero && boxOf($('#h-play')), near = p && p.y + p.h > 56 && p.y < innerHeight - 84;
+  if (near && !(from && !hero.contains(from))) {
+    const q = $('#hero-q'), b = boxOf(q), w = wordsIn(q?.querySelector('.sg.on'))[0];
+    return { box: boxOf(hero), r: 34, live: hero.querySelector('.live'), pic: hero.querySelector('.hero-pic'), text: q || $('#hero-t'), line: q?.querySelector('.sg.on'), foot: w ? footOf(w) : 0, see: r => veil(r, b, 0, b.h * .05, b.h * .7, b.h), title: $('#h-open b'), note: $('#h-open small'), play: $('#h-play') };
+  }
+  const row = from?.matches?.('[data-open]') && from.querySelector('.cov');
+  if (row) return { box: boxOf(row), r: parseFloat(getComputedStyle(row).borderRadius) || 12, cover: row };
+  if (curTab === 'books' && heroSeen && !readerOpen()) { heroSeen = false; renderMini(); }
+  const el = $('#mini'), m = el.classList.contains('on') && el.querySelector('.mini-in'); if (!m) return null;
+  el.style.transition = 'none'; const box = boxOf(m); el.style.transition = '';   // it may be on its way up: its place counts
+  return { box, r: box.h / 2, pad: true, cov: m.querySelector('.cov'), title: m.querySelector('b'), note: m.querySelector('small'), play: $('#m-play'), next: $('#m-next') };
+}
+// and where its parts stand in the open book. A song keeps the letters of the card, a page has its own
+function stage(dy) {
+  const tx = $('#tx'), b = boxOf(tx, dy), song = cur.mode !== 'read', st = parseFloat(getComputedStyle($('.rd-top')).paddingTop) - 8, on = $('#tx-in .sg.on'), r = boxOf(on, dy), text = !!tr && !loading;
+  const see = q => song ? veil(q, b, st + 42, st + 96, b.h * .78, b.h) : veil(q, b, st, st + 60, b.h - 40, b.h);
+  return { song, see, line: r && !tx.classList.contains('blind') && r.y + r.h > st + 70 && r.y < b.h * .92 ? on : null,
+    lines: [...$$(!text ? '#tx-in > *' : song ? '#tx-in .sg' : '#tx-in > *')].filter(e => { const q = boxOf(e, dy); return q && q.y + q.h > b.y && q.y < b.y + b.h; }) };
+}
+// every pair of states below is "on the shelf, in the book". On the way back they are walked from the end
+function fly(dir, A, dy = 0) {
+  const R = $('#reader'); R.getAnimations({ subtree: true }).forEach(a => { if (a.transitionProperty) a.finish(); });   // everything is measured at rest
+  const B = stage(dy), W = innerWidth, H = innerHeight, into = dir === 'in', T = FLY[dir], list = [], hidden = [], pins = [], jobs = [], twins = [];
+  // first everything is measured, then everything is changed at once: the screen is laid out a single time, and the first frame comes sooner
+  const go = (el, a, b, from = 0, till = 1, ease = SPRING, mid) => el && jobs.push(() => list.push(el.animate((into ? [a, mid, b] : [b, mid && { ...mid, offset: 1 - mid.offset }, a]).filter(Boolean), { delay: T * from, duration: T * (till - from), easing: ease, fill: 'both' })));
+  const fade = (el, a, b, from, till) => go(el, { opacity: a }, { opacity: b }, from, till, 'linear');
+  const layer = cls => { const e = document.createElement('div'); e.className = 'fly ' + cls; e.setAttribute('aria-hidden', 'true'); return e; };
+  const back = layer('fly-b'), front = layer('fly-f'); back.style.cssText = toneCSS(toneOf(cur));
+  // a copy lies exactly over its original
+  const copy = (host, el, r, font) => {
+    const e = el.cloneNode(true), s = font && getComputedStyle(el); e.removeAttribute('id'); e.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    if (s) Object.assign(e.style, { font: s.font, letterSpacing: s.letterSpacing, color: s.color });
+    Object.assign(e.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); host.append(e);
+    if (el.matches('.live, .lyr, .active')) twins.push([el, e]); return e;
+  };
+  // parts of the book itself fly too: they are moved by the corner, like the copies
+  const pin = (el, o = '0 0') => { pins.push(el); jobs.push(() => { el.style.transformOrigin = o; }); }, hide = el => { hidden.push(el); jobs.push(() => { el.style.visibility = 'hidden'; }); };
+  const move = (to, own, k = 1, l = k) => ({ transform: `translate(${to.x - own.x}px,${to.y - own.y}px) scale(${k},${l})` }), STAY = { transform: 'none' };
+  const cut = (r, q) => ({ clipPath: `inset(${r.y}px ${W - r.x - r.w}px ${H - r.y - r.h}px ${r.x}px round ${q}px)` }), c = A.box, part = (a, b, t) => a + (b - a) * t;
+
+  // the window, the colour and the picture of the card
+  // it stays round until it has almost reached the edges of the screen, and goes beyond them, the further it has come from: otherwise the shelf shines through the last hair's breadth
+  const ox = Math.max(10, .06 * Math.max(c.x, W - c.x - c.w)), oy = Math.max(16, .07 * Math.max(c.y, H - c.y - c.h)), full = { x: -ox, y: -oy, w: W + 2 * ox, h: H + 2 * oy }; go(R, cut(c, A.r), cut(full, dy ? 28 : 0), 0, 1, SPRING, { ...cut({ x: part(c.x, full.x, .8), y: part(c.y, full.y, .8), w: part(c.w, full.w, .8), h: part(c.h, full.h, .8) }, 34), offset: .8 });
+  if (dy) go(R, STAY, { transform: `translateY(${dy}px)` });
+  const page = !B.song, [l0, l1] = page ? into ? [0, .44] : [.06, .52] : A.pad ? into ? [0, .24] : [.3, .7] : into ? [.1, .62] : [.15, .7];
+  if (A.live) { const e = copy(back, A.live, c); go(e, STAY, move(full, c, full.w / c.w, full.h / c.h)); fade(e, 1, 0, l0, l1); }
+  if (A.pad) { const e = document.createElement('i'); e.className = 'fly-p'; back.append(e); fade(e, 1, 0, l0, l1); }
+  if (A.pic) { const r = boxOf(A.pic), e = copy(back, A.pic, r); go(e, { ...STAY, filter: 'blur(0px)' }, { ...move(full, r, full.w / r.w), filter: 'blur(16px)' }); fade(e, 1, 0, into ? l0 * .5 : .25, into ? l1 * .9 : .85); }
+  if (A.cover) { const k = Math.max(full.w / c.w, full.h / c.h) * 1.04, e = copy(back, A.cover, c); go(e, { ...STAY, filter: 'blur(0px)' }, { ...move({ x: (W - c.w * k) / 2, y: (H - c.h * k) / 2 }, c, k), filter: 'blur(3px)' }); fade(e, 1, 0, into ? .08 : .25, into ? .52 : .75); }
+
+  // the phrase, word by word: the size of the text and the breaks of the lines may differ, it stays one phrase
+  const wa = wordsIn(A.line), wb = wordsIn(B.line), same = !page && wa.length > 0 && wa.length === wb.length && wa.every((w, i) => w.textContent === wb[i].textContent);
+  let lift = into ? 60 : 36, words = null;
+  if (same) {
+    const ra = wa.map(w => boxOf(w)), rb = wb.map(w => boxOf(w, dy)), k = sizeOf(wa[0]) / sizeOf(wb[0]), la = rowsOf(ra), lb = rowsOf(rb), d = A.foot - footOf(wb[0]) * k, up = (r, d) => ({ x: r.x, y: r.y + d });
+    lift = ra[0].y - rb[0].y; const like = (r, from, to, k) => ({ x: to[0].x + (r.x - from[0].x) * k, y: to[0].y + (r.y - from[0].y) * k });
+    const g = document.createElement('div'); g.className = 'fly-w'; g.innerHTML = '<div class="on"></div>'; front.append(g);
+    words = wb.map((w, i) => {
+      const e = copy(g.firstChild, w, rb[i], true), p = A.see(ra[i]), q = B.see(rb[i]), a = getComputedStyle(wa[i]).color, b = getComputedStyle(w).color; Object.assign(e.style, { lineHeight: rb[i].h + 'px', width: '', color: '' });
+      if (a !== b) go(e, { color: a }, { color: b }, 0, .6, 'linear');
+      if (w.classList.contains('active')) for (const v of ['--next', '--sung']) go(e, { [v]: getComputedStyle(wa[i]).getPropertyValue(v) }, { [v]: getComputedStyle(w).getPropertyValue(v) }, 0, .6, 'linear');
+      if (la[i] === lb[i] && Math.abs(like(rb[i], rb, ra, k).x - ra[i].x) < 12) { go(e, move(up(ra[i], d), rb[i], k), STAY); if (p < 1 || q < 1) fade(e, p, q); return e; }
+      // the word stands elsewhere there: it goes out in the old place and comes up in the new one, not across the phrase
+      go(e, move(up(like(rb[i], rb, ra, k), d), rb[i], k), STAY); fade(e, 0, q, into ? .16 : 0, into ? .56 : .26);
+      const o = copy(g.firstChild, wa[i], ra[i], true); Object.assign(o.style, { lineHeight: ra[i].h + 'px', width: '' });
+      go(o, STAY, move(up(like(ra[i], ra, rb, 1 / k), -d / k), ra[i], 1 / k)); fade(o, p, 0, into ? 0 : .4, into ? .24 : .86); return e;
+    });
+    const tl = B.line.querySelector('.trl'); if (tl) { const e = copy(front, tl, boxOf(tl, dy), true); go(e, { transform: `translateY(${lift + 8}px)` }, STAY); fade(e, 0, 1, into ? .4 : 0, into ? .85 : .25); }
+    hide(B.line);
+  } else if (page && A.line && B.line) lift = boxOf(A.line).y - boxOf(B.line, dy).y;   // the letters of a page are its own: the phrase melts on the way to its place there
+  // the lines around: the further from the phrase, the later. The next one had already begun on the card, so it sets off from there together with the phrase
+  const n = same || page && B.line ? Math.max(0, B.lines.findIndex(e => e.contains(B.line))) : -1, next = same && B.lines[n + 1], from = next && boxOf(A.line.nextElementSibling);
+  let trail = null;
+  if (from) {   // both copies of that line keep to one road, so it never looks double
+    const to = boxOf(next, dy), h = next.offsetHeight, k = sizeOf(A.line) / sizeOf(next), z = to.h / h, t = to.y - (1 - z) * h / 2;
+    trail = { a: `translate(${from.x - to.x}px,${from.y - t - (1 - k) * h / 2}px) scale(${k})`, b: `translate(0px,0px) scale(${z})`, x: to.x - from.x, y: to.y - from.y, k: z / k };
+  }
+  if (A.text) {
+    const r = boxOf(A.text), e = copy(front, A.text, r, true); if (same) e.querySelectorAll('.on,.was').forEach(x => { x.style.visibility = 'hidden'; });
+    if (trail) e.style.transformOrigin = `${from.x - r.x}px ${from.y - r.y}px`;
+    go(e, STAY, { transform: trail ? `translate(${trail.x}px,${trail.y}px) scale(${trail.k})` : `translateY(${-lift}px)` }); fade(e, 1, 0, into ? 0 : page ? .24 : .5, into ? same ? .36 : .21 : page ? .68 : 1);
+  }
+  B.lines.forEach((e, i) => {
+    if (same && e === B.line || e.classList.contains('lines')) return; const s = getComputedStyle(e), below = Math.min(6, Math.max(0, i - n - 1)), far = Math.min(6, Math.abs(i - n)), rest = s.transform === 'none' ? '' : ' ' + s.transform;
+    if (trail && e === next) go(e, { transform: trail.a }, { transform: trail.b });
+    else go(e, { transform: `translateY(${into ? lift + below * 22 : lift * .7}px)${rest}` }, { transform: `translateY(0px)${rest}` }, into ? .06 * below : 0, into ? 1 + .06 * below : 1);
+    // what stands in place of the phrase comes up only when the phrase has gone. On the way back the lines clear the road for the title and the button
+    if (!same) fade(e, 0, s.opacity, into ? .2 + .04 * far : 0, into ? .6 + .04 * far : .28); else fade(e, 0, s.opacity, into ? .06 + .05 * far : 0, into ? .56 + .06 * far : i > n ? Math.max(.1, .22 - .05 * below) : .34);
+  });
+
+  // the title and the play button go down with the edge, the rest of the panel gathers around them. Where the middle of the screen is taken by other text, they change places instead of flying over it
+  const rides = same || !!A.pad;
+  const [f0, f1] = into ? [.24, .86] : [0, .32], near = (el, till = f1) => fade(el, 0, 1, f0, till), shift = (el, t) => { go(el, { transform: t }, STAY, into ? f0 : 0, 1, into ? OUT : SPRING); near(el); };
+  const name = $('#r-nav b'), sub = $('#r-nav small'), cov = $('#r-nav .cov'), key = $('#r-play'), tint = (el, a, b) => { a = getComputedStyle(a).color; b = getComputedStyle(b).color; if (a !== b) go(el, { color: a }, { color: b }, l0, l1, 'linear'); };
+  if (A.title) {
+    const a = boxOf(A.title), b = boxOf(name, dy), k = sizeOf(A.title) / sizeOf(name), one = rides && A.title.textContent === name.textContent && a.h < sizeOf(A.title) * 1.7, down = { transform: 'translateY(14px)' };
+    if (rides) { pin(name); go(name, move(a, b, k), STAY); go(sub, { transform: `translate(${a.x - b.x}px,${a.y - b.y}px)` }, STAY); }
+    if (one) tint(name, A.title, name);
+    if (!one) { fade(name, 0, 1, into ? .22 : 0, into ? .58 : .24); const e = copy(front, A.title, a, true); go(e, STAY, rides ? move(b, a, 1 / k) : down); fade(e, 1, 0, into ? 0 : .5, into ? .22 : 1); }
+    const r = boxOf(A.note), e = r && copy(front, A.note, r, true); if (e) { go(e, STAY, rides ? { transform: `translate(${b.x - a.x}px,${b.y - a.y}px)` } : down); fade(e, 1, 0, into ? 0 : .55, into ? .13 : 1); }
+  } else near(name);
+  near(sub, into ? .7 : .16);
+  if (A.cov) { const a = boxOf(A.cov), b = boxOf(cov, dy); pin(cov); go(cov, move(a, b, a.w / b.w), STAY); } else shift(cov, 'scale(.6)');
+  const pa = A.play && boxOf(A.play.querySelector('.pp')), pb = B.song && boxOf(key.querySelector('.pp'), dy), mid = pb ? pb.x + pb.w / 2 : W / 2;
+  if (pa && pb && rides) {
+    const disc = boxOf(A.play), own = boxOf(key, dy), k = pa.w / pb.w, e = copy(front, key, own, false), o = document.createElement('i'), d = copy(front, o, disc); e.firstElementChild.style.width = pb.w + 'px'; d.className = 'fly-o'; d.style.background = getComputedStyle(A.play).backgroundColor; front.insertBefore(d, e);
+    go(d, STAY, move(own, disc, own.w / disc.w)); fade(d, 1, 0, into ? .04 : .35, into ? .42 : .85);
+    go(e, move({ x: pa.x - (pb.x - own.x) * k, y: pa.y - (pb.y - own.y) * k }, own, k), STAY); go(e, { color: getComputedStyle(A.play).color }, { color: getComputedStyle(key).color }, A.pad ? l0 : into ? .05 : .4, A.pad ? l1 : into ? .45 : .85, 'linear');
+    hide(key);
+  } else {
+    if (pa) { const e = copy(front, A.play, boxOf(A.play)), s = getComputedStyle(A.play); Object.assign(e.style, { transformOrigin: '50% 50%', background: s.backgroundColor, color: s.color }); go(e, STAY, { transform: 'translateY(14px) scale(.8)' }); fade(e, 1, 0, into ? 0 : .55, into ? .2 : 1); }
+    if (pb) shift(key, 'scale(.7)');
+  }
+  const step = A.next && B.song && $('#r-next'); if (step) { const s = step.firstElementChild, a = boxOf(A.next.firstElementChild), b = boxOf(s, dy); pin(s); go(s, move(a, b, a.w / b.w), STAY); tint(step, A.next, step); }
+  R.querySelectorAll('.ctl .ib').forEach(e => { const r = boxOf(e, dy); if (r && e !== step) shift(e, `translateX(${(mid - r.x - r.w / 2) * .4}px) scale(.7)`); });
+  R.querySelectorAll('.seek,.seek-t').forEach(e => shift(e, 'translateY(16px)'));
+  R.querySelectorAll('.rd-bar>*,.tr-status,.float').forEach(e => shift(e, 'translateY(-12px)'));
+  R.querySelectorAll('.dk-t>svg,.dk-t time,.drill').forEach(e => near(e)); if (page) fade($('.rd-top .edge'), 0, 1, into ? .16 : .14, into ? .44 : .36);
+
+  // the shelf steps back behind the window
+  const shelf = dy ? [] : ['#main', '#foot', '#top'].map(s => $(s));
+  shelf.forEach(e => { const r = boxOf(e); pin(e, `${W / 2 - r.x}px ${c.y + c.h / 2 - r.y}px`); go(e, { ...STAY, opacity: 1 }, { transform: 'scale(.94)', opacity: .3 }); });
+
+  $('.rd-bg').after(back); $('.rd-dock').after(front); jobs.forEach(f => f());
+  // the lights and the word being said go on in the copies from where they are
+  twins.map(p => p.map(e => e.getAnimations({ subtree: true }))).forEach(([was, now]) => now.forEach((a, i) => { if (was[i]) a.currentTime = was[i].currentTime; }));
+  const me = flight = { dir, words, back(then) { me.then = then; me.dir = 'out'; list.forEach(a => a.reverse()); clearTimeout(me.t); me.t = setTimeout(me.end, Math.max(...list.map(a => +a.currentTime || 0)) + 30); },
+    end() { if (flight !== me) return; flight = null; clearTimeout(me.t); list.forEach(a => a.cancel()); back.remove(); front.remove(); hidden.forEach(e => { e.style.visibility = ''; }); pins.forEach(e => { e.style.transformOrigin = ''; }); me.then?.(); } };
+  me.t = setTimeout(me.end, Math.max(...list.map(a => a.effect.getComputedTiming().endTime)) + 30);
+  return me;
+}
+// the text has come later than the screen: its lines come up one after another, nothing pops in. While the window is still small, they wait until there is room for them
+function rise() {
+  if (calm.matches || document.hidden) return;
+  const B = stage(0), n = Math.max(0, B.lines.findIndex(e => e.contains(B.line))), wait = flight ? 110 : 0;
+  B.lines.forEach((e, i) => {
+    const s = getComputedStyle(e), o = s.opacity, d = Math.min(7, Math.abs(i - n)), rest = s.transform === 'none' ? '' : ' ' + s.transform, delay = wait + 40 * d;
+    anim(e, [{ transform: `translateY(${22 + d * 10}px)${rest}` }, { transform: `translateY(0px)${rest}` }], 560, SPRING, { delay });
+    anim(e, [{ opacity: 0 }, { opacity: o }], 320, 'linear', { delay });
+  });
 }
 
 /* ---------- drills: shadowing («Тень») and listening without the text ----------
@@ -4007,7 +4176,7 @@ function renderMini() {
   if (miniKey !== b.id || !$('#m-play')) {
     miniKey = b.id;
     el.firstElementChild.innerHTML = `<div class="mini-in glass"><button class="t" id="m-open"><span class="cov">${coverHTML(b)}</span><span class="tx1"><b>${esc(b.title)}</b><small></small></span></button><button class="play" id="m-play">${PP}</button><button class="ib" id="m-next">${I.next}</button></div>`;
-    $('#m-open').onclick = () => openBook(cur); $('#m-play').onclick = toggle; $('#m-next').onclick = () => sentenceStep(1);
+    $('#m-open').onclick = e => openBook(cur, false, e.currentTarget); $('#m-play').onclick = toggle; $('#m-next').onclick = () => sentenceStep(1);
   }
   $('#m-open small').textContent = finished(b) ? 'дослушана' : `осталось ${human(bookLeft(b))}`; $('#m-next').setAttribute('aria-label', tr ? 'Следующая фраза' : 'Вперёд на 10 секунд');
   playIcon();
@@ -4032,8 +4201,12 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- boot ---------- */
-// the last book is opened behind the scenes: its sentence is on the shelf and the first tap already plays
-async function warmUp() { const b = onShelf()[0]; if (b && !cur) { cur = b; await loadPart(b.pos.part, b.pos.t, false); } }
+// the last book is opened behind the scenes: its sentence is on the shelf and the first tap already plays.
+// The colours of the covers are prepared too: a picture decoded while a book opens would make it stumble
+async function warmUp() {
+  const b = onShelf()[0]; if (b && !cur) { cur = b; await loadPart(b.pos.part, b.pos.t, false); }
+  for (const x of onShelf().slice(0, 8)) { await new Promise(r => setTimeout(r, 250)); if (!flight) await haze(x).catch(() => {}); }
+}
 (async () => {
   try { books = await allBooks() || []; } catch { books = []; }
   try { vocab = (await getMeta('vocab')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; } catch {}

@@ -1354,7 +1354,7 @@ async function addFromLibrary(c, open) {
   if (curTab === 'books') render();
   if (!book.parts.length) toast(err?.name === 'QuotaExceededError' ? 'На телефоне не хватает места для книги' : 'Не получилось скачать книгу. Проверьте интернет', 4000);
   else if (open && !err) openBook(book);
-  else toast(err ? `Скачано ${book.parts.length} из ${c.parts.length} частей: пропала связь. Остальные докачаю, когда откроете книгу` : `«${c.title}» скачана`, 7000, { label: 'Слушать', fn: () => openBook(book, true) });
+  else toast(err ? `Скачано ${book.parts.length} из ${c.parts.length} частей: пропала связь. Остальные докачаю, когда откроете книгу` : `«${c.title}» скачана`, 7000, { label: 'Открыть', fn: () => openBook(book) });
 }
 // the rest of a book whose download was cut off comes in the background while you listen
 async function resumeLibrary(b, c) {
@@ -1570,7 +1570,7 @@ async function setBook(b, start) {
 let opening = false;   // the shelf stays as it was until the reader covers it
 const playBook = b => cur === b ? toggle() : setBook(b, true);
 function openBook(b, start) { if (!b) return; opening = !readerOpen(); setBook(b, start); b.last = Date.now(); openReader(); }
-async function loadPart(i, t = 0, start = true, need) {   // need: you pressed play, so a missing sound has to be fetched
+async function loadPart(i, t = 0, start = false, need) {   // need: you pressed play, so a missing sound has to be fetched
   const b = cur, p = b?.parts[i]; if (!p) return;
   const my = ++loadSeq;
   loading = true; wantPlay = !!start; tr = loop = null; activeW = activeSeg = -1; shadowPaused = blindPaused = -1; blindReplay = false; stopAt = null; shownParas.clear();
@@ -2363,7 +2363,7 @@ function navSheet() {
     jump(el);
     el.querySelectorAll('[data-part]').forEach(x => x.onclick = () => {
       const i = +x.dataset.part; closeSheet(); if (i === b.pos.part) { setFollow(true); return; }
-      loadPart(i, 0, cur.mode !== 'read');
+      loadPart(i, 0, playing() && cur.mode !== 'read');   // the voice goes on if it was on; otherwise the part opens with its new words
     });
     const q = el.querySelector('#n-q'); if (!q) return;
     q.oninput = () => {

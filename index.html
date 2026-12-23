@@ -1498,7 +1498,7 @@ function heroHTML(b) {
 const lineHTML = (si, cls) => { const g = tr.segs[si]; return g ? `<span class="sg${cls}"${cls === ' was' ? ' aria-hidden="true"' : ''}>${tr.words.slice(g.wi0, g.wi1).map((w, k) => `${k ? gapOf(tr.words[g.wi0 + k - 1].w, w.w) : ''}<span class="w">${esc(w.w)}</span>`).join('')}</span>` : ''; };
 function syncHero(jump) {
   const q = $('#hero-q'); if (!q || !tr) return;
-  const i = Math.max(0, activeW), w = tr.words[i], si = w?.seg ?? 0;
+  const now = activeW < 0 ? findWord(at()) : activeW, i = Math.max(0, now), w = tr.words[i], si = w?.seg ?? 0;   // the text can be here before the sound has said where it stands
   if (heroC?.tr !== tr || heroC.si !== si || !heroC.on.isConnected) {
     const turn = heroC?.tr === tr && si === heroC.si + 1 && heroC.on.isConnected;
     q.innerHTML = `<span class="hl">${lineHTML(si - 1, ' was')}${lineHTML(si, ' on')}${lineHTML(si + 1, '')}</span>`;
@@ -1506,7 +1506,7 @@ function syncHero(jump) {
     heroC = { tr, si, on, els: [...on.children] };
     if (turn && !jump) anim(hl, [{ transform: `translateY(${on.offsetTop - hl.firstChild.offsetTop}px)` }, { transform: 'none' }], 620, GLIDE);
   }
-  if (activeW >= 0) sing(heroC.els, i - tr.segs[si].wi0, w);
+  if (now >= 0) sing(heroC.els, i - tr.segs[si].wi0, w);
 }
 // first run: one line of Alice shows what the app does. Plays once, again on a tap
 const DEMO = ['Alice', 'was', 'beginning', 'to', 'get', 'very', 'tired', 'of', 'sitting', 'by', 'her', 'sister', 'on', 'the', 'bank.'];

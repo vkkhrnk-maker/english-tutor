@@ -121,7 +121,7 @@ time,output,.c-prog,.bars{font-variant-numeric:tabular-nums}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 .lnk{color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px}
 .lnk:active{opacity:.6}
-p a,.facts a{color:var(--acc);font-weight:600;text-decoration:none}
+p a,.facts a,.steps a{color:var(--acc);font-weight:600;text-decoration:none}
 .acts{display:flex;gap:8px;margin-top:20px}
 .acts .btn{flex:1}
 .acts .btn.ghost{flex:0 1 auto}
@@ -346,6 +346,15 @@ button.row:active{opacity:.55}
 .inp::placeholder{color:var(--ink-3);opacity:1}
 .inp:focus{outline:none;border-color:var(--acc-g)}
 textarea.inp{display:block;resize:none;overflow:hidden}
+/* подключение ИИ: шаги по порядку, под полем ответ сервиса и что с ним делать */
+.steps{list-style:none;counter-reset:s;display:grid;gap:10px;margin:20px 6px 0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;padding-top:3px;font-size:16px;line-height:1.38;text-wrap:pretty}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;margin-top:-3px;border-radius:50%;background:var(--cell);font-size:15px;font-weight:600;line-height:1}
+.steps a{display:inline-block;margin:-10px 0;padding:10px 0;white-space:nowrap}
+.k-st:not(:empty){padding:14px 6px 0}
+.k-st b{font-size:16px;font-weight:600}
+.sh-view .k-st p{margin:3px 0 0;padding:0;font-size:15px;text-wrap:pretty}
+.sh-view .k-cap{margin:16px 0 0;padding:0 6px}
 .f-row{display:flex;gap:10px}
 .f-row .btn{flex:1;min-width:0}
 .f-lab{display:flex;justify-content:space-between;gap:12px}
@@ -2938,19 +2947,40 @@ async function askJSON(prompt, schema) {
       throw { code: 'other' };
     }
   }
-  const gs = s => ({ type: 'OBJECT', properties: Object.fromEntries(Object.keys(s.properties).map(k => [k, { type: 'STRING' }])), required: s.required });
-  let r;
-  try {
-    r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': lsGet(KEY_GEMINI) },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: gs(schema) } }) });
-  } catch { throw { code: 'offline' }; }
-  if (!r.ok) { let j = null; try { j = await r.json(); } catch {} const m = (j?.error?.message || '') + ' ' + (j?.error?.status || ''); if (r.status === 401 || r.status === 403 || /API key|API_KEY/i.test(m)) throw { code: 'bad_key' }; if (r.status === 429) throw { code: 'rate_limited' }; throw { code: 'other' }; }
-  const j = await r.json();
-  if (j?.promptFeedback?.blockReason) throw { code: 'refused' };
-  const t = (j?.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('');
-  return JSON.parse(t);
+  return askGemini(prompt, schema, lsGet(KEY_GEMINI));
 }
-const AI_ERR = { bad_key: 'Ключ ИИ не подошёл, показываю словарь. Проверьте ключ в настройках', rate_limited: 'Лимит запросов к ИИ, показываю словарь', offline: 'Нет связи с ИИ, показываю словарь' };
+// the free plan counts requests for every model apart: when one has run out (or is gone), the next one answers. The light ones come first: they are quick and allow far more words a day
+const GEMINI = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-latest'], restTill = {};
+async function askGemini(prompt, schema, key) {
+  const body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: Object.fromEntries(Object.keys(schema.properties).map(k => [k, { type: 'STRING' }])), required: schema.required } } });
+  let err = null;
+  for (const m of GEMINI) {
+    if (restTill[key + m] > Date.now()) { err ||= { code: 'rate_limited' }; continue; }
+    let r;
+    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body }); } catch { throw { code: 'offline' }; }
+    if (r.ok) {
+      const j = await r.json();
+      if (j?.promptFeedback?.blockReason) throw { code: 'refused' };
+      return JSON.parse((j?.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join(''));
+    }
+    const e = await geminiErr(r);
+    if (!e.rest) throw e;
+    restTill[key + m] = Date.now() + e.rest; if (err?.code !== 'rate_limited') err = e;
+  }
+  throw err;
+}
+// why Google said no. rest: this model is out for so long, another one may answer
+async function geminiErr(r) {
+  const e = (await r.json().catch(() => null))?.error || {}, all = JSON.stringify(e);
+  if (/VERIFICATION_REQUIRED|must be verified/.test(all)) return { code: 'verify', url: all.match(/https:\/\/aistudio\.google\.com\/verify\?project=[\w-]+/)?.[0] };
+  if (/location is not supported/i.test(all)) return { code: 'region' };
+  if (r.status === 401) return { code: 'fresh' };   // a wrong key, but also one made a minute ago: Google says the same about both
+  if (r.status === 403 || /API_KEY|API key/.test(all)) return { code: r.status === 403 ? 'denied' : 'bad_key' };
+  if (r.status === 429) return { code: 'rate_limited', rest: /PerDay/.test(all) ? 36e5 : 6e4 };
+  return { code: 'other', rest: r.status === 404 ? 864e5 : 1e4 };
+}
+const AI_ERR = { bad_key: 'Ключ ИИ не подошёл, показываю словарь', fresh: 'Google пока не принимает ключ, показываю словарь', denied: 'Google закрыл доступ этому ключу, показываю словарь', verify: 'Google просит подтвердить проект, показываю словарь', region: 'Gemini не работает в этой стране, показываю словарь', rate_limited: 'Лимит запросов к ИИ исчерпан, показываю словарь', offline: 'Нет связи с ИИ, показываю словарь' };
+const aiFailed = (e, other) => toast(AI_ERR[e?.code] || other, 3500, /key|fresh|denied|verify|region/.test(e?.code) && { label: 'Ключ', fn: () => keySheet() });
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw 0; return r.json(); }
 async function dictWord(word) {
   const out = { lemma: word.toLowerCase(), pos: '', translation_ru: '', meaning_en: '', example: '', note: '', source: 'dictionary' };
@@ -2976,26 +3006,27 @@ async function dictPhrase(phrase) {
   return { error: 'Не получилось перевести. Проверьте интернет' };
 }
 async function explainWord(word, sentence, isPhrase) {
-  const mode = aiKey() ? aiProvider() : 'dict', ck = `${mode}|${isPhrase ? 'p|' : ''}${word.toLowerCase()}|${sentence}`;
-  if (lookCache[ck]) return lookCache[ck];
-  let res;
+  const mode = aiKey() ? aiProvider() : 'dict', ck = `|${isPhrase ? 'p|' : ''}${word.toLowerCase()}|${sentence}`;
+  if (lookCache[mode + ck]) return lookCache[mode + ck];
+  let res, by = mode;
   if (mode !== 'dict') {
     try { res = { ...(await askJSON((isPhrase ? PHRASE_PROMPT : WORD_PROMPT)(word, sentence), WORD_SCHEMA)), source: mode }; }
-    catch (e) { toast(AI_ERR[e?.code] || 'ИИ не ответил, показываю словарь', 3500); res = isPhrase ? await dictPhrase(word) : await dictWord(word); }
-  } else res = isPhrase ? await dictPhrase(word) : await dictWord(word);
-  if (!res.error) { lookCache[ck] = res; cacheSoon(); }
+    catch (e) { aiFailed(e, 'ИИ не ответил, показываю словарь'); by = 'dict'; }   // kept as the word of the dictionary: next time the AI is asked again
+  }
+  res ||= lookCache[by + ck] || (isPhrase ? await dictPhrase(word) : await dictWord(word));
+  if (!res.error) { lookCache[by + ck] = res; cacheSoon(); }
   return res;
 }
 async function explainSentence(s) {
-  const mode = aiKey() ? aiProvider() : 'dict', ck = `${mode}|__s|${s}`;
-  if (lookCache[ck]) return lookCache[ck];
-  let res = null;
-  if (mode !== 'dict') { try { res = await askJSON(SENT_PROMPT(s), SENT_SCHEMA); } catch (e) { toast(AI_ERR[e?.code] || 'ИИ не ответил', 3000); } }
+  const mode = aiKey() ? aiProvider() : 'dict', ck = `|__s|${s}`;
+  if (lookCache[mode + ck]) return lookCache[mode + ck];
+  let res = null, by = mode;
+  if (mode !== 'dict') { try { res = await askJSON(SENT_PROMPT(s), SENT_SCHEMA); } catch (e) { aiFailed(e, 'ИИ не ответил'); by = 'dict'; res = lookCache[by + ck] || null; } }
   if (!res) {
     try { const t = await getJSON('https://api.mymemory.translated.net/get?langpair=en|ru&q=' + encodeURIComponent(s.slice(0, 480))); const x = t?.responseData?.translatedText || ''; res = { translation_ru: /MYMEMORY WARNING/i.test(x) ? '' : x, note: '' }; }
     catch { return { error: 'Не получилось перевести. Проверьте интернет' }; }
   }
-  lookCache[ck] = res; cacheSoon();
+  lookCache[by + ck] = res; cacheSoon();
   return res;
 }
 let cacheT;
@@ -3003,45 +3034,63 @@ function cacheSoon() {
   clearTimeout(cacheT);
   cacheT = setTimeout(() => { const ks = Object.keys(lookCache); if (ks.length > 3000) for (const k of ks.slice(0, ks.length - 3000)) delete lookCache[k]; putMeta('cache', lookCache); }, 800);
 }
-// ключ проверяем бесплатным запросом списка моделей, а не по первым буквам: форматы ключей меняются.
-// 'ok' — сервис принял ключ, 'bad' — отказал, 'unknown' — проверить не вышло (нет сети)
+// ключ проверяем делом, а не по первым буквам: форматы ключей меняются. Gemini отвечает на крошечный вопрос: список моделей он отдаёт и тем ключам, которым потом отказывает.
+// 'ok' — ключ работает, 'offline' и 'other' — проверить не вышло, остальное — почему отказали
 async function testKey(pv, key) {
+  if (pv === 'gemini') return askGemini('Translate the English word "book" into Russian. Field: ru.', { properties: { ru: {} }, required: ['ru'] }, key).then(() => ({ code: 'ok' }), e => e?.code ? e : { code: 'other' });
   try {
-    const r = pv === 'gemini'
-      ? await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { headers: { 'x-goog-api-key': key } })
-      : await fetch('https://api.anthropic.com/v1/models?limit=1', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
-    if (r.ok) return 'ok';
-    return [400, 401, 403].includes(r.status) ? 'bad' : 'unknown';
-  } catch { return 'unknown'; }
+    const r = await fetch('https://api.anthropic.com/v1/models?limit=1', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
+    return { code: r.ok ? 'ok' : [400, 401, 403].includes(r.status) ? 'bad_key' : 'other' };
+  } catch { return { code: 'offline' }; }
 }
+const STUDIO = '<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>';
+// what to do about a refusal, in the window itself: it has to be read, a passing message is not enough
+const KEY_HELP = {
+  wait: () => ['Жду, пока Google включит ключ', 'Новый начинает работать в течение минуты. Проверяю каждые несколько секунд, окно не закрывайте.'],
+  fresh: () => ['Google пока не принимает этот ключ', 'Проверьте, что он скопирован целиком. Если целиком, создайте ключ в новом проекте и вставьте его сюда.'],
+  bad_key: isG => isG ? ['Такого ключа у Google нет', `Скопируйте его ещё раз в ${STUDIO}, целиком.`] : ['Claude не принял ключ', 'Проверьте его на console.anthropic.com и скопируйте ещё раз.'],
+  denied: () => ['Google закрыл доступ этому ключу', `Создайте новый в ${STUDIO} и вставьте его сюда.`],
+  verify: (_, e) => ['Google просит подтвердить проект', `Это один QR-код, без номера телефона. ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Подтвердите проект</a>` : `Откройте Projects в ${STUDIO}`} и нажмите «Подключить» ещё раз.`],
+  region: () => ['Отсюда Gemini не отвечает', 'Google работает не во всех странах. Если включён VPN, выключите его и попробуйте ещё раз. Или выберите сверху Claude.'],
+};
 function keySheet(pv = aiProvider(), back) {
   const isG = pv === 'gemini', store = isG ? KEY_GEMINI : KEY_CLAUDE, has = !!lsGet(store), dots = '••••••••';
   const done = () => { if (back) back(); else closeSheet(); if (look && lookUi) look.phrase ? lookupPhrase(look.i, look.iEnd) : lookupWord(look.i); };
-  openSheet('ИИ для разбора слов', `<p>Без ключа работает бесплатный словарь. С ИИ перевод учитывает смысл фразы, объясняет идиомы и фразовые глаголы. Ключ хранится только на этом устройстве.</p>
+  openSheet('ИИ для разбора слов', `<p>С ИИ перевод учитывает смысл фразы, объясняет идиомы и фразовые глаголы. Без ключа работает бесплатный словарь.</p>
     ${segHTML('pv', 'Сервис', [['gemini', 'Gemini, бесплатно'], ['claude', 'Claude']], pv)}
-    <p style="margin-top:14px">${isG ? 'Ключ бесплатно выдают в <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. На бесплатном тарифе Google может использовать запросы для улучшения своих продуктов.'
-      : 'Ключ создаётся на <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Оплата по факту с вашего аккаунта Anthropic, разбор слова моделью Haiku стоит доли копейки.'}</p>
-    <div class="field"><label for="k-in">Ключ ${AI_NAMES[pv]}</label><input class="inp" id="k-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isG ? 'Ключ из Google AI Studio' : 'sk-ant-…'}" value="${has ? dots : ''}"></div>
-    <div class="acts">${has ? '<button class="btn ghost" data-a="del">Отключить</button>' : ''}<button class="btn primary" data-a="ok">${has ? 'Сохранить' : 'Подключить'}</button></div>`, el => {
+    ${isG ? `<ol class="steps" role="list"><li><span>Откройте ${STUDIO}</span></li><li>Скопируйте ключ. Если его ещё нет, нажмите «Create API key»</li><li>Вставьте его сюда</li></ol>`
+      : '<p style="margin-top:14px">Ключ создаётся на <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Оплата по факту с вашего аккаунта Anthropic, разбор слова моделью Haiku стоит доли копейки.</p>'}
+    <div class="field">${isG ? '' : '<label for="k-in">Ключ Claude</label>'}<input class="inp" id="k-in" aria-label="Ключ ${AI_NAMES[pv]}" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isG ? 'Ключ Gemini' : 'sk-ant-…'}" value="${has ? dots : ''}"></div>
+    <div class="k-st" role="status"></div>
+    <div class="acts">${has ? '<button class="btn ghost" data-a="del">Отключить</button>' : ''}<button class="btn primary" data-a="ok">${has ? 'Сохранить' : 'Подключить'}</button></div>
+    <p class="cap k-cap">Ключ хранится только на этом устройстве.${isG ? ' На бесплатном тарифе Google может использовать запросы для улучшения своих продуктов.' : ''}</p>`, el => {
     el.querySelectorAll('[data-pv]').forEach(x => x.onclick = () => { if (x.dataset.pv !== pv) keySheet(x.dataset.pv, back); });
     const inp = el.querySelector('#k-in');
     inp.onfocus = () => { if (inp.value === dots) inp.value = ''; };
     el.querySelector('[data-a=del]')?.addEventListener('click', () => { try { localStorage.removeItem(store); } catch {} if (!isG) claudeP = null; done(); toast(`${AI_NAMES[pv]} отключён, работает словарь`); });
-    const ok = el.querySelector('[data-a=ok]');
+    const ok = el.querySelector('[data-a=ok]'), st = el.querySelector('.k-st');
+    const say = (k, e) => {
+      const h0 = el.offsetHeight, t = KEY_HELP[k]?.(isG, e), html = t ? `<b>${t[0]}</b><p>${t[1]}</p>` : ''; if (st.innerHTML === html) return;
+      st.innerHTML = html; const h1 = el.offsetHeight; if (Math.abs(h1 - h0) > 2) anim(el, [{ height: h0 + 'px' }, { height: h1 + 'px' }], 320, GLIDE);
+      if (t) { anim(st, [{ opacity: 0 }, { opacity: 1 }], 320); st.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); }
+    };
+    inp.oninput = () => say();
     ok.onclick = async () => {
       const raw = inp.value.trim();
       if (raw === dots || (!raw && has)) { lsSet('et-ai', pv); done(); return; }
       const v = raw.replace(/\s+/g, '').replace(/^["'«»“”]+|["'«»“”]+$/g, '');   // a key often gets copied with a space or in quotes
       if (v.length < 20) { toast('Ключ слишком короткий. Скопируйте его целиком'); return; }
       if (isG && /^sk-ant-/.test(v)) { toast('Это ключ Claude. Переключитесь сверху на Claude'); return; }
-      if (!isG && /^AIza/.test(v)) { toast('Это ключ Gemini. Переключитесь сверху на Gemini'); return; }
-      const label = ok.textContent; ok.disabled = true; ok.textContent = 'Проверяю ключ…';
-      const res = await testKey(pv, v);
-      ok.disabled = false; ok.textContent = label;
-      if (res === 'bad') { toast(isG ? 'Gemini не принял ключ. Скопируйте его заново в Google AI Studio: кнопка «Copy» рядом с ключом' : 'Claude не принял ключ. Проверьте его на console.anthropic.com', 4500); return; }
+      if (!isG && /^(AIza|AQ\.)/.test(v)) { toast('Это ключ Gemini. Переключитесь сверху на Gemini'); return; }
+      const label = ok.textContent, till = Date.now() + 7e4; inp.blur(); ok.disabled = inp.disabled = true; ok.textContent = 'Проверяю ключ…'; say();
+      let e = await testKey(pv, v);
+      while (e.code === 'fresh' && Date.now() < till && ok.isConnected && inp.isConnected) { say('wait'); ok.textContent = 'Жду ключ…'; await new Promise(z => setTimeout(z, 4000)); if (ok.isConnected) e = await testKey(pv, v); }
+      if (!ok.isConnected) return;   // the window was closed: the key stays with the one who holds it
+      ok.disabled = inp.disabled = false; ok.textContent = label;
+      if (KEY_HELP[e.code]) { say(e.code, e); return; }
       lsSet(store, v); lsSet('et-ai', pv); if (!isG) claudeP = null;
       done();
-      toast(res === 'ok' ? `${AI_NAMES[pv]} подключён` : 'Ключ сохранён, но проверить его не вышло: нет связи. Если разбор не пойдёт, введите ключ заново', res === 'ok' ? 2600 : 4500);
+      toast({ ok: `${AI_NAMES[pv]} подключён`, rate_limited: 'Ключ подошёл, но бесплатные запросы на сегодня кончились. Пока отвечает словарь' }[e.code] || `Ключ сохранён, но проверить его не вышло: ${e.code === 'offline' ? 'нет связи' : `${AI_NAMES[pv]} не ответил`}. Если разбор не пойдёт, введите ключ заново`, e.code === 'ok' ? 2600 : 4500);
     };
   }, { back });
 }

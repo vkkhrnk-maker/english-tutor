@@ -1240,6 +1240,7 @@ function toast(msg, ms = 2600, act) {
   const t = $('#toast');
   t.innerHTML = `<div class="ts"><span>${esc(msg)}</span>${act ? `<button>${esc(act.label)}</button>` : ''}</div>`;
   if (act) t.querySelector('button').onclick = () => { hideToast(); act.fn(); };
+  t.dataset.book = act?.book || '';
   t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(hideToast, act ? Math.max(ms, 5000) : ms);
   // it lies over the buttons at the top: a tap or a swipe up takes it away, as a banner on the phone
   const s = t.firstElementChild; let y0 = null;
@@ -1621,7 +1622,7 @@ async function importFiles(files, folderName) {
     await putBook(book);
     if (!books.includes(book)) books.push(book);
     const n = book.parts.length, withTr = book.parts.filter(p => p.tr).length;
-    toast(withTr === n ? 'Книга добавлена' : withTr ? `Книга добавлена, с текстом ${withTr} из ${n} частей` : 'Книга добавлена. Текст можно расшифровать прямо здесь', 6000, { label: 'Открыть', fn: () => openBook(book) });
+    toast(withTr === n ? 'Книга добавлена' : withTr ? `Книга добавлена, с текстом ${withTr} из ${n} частей` : 'Книга добавлена. Текст можно расшифровать прямо здесь', 6000, { label: 'Открыть', book: book.id, fn: () => openBook(book) });
     return book;
   } catch (e) {
     toast('Не получилось добавить: на телефоне могло закончиться место', 4000);
@@ -1689,7 +1690,7 @@ async function addFromLibrary(c, open) {
   if (curTab === 'books') render();
   if (!book.parts.length) toast(err?.name === 'QuotaExceededError' ? 'На телефоне не хватает места для книги' : 'Не получилось скачать книгу. Проверьте интернет', 4000);
   else if (open && !err) openBook(book);
-  else toast(err ? `Скачано ${book.parts.length} из ${c.parts.length} частей: пропала связь. Остальные докачаю, когда откроете книгу` : `«${c.title}» скачана`, 7000, { label: 'Открыть', fn: () => openBook(book) });
+  else toast(err ? `Скачано ${book.parts.length} из ${c.parts.length} частей: пропала связь. Остальные докачаю, когда откроете книгу` : `«${c.title}» скачана`, 7000, { label: 'Открыть', book: book.id, fn: () => openBook(book) });
 }
 // the rest of a book whose download was cut off comes in the background while you listen
 async function resumeLibrary(b, c) {
@@ -2022,7 +2023,8 @@ async function setBook(b, start) {
 // the shelf plays in place, a tap on the text or the title opens the reader
 let opening = false;   // the shelf stays as it was until the reader covers it
 const playBook = b => cur === b ? toggle() : setBook(b, true);
-function openBook(b, start, from) { if (!b) return; opening = !readerOpen(); setBook(b, start); b.last = Date.now(); openReader(from); }
+function openBook(b, start, from) { if (!b) return; if ($('#toast').dataset.book === b.id) hideToast();   // «Открыть» has nothing left to offer
+  opening = !readerOpen(); setBook(b, start); b.last = Date.now(); openReader(from); }
 async function loadPart(i, t = 0, start = false, need) {   // need: you pressed play, so a missing sound has to be fetched
   const b = cur, p = b?.parts[i]; if (!p) return;
   const my = ++loadSeq; if (sleep) sleepLeave();

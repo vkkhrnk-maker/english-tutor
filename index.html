@@ -141,6 +141,7 @@ time,output,.c-prog,.bars{font-variant-numeric:tabular-nums}
 @keyframes drift-2{50%{transform:translate(-40%,-16%) scale(.9)}to{transform:translate(-62%,18%) scale(1.15)}}
 @keyframes drift-3{50%{transform:translate(26%,-18%) scale(1.1)}to{transform:translate(48%,-34%) scale(.94)}}
 /* the colours of the word being said are named to the browser: only then they can flow from the card into the book */
+@property --lift{syntax:'<length>';inherits:true;initial-value:0px}
 @property --next{syntax:"<color>";inherits:true;initial-value:#fff}
 @property --sung{syntax:"<color>";inherits:true;initial-value:#fff}
 .lyr{text-wrap:balance;text-wrap:pretty}
@@ -390,8 +391,8 @@ button.row:active{opacity:.55}
 /* строки уходят под заголовок, растворяясь, а не обрезаются по линейке */
 .sheet:not(.bare) .sh-view{margin-top:calc(-1*var(--s3));padding-top:var(--s3);-webkit-mask:linear-gradient(transparent,#000 var(--s3));mask:linear-gradient(transparent,#000 var(--s3))}
 /* окно во весь экран садится на края и почти теряет прозрачность */
-.full{padding:calc(var(--st) + var(--s1)) 0 0}
-.full .sheet{height:100%;max-width:none;border-radius:var(--r-big) var(--r-big) 0 0;background:var(--mat-full);--floor:max(var(--x-side),var(--sb))}
+.sheet-wrap.full{padding:calc(var(--st) + var(--s1)) 0 0}
+.sheet-wrap.full .sheet{height:100%;max-width:none;border-radius:var(--r-big) var(--r-big) 0 0;background:var(--mat-full);--floor:max(var(--x-side),var(--sb))}
 .sheet.bare .grab{position:absolute;z-index:3;left:calc(50% - var(--s9)/2);margin:0;top:var(--s2)}
 .sheet.bare .sh-view{padding-top:var(--x-side)}
 :root .tint .sheet{background:var(--t2) linear-gradient(var(--t1),var(--t2) 60%);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -510,12 +511,14 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .tr-status>span{flex:1;display:flex;align-items:center;gap:var(--s2);padding:var(--s3) 0}
 .tr-status .ring{width:var(--i-2)}
 .tr-status .lnk{min-height:var(--h-tap);padding:0 var(--s3);font-size:var(--f-sub)}
-.rd-page{flex:1;min-height:0;position:relative;z-index:1;overflow:hidden}
+.rd-page{flex:1;min-height:0;position:relative;z-index:1;overflow:hidden;--lift:0px;transition:--lift var(--m-near)}
+/* the way back stands over the player: the lines end above it, not on both sides of it */
+.rd-page:has(#r-back:not([hidden])){--lift:var(--h-bar)}
 .tx{height:100%;overflow-y:auto;overflow-x:hidden;overflow-anchor:none;overscroll-behavior:contain;scrollbar-width:none}
-.song .tx{-webkit-mask-image:linear-gradient(transparent calc(var(--top) - var(--s5)),#000 calc(var(--top) + var(--s9)),#000 78%,transparent);mask-image:linear-gradient(transparent calc(var(--top) - var(--s5)),#000 calc(var(--top) + var(--s9)),#000 78%,transparent)}
+.song .tx{-webkit-mask-image:linear-gradient(transparent calc(var(--top) - var(--s5)),#000 calc(var(--top) + var(--s9)),#000 calc(78% - var(--lift)),transparent calc(100% - var(--lift)));mask-image:linear-gradient(transparent calc(var(--top) - var(--s5)),#000 calc(var(--top) + var(--s9)),#000 calc(78% - var(--lift)),transparent calc(100% - var(--lift)))}
 .tx-in{position:relative;max-width:var(--w-page);margin:0 auto;padding:calc(var(--top) + var(--s5)) max(var(--x-text),var(--sr)) 56vh max(var(--x-text),var(--sl));font-family:var(--read-font,var(--book));font-size:var(--fs);line-height:var(--l-read);letter-spacing:0}
 .song .tx:has(.tx-empty){-webkit-mask-image:linear-gradient(#000 calc(100% - var(--s5)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--s5)),transparent)}
-.tx.reading{-webkit-mask-image:linear-gradient(#000 calc(100% - var(--s10)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--s10)),transparent)}
+.tx.reading{-webkit-mask-image:linear-gradient(#000 calc(100% - var(--s10) - var(--lift)),transparent calc(100% - var(--lift)));mask-image:linear-gradient(#000 calc(100% - var(--s10) - var(--lift)),transparent calc(100% - var(--lift)))}
 .tx-in:has(.tx-empty){padding-bottom:var(--s5)}
 .busy .tx-in{padding-top:calc(var(--top) + var(--s5) + var(--h-ctl))}
 .para{margin:0 0 .95em}
@@ -599,7 +602,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .reading .sg.mk{border-radius:.3em;background:var(--acc-soft);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @supports (text-box:trim-both cap alphabetic){.reading .sg.mk{text-box:trim-both cap alphabetic;padding:.29em 0 .31em}}
 .mks .en{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:var(--f-body)}
-#n-mk svg{flex:none;width:var(--i-3);height:var(--i-3);color:var(--ink-2)}
+.n-top svg{flex:none;width:var(--i-3);height:var(--i-3);color:var(--ink-2)}
 .v-seg{margin-bottom:var(--gap-item)}
 .mk-r .tx1{padding:0;text-align:left}
 .v-row.mk-r:active{opacity:1}
@@ -611,7 +614,10 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .mk-by{margin-top:var(--gap-near);padding:0 var(--x-in);font-size:var(--f-sub);line-height:var(--l-row);color:var(--ink-2);text-wrap:pretty}
 .mk-ru+.mk-by{margin-top:var(--gap-near)}
 .mk-ru .wbars{height:var(--s3);margin:var(--s1) 0}
-.lnks{display:flex;gap:var(--s6);margin-top:var(--gap-near);padding:0 var(--x-in)}
+.lnks{display:flex;flex-wrap:wrap;gap:0 var(--s6);margin-top:var(--gap-near);padding:0 var(--x-in)}
+.lnks.stack{display:grid;justify-items:start;gap:0}
+.lnks.stack .lnk{gap:var(--gap-item);text-align:left}
+.lnks.stack .lnk svg{width:var(--i-3);height:var(--i-3);flex:none}
 .lnk:disabled{opacity:.5}
 .mk-ru{margin-top:var(--gap-item);font-size:var(--f-body);line-height:var(--l-text);color:var(--ink-2);padding:0 var(--x-in)}
 .vs-n>span:not(.ring){flex:1;min-width:0}
@@ -723,6 +729,25 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .lk-str small{display:block;margin-top:var(--s1);font-size:var(--f-note);color:color-mix(in srgb,var(--ink-2) 68%,var(--ink))}
 .lk-pv{display:block;width:100%;margin-top:var(--gap-item);padding:var(--s3) var(--x-in);border-radius:var(--r-cell);background:var(--fill);font-size:var(--f-sub)}
 .lk-pv b{font-weight:600}
+/* where else the word was: a quiet line on the card, sentences by books in the window */
+.lk-wh{display:flex;gap:var(--s0);width:100%;padding:0 var(--x-in);margin-top:var(--s1);font-size:var(--f-sub)}
+.lk-wh:not([hidden])+.lk-tools{margin-top:0}
+.wh-b{display:flex;align-items:center;gap:var(--gap-item);margin:var(--gap-part) var(--x-in) var(--gap-near);font-size:var(--f-sub);line-height:var(--l-row)}
+.wh-b:first-child{margin-top:0}
+.wh-b .cov{width:var(--c-1);border-radius:var(--r-s)}
+.wh-b b{display:block;font-weight:600;text-wrap:pretty}
+.wh-b small{display:block;margin-top:var(--gap-pair);font-size:var(--f-note);color:var(--ink-2)}
+.wh{border-radius:var(--r-cell);overflow:hidden;background:var(--cell)}
+.wh>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.wh>div+div::before{content:"";position:absolute;top:0;left:var(--x-in);right:var(--x-in);height:var(--hair);background:var(--line)}
+.wh [data-go]{min-height:var(--h-row);padding:var(--s3) 0 var(--s3) var(--x-in);text-align:left;transition:opacity var(--m-tap)}
+.wh [data-go]:active{opacity:.5}
+.wh .en{display:block;font-size:var(--f-body);line-height:var(--l-row);text-wrap:pretty}
+.wh small{display:block;margin-top:var(--s1);font-size:var(--f-note);line-height:var(--l-row);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wh mark{background:none;color:var(--acc);font-weight:600}
+.wh .ib{width:var(--h-play);height:var(--h-play);color:var(--ink-2)}
+.wh .ib.on{color:var(--acc)}
+.wh .ib.on svg path:last-child{animation:wave var(--m-slow) ease-in-out infinite}
 .lk-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:var(--gap-item) 0 0}
 .lk-tools button{min-height:var(--h-play);padding:var(--s1) 0;border-radius:var(--pill);display:grid;justify-items:center;align-content:center;gap:var(--s1);font-size:var(--f-note);font-weight:500;line-height:var(--l-title);text-align:center;color:var(--ink-2);transition:background var(--m-tap),transform var(--m-tap) var(--out)}
 .lk-tools button svg{width:var(--i-3);height:var(--i-3);color:var(--ink)}
@@ -880,7 +905,11 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .nw mark{background:none;color:var(--acc);font-weight:600}
 .nw .ex .lnk{min-height:var(--h-tap);padding:0 var(--x-in);font-size:var(--f-sub)}
 .acts.stick{position:sticky;bottom:calc(-1*var(--floor));z-index:2;margin:0 calc(-1*var(--x-side)) calc(-1*var(--floor));padding:var(--s7) var(--x-side) var(--floor)}
-.full .acts.stick::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:var(--mat-full);-webkit-mask:linear-gradient(transparent,#000 var(--s7));mask:linear-gradient(transparent,#000 var(--s7))}
+/* a window over the whole screen with little in it: the buttons still stand at the bottom, under the thumb */
+.sheet-wrap.full .sh-view{flex:1}
+.sheet-wrap.full .sh-view>.acts:last-child{position:sticky;top:calc(100% - var(--h-ctl))}
+.sheet-wrap.full .sh-view>.acts.stick:last-child{top:calc(100% - var(--s7) - var(--h-ctl))}
+.sheet-wrap.full .acts.stick::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:var(--mat-full);-webkit-mask:linear-gradient(transparent,#000 var(--s7));mask:linear-gradient(transparent,#000 var(--s7))}
 .sr .en{flex:1;min-width:0;line-height:var(--l-row)}
 .sr [data-seg] .en{font-size:var(--f-sub)}
 .sr .n .ring{width:var(--s8)}
@@ -955,6 +984,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 <script>
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const setOf = s => new Set(s.split(' '));
 const audio = $('#audio');
 // the iPhone has San Francisco and New York of its own; elsewhere the closest fonts are fetched
 if (!CSS.supports('font', '-apple-system-body')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap">');
@@ -979,6 +1009,7 @@ const I = {
   more: solid('<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>', 3),
   speaker: ic('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6a8.5 8.5 0 0 1 0 12"/>'),
   book: ic('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', 3),
+  undo: ic('<path d="M8.5 5L4 9.5 8.5 14"/><path d="M4 9.5h10a5 5 0 0 1 0 10h-2.5"/>', 2, 2.2),
   chat: ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
   plus: ic('<path d="M12 5v14M5 12h14"/>', 3), check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2, 2.6, 'ck'), tick: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2, 2.6),
   mark: ic('<path d="M7.2 3.8h9.6a1.4 1.4 0 0 1 1.4 1.4v14.6L12 15.6l-6.2 4.2V5.2a1.4 1.4 0 0 1 1.4-1.4z"/>', 3),
@@ -1020,9 +1051,11 @@ async function op(store, mode, fn) {
 const putBook = b => op('books', 'readwrite', (s, m) => s ? s.put(b) : void m.set(b.id, b));
 const allBooks = () => op('books', 'readonly', (s, m) => s ? s.getAll() : [...m.values()]);
 const delBook = id => op('books', 'readwrite', (s, m) => s ? s.delete(id) : void m.delete(id));
-const putFile = (k, v) => op('files', 'readwrite', (s, m) => s ? s.put(v, k) : void m.set(k, v));
+// texts that were written or deleted after the search had read them
+const staleText = new Set(), textMoved = k => { if (k.endsWith(':tr')) staleText.add(k); };
+const putFile = (k, v) => { textMoved(k); return op('files', 'readwrite', (s, m) => s ? s.put(v, k) : void m.set(k, v)); };
 const getFile = k => op('files', 'readonly', (s, m) => s ? s.get(k) : m.get(k));
-const delFile = k => op('files', 'readwrite', (s, m) => s ? s.delete(k) : void m.delete(k));
+const delFile = k => { textMoved(k); return op('files', 'readwrite', (s, m) => s ? s.delete(k) : void m.delete(k)); };
 const putMeta = (k, v) => op('meta', 'readwrite', (s, m) => s ? s.put(v, k) : void m.set(k, v));
 const getMeta = k => op('meta', 'readonly', (s, m) => s ? s.get(k) : m.get(k));
 const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
@@ -1359,6 +1392,55 @@ function rebuildVocabSet() {
 const findVocab = w => { const k = String(w).toLowerCase(); return vocab.find(v => v.word.toLowerCase() === k); };
 async function saveVocab() { rebuildVocabSet(); await putMeta('vocab', vocab); counters(); }
 async function saveKnown() { await putMeta('known', [...known]); }
+/* ---------- the forms of a word: "went" and "goes" belong to "go" ----------
+   Irregular ones come from the list, regular ones are built by the rules and checked against the list of frequent words */
+const IRREGULAR = new Map();
+'be am is are was were been being,have has had having,do does did done doing,go goes went gone going,say says said,make made,get got gotten,know knew known,take took taken,see saw seen,come came,think thought,give gave given,find found,tell told,become became,leave left,feel felt,bring brought,begin began begun beginning,keep kept,hold held,write wrote written,stand stood,hear heard,let lets letting,mean meant,set sets setting,meet met,run ran running,pay paid,sit sat sitting,speak spoke spoken,lie lay lain lying,lead led,read reads reading,grow grew grown,lose lost,fall fell fallen,send sent,build built,understand understood,draw drew drawn,break broke broken,spend spent,cut cuts cutting,rise rose risen,drive drove driven,buy bought,wear wore worn,choose chose chosen,seek sought,throw threw thrown,catch caught,deal dealt,win won winning,forget forgot forgotten,lay laid,sell sold,fight fought,teach taught,eat ate eaten,sing sang sung,strike struck stricken,hang hung,shake shook shaken,ride rode ridden,feed fed,shoot shot,drink drank drunk,hit hits hitting,arise arose arisen,fly flies flew flown,spread spreads,sleep slept,cost costs,beat beaten,light lit,bind bound,cast casts,hide hid hidden,shut shuts shutting,wake woke woken,ring rang rung,freeze froze frozen,steal stole stolen,tear tore torn,swear swore sworn,swim swam swum,sweep swept,bear bore borne,blow blew blown,dig dug digging,bend bent,creep crept,weep wept,wind wound,bite bit bitten,shine shone,sink sank sunk,slide slid,stick stuck,swing swung,spring sprang sprung,stride strode,cling clung,fling flung,lend lent,leap leapt,dream dreamt,lean leant,kneel knelt,burn burnt,learn learnt,spell spelt,spoil spoilt,smell smelt,bleed bled,breed bred,flee fled,grind ground,shrink shrank shrunk,sting stung,tread trod trodden,weave wove woven,sew sewn,sow sown,show shown,prove proven,saw sawn,swell swollen,mistake mistook mistaken,overcome overcame,withdraw withdrew withdrawn,forgive forgave forgiven,forbid forbade forbidden,bid bade bidden,undertake undertook undertaken,awake awoke awoken,slay slew slain,smite smote smitten,split splits splitting,burst bursts,hurt hurts,thrust thrusts,slit slits,rid rids,quit quits quitting,put puts putting,agree agreed,free freed,panic panicked panicking,man men,woman women,child children,foot feet,tooth teeth,goose geese,mouse mice,louse lice,ox oxen,person people,wife wives,life lives,knife knives,leaf leaves,shelf shelves,half halves,self selves,loaf loaves,thief thieves,wolf wolves,calf calves,scarf scarves,hoof hooves,good better best,bad worse worst,far farther further farthest furthest,little less least,die dies died dying,tie ties tied tying'
+  .split(',').forEach(g => { g = g.split(' '); g.forEach(w => IRREGULAR.set(w, [...IRREGULAR.get(w) || [], g])); });
+// they only look like a form of another word
+const LONE = setOf('evening morning ceiling darling shilling pudding wedding string thing king wing being sterling lens during nothing something anything everything news feed seed speed breed need deed weed greed creed steed heed indeed hundred wicked naked sacred species series clothes always perhaps besides towards afterwards yes his hers ours theirs yours this thus plus bus gas glass less unless across alas james thomas charles earnest tempest chest guest');
+// both ways of a past tense are in use: burned and burnt
+const BOTH = setOf('burn learn dream lean leap spell spoil smell kneel show prove sew sow saw light awake wake agree free shine hang swell weave strike panic');
+const known3 = w => w.length > 2 && /[aeiouy]/.test(w) && freqRank.has(w) && !FUNC.has(w) && !LONE.has(w);
+function regular(b) {
+  const f = new Set([b]), q = b.replace(/qu/g, 'q'), cvc = /[^aeiou][aeiou][^aeiouwxy]$/.test(q) || /^[aeiou][^aeiouwxy]$/.test(q), beat = (q.match(/[aeiouy]+/g) || []).length < 2;
+  if (/[^aeiou]y$/.test(b)) { for (const x of ['ies', 'ied', 'ier', 'iest']) f.add(b.slice(0, -1) + x); f.add(b + 'ing'); }
+  else if (/e$/.test(b)) { for (const x of ['s', 'd', 'r', 'st']) f.add(b + x); f.add((/(ee|oe|ye)$/.test(b) ? b : b.slice(0, -1)) + 'ing'); }
+  else {
+    f.add(b + (/(s|x|z|ch|sh|[^aeiou]o)$/.test(b) ? 'es' : 's'));
+    for (const x of ['ed', 'ing', 'er', 'est']) { if (!cvc || !beat) f.add(b + x); if (cvc) f.add(b + b.at(-1) + x); }   // hop, hopping; visit, visiting; admit, admitting
+  }
+  return f;
+}
+// a word too rare for the list: "ransacking" may come from ransack or from ransacke, the one that does not exist will simply not be found
+function rareBases(t) {
+  const c = [t], add = (re, to) => { const x = t.replace(re, to); if (x !== t && x.length > 3 && /[aeiouy]/.test(x)) c.push(x); };
+  add(/ies$/, 'y'); add(/ied$/, 'y'); add(/([^aeious])es$/, '$1'); add(/([^sui])s$/, '$1'); add(/(ed|ing)$/, ''); add(/ed$/, 'e'); add(/ing$/, 'e'); add(/(.)\1(ed|ing)$/, '$1');
+  return c;
+}
+const degrees = b => freqRank.has(b.replace(/y$/, 'i').replace(/e$/, '') + 'est') || freqRank.has(b + b.at(-1) + 'est');
+function basesOf(t) {
+  if (IRREGULAR.has(t)) return [...new Set([...IRREGULAR.get(t).map(g => g[0]), t])];
+  if (LONE.has(t) || FUNC.has(t)) return [t];
+  const plain = [], c = [], add = (re, to, into = c) => { if (re.test(t)) { const x = t.replace(re, to); if (known3(x) && regular(x).has(t)) into.push(x); } };
+  add(/(ed|ing)$/, '', plain); add(/ies$/, 'y'); add(/ied$/, 'y'); add(/es$/, ''); add(/s$/, ''); add(/d$/, ''); add(/ing$/, 'e'); add(/(.)\1(ed|ing)$/, '$1');
+  // -er and -est belong to words that have both degrees
+  for (const [end, pair] of [['er', 'est'], ['est', 'er']]) if (t.endsWith(end) && freqRank.has(t.slice(0, -end.length) + pair)) { add(new RegExp('i' + end + '$'), 'y'); add(new RegExp(end + '$'), ''); add(new RegExp(end.slice(1) + '$'), ''); add(new RegExp('(.)\\1' + end + '$'), '$1'); }
+  // adding is add, not ad; calling is call; hoping is hope
+  if (plain.some(x => /(.)\1$/.test(x))) return [plain[0]];
+  const all = [...plain, ...c]; if (!all.length) return rareBases(t);
+  return [all.reduce((m, x) => freqRank.get(x) < freqRank.get(m) ? x : m)];
+}
+function formsOf(t) {
+  const out = new Set([t]);
+  for (const b of basesOf(t)) {
+    const own = (IRREGULAR.get(b) || []).filter(g => g[0] === b), deg = degrees(b);
+    if (b === t && IRREGULAR.has(t) && !own.length) { out.add(t + 's'); continue; }   // rose is a past of rise, but also a flower
+    for (const x of regular(b)) if (x === b || !(/(er|est|r|st)$/.test(x) && !/(s|ed|ing)$/.test(x)) || deg) if (x === b || !own.length || !/ed$|d$/.test(x) || BOTH.has(b) || own[0].includes(x)) out.add(x);
+    own.flat().forEach(x => out.add(x));
+  }
+  return out;
+}
 /* ---------- ID3v2 ---------- */
 async function readID3(file) {
   try {
@@ -2051,7 +2133,6 @@ const sentenceEnds = (w, next) => /[.!?…:]["”’'»)\]]*$/.test(w) && !ABBR.
 // The recogniser cuts the text wherever it likes. A phrase should end where the sense does: at the end of a sentence if possible,
 // then at a semicolon or a comma, then before "and", "that", "with" or at a long pause, and never right after an article or a preposition.
 // Two cuts at commas are cheaper than one without any mark; a phrase longer than 80 letters or with a full stop inside costs a little too
-const setOf = s => new Set(s.split(' '));
 const LEADS = setOf('and but or nor that which who whom whose when where while because as if though although with without for to in on at of from into until till than so by after before upon'),
   CLINGS = setOf('the a an his her my your their our its this that these those of to in on at for with and or but very so as by from into was were is are had have has be been not no i he she it they we you mr mrs');
 function phrases(W, stops) {
@@ -2282,7 +2363,7 @@ function drawReader(R) {
       <div class="caps glass"><button class="ib aa" id="r-aa" aria-label="Вид текста">Aa</button><button class="ib" id="r-more" aria-label="Тренировки и книга">${I.more}</button></div></div>
       <div class="tr-status glass" id="tr-status" hidden><span></span><button class="lnk" id="trs-stop">Пауза</button></div></div>
     <div class="rd-page"><div class="tx" id="tx"><div class="tx-in" id="tx-in"></div></div>
-      <div class="float"><button class="btn primary" id="r-follow" hidden>К голосу${ic('<path d="M12 5v13M6 12.5l6 6 6-6"/>', 2, 2.6)}</button><button class="btn primary" id="sel-fab" hidden></button><button class="btn primary rnd" id="sel-mark" aria-label="Сохранить фразу" hidden>${I.mark}</button></div>
+      <div class="float"><button class="btn glass" id="r-back" hidden>${I.undo}<span></span></button><button class="btn primary" id="r-follow" hidden>К голосу${ic('<path d="M12 5v13M6 12.5l6 6 6-6"/>', 2, 2.6)}</button><button class="btn primary" id="sel-fab" hidden></button><button class="btn primary rnd" id="sel-mark" aria-label="Сохранить фразу" hidden>${I.mark}</button></div>
       <div class="tip" id="r-tip" aria-hidden="true"><div><b></b><span class="s"></span></div></div></div>
     <div class="rd-dock" id="r-bottom"><div class="drill" id="r-drill"><div></div></div>
       <div class="dk-h"><button class="dk-t" id="r-nav"><span class="cov"></span><span class="tx1"><b></b><span class="tl"><small></small>${I.chevD}</span></span><time id="r-rem"></time></button><button class="dk-i" id="r-sleep" aria-label="Таймер сна">${I.moon}<b></b></button><button class="dk-i" id="r-mark" aria-pressed="false">${I.mark}</button></div>
@@ -2292,7 +2373,7 @@ function drawReader(R) {
         <div class="ctl"><button class="ib spd" id="r-speed"></button><button class="ib" id="r-prev" aria-label="Предыдущая фраза">${I.prev}</button><button class="play" id="r-play">${PP}</button><button class="ib" id="r-next" aria-label="Следующая фраза">${I.next}</button><button class="ib" id="r-again" aria-label="Повторить фразу">${I.again}<svg class="hr" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/></svg><b></b></button></div>
       </div></div></div>`;
   R.classList.add('open'); document.body.classList.add('rd');
-  bindReader(R); renderReader(); renderMini();
+  bindReader(R); renderReader(); renderMini(); readWhere();
 }
 // the screen takes its colour from the cover
 function paintTone() {
@@ -2310,7 +2391,7 @@ function bindReader(R) {
   $('#r-speed').onclick = speedSheet; $('#r-sleep').onclick = sleepSheet; $('#r-mark').onclick = () => toggleMark(); $('#r-aa').onclick = textSheet; $('#r-more').onclick = () => moreSheet(); $('#r-nav').onclick = navSheet;
   $('#trs-stop').onclick = () => { if (trJob) { trJob.stop = true; toast('Остановлю после текущего куска'); } };
   R.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-  $('#r-follow').onclick = () => setFollow(true);
+  $('#r-follow').onclick = () => setFollow(true); $('#r-back').onclick = goReturn;
   // while a finger is on the line, the bubble shows the time and the phrase under the finger
   const tip = $('#r-tip');
   const peek = () => {
@@ -2360,7 +2441,7 @@ function bindReader(R) {
 function closeReader(dy, v = 0) {
   const R = $('#reader'), L = layers.find(l => l.id === 'reader'); if (!readerOpen()) return;
   closeSheet(true); closeLook(true); recState?.drop(); loopOff(); try { getSelection().removeAllRanges(); } catch {}
-  save(); glideId++;
+  save(); glideId++; came = null;
   const early = flight?.dir === 'in' && dy == null; if (!early) flight?.end();
   R.classList.remove('open'); document.body.classList.remove('rd', 'rd-song'); barTint(); render(); dropLayer(L); R.classList.add('closing');
   const clear = () => { R.classList.remove('closing'); R.style.transform = R.style.borderRadius = ''; if (!readerOpen()) R.innerHTML = ''; };
@@ -2501,7 +2582,7 @@ function aimFollow() {
 }
 // moved by hand the page is for reading: all phrases light up until the voice leads again
 function setFollow(on) {
-  const b = $('#r-follow'); follow = on; if (!b || !tr) return;
+  const b = $('#r-follow'); follow = on; drawBack(); if (!b || !tr) return;
   $('#tx').classList.toggle('free', !on); if (!on) return aimFollow();
   b.hidden = true; const el = tr.segs[activeSeg]?.el; if (el && cur.mode !== 'read') followLine(el);
 }
@@ -2542,7 +2623,7 @@ function updateDock(force) {
   const now = performance.now(); if (!force && now - dockAt < 200) return; dockAt = now;
   const d = partDur(), t = Math.min(at(), d || Infinity), s = $('#r-seek');
   $('#r-rem').textContent = `${d ? Math.round(t / d * 100) : 0}%`;
-  if (sleep) drawSleep(); if (seeking) return;
+  if (sleep) drawSleep(); drawBack(); if (seeking) return;
   drawTime(t); s.value = d ? t / d * 1000 : 0; s.setAttribute('aria-valuetext', `${fmt(t)} из ${fmt(d)}`);
 }
 /* ---------- shelf ↔ book ----------
@@ -3031,13 +3112,43 @@ function marksSheet(b, back) {
   openSheet('Сохранённые фразы', [...new Set(list.map(m => m.part))].map(k => `${many ? `<div class="sub">${esc(b.parts[k]?.name || `Часть ${k + 1}`)}</div>` : ''}<div class="sr mks">${list.filter(m => m.part === k).map(m => `<button data-mk="${m.id}"><span class="en">${esc(markText(m))}</span><span class="t">${fmt(m.s)}</span></button>`).join('')}</div>`).join(''),
     el => el.querySelectorAll('[data-mk]').forEach(x => x.onclick = () => { closeSheet(); goMark(marks.find(m => m.id === x.dataset.mk)); }), { back });
 }
-// to the place in the book, quietly: the phrase waits for «play»
-function goMark(m) {
-  const b = m && markBook(m); if (!b || !b.parts[m.part]) { toast('Этой книги сейчас нет на телефоне'); return; }
-  const t = m.s + .01, flash = () => { const g = tr?.segs.find(g => onSeg(m, g)); if (!g?.el) return; if (cur.mode === 'read') glide($('#tx'), $('#tx').scrollTop + lineY(g.el) - px('--s5')); g.el.classList.add('flash'); setTimeout(() => g.el.classList.remove('flash'), MS.long); };
-  if (cur === b && b.pos.part === m.part && tr) { if (!readerOpen()) openBook(b); shadowPaused = -1; stopAt = null; readMoved = false; seekTo(t); setFollow(true); flash(); return; }
-  if (cur === b) { if (!readerOpen()) openReader(); loadPart(m.part, t, false).then(() => setTimeout(flash, 120)); return; }
-  b.pos = { part: m.part, t }; openBook(b); const wait = setInterval(() => { if (cur !== b) return clearInterval(wait); if (loading || !tr) return; clearInterval(wait); setTimeout(flash, 500); }, 80); setTimeout(() => clearInterval(wait), 4000);
+// Your own place in a book stays yours while you look at another one: it is kept with the book. The way back waits over the player
+// until you have listened on for twenty seconds, and in the contents for ten minutes. Then the new place is yours
+let came = null;   // the book that was open before this one: { from, to }
+const placeNow = b => b === cur ? { part: b.pos.part, t: at() } : { part: b.pos.part, t: b.pos.t };
+const nearJump = (b, s) => { const k = b.back, p = placeNow(b); return !!k && k.to.part === p.part && p.t > k.to.t - 60 && p.t < k.to.t + s; };
+const ownPlace = b => nearJump(b, 60) ? { part: b.back.part, t: b.back.t } : placeNow(b);
+const spotText = (b, p) => [b.parts.length > 1 ? `Часть ${p.part + 1}` : '', fmt(p.t)].filter(Boolean).join(', ');
+const goBack = (b, p = ownPlace(b)) => goPlace(b, p.part, p.t, g => p.t <= g.e + .3, true);
+function goReturn() {
+  const b = cur, k = b.back; if (!k) return; const own = { part: k.part, t: k.t }, was = came?.to === b && books.includes(came.from) && came.from;
+  if (!was) return goBack(b, own);
+  goBack(was); b.pos = own; delete b.back; putBook(b);   // the other book keeps its place too
+}
+function drawBack() {
+  const e = $('#r-back'), k = cur?.back; if (!e) return;
+  const on = !!k && !!tr && follow && !selRange && !lookUi && nearJump(cur, 20) && (k.far || came?.to === cur);
+  if (on) e.lastElementChild.textContent = came?.to === cur ? 'К прежней книге' : k.part === k.to.part ? `Назад на ${fmt(k.t)}` : `Назад в часть ${k.part + 1}`;
+  if (e.hidden === on) { e.hidden = !on; if (on) anim(e, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], MS.near); }
+}
+const goMark = m => goPlace(m && markBook(m), m?.part, m?.s + .01, g => onSeg(m, g));
+// to a place in a book, quietly: the phrase waits for «play». hit finds the phrase in the text once it is there; home: this is the way back
+function goPlace(b, part, t, hit, home) {
+  if (!b?.parts[part]) { toast('Этой книги сейчас нет на телефоне'); return; }
+  const open = readerOpen(), was = open && cur !== b ? cur : null, own = ownPlace(b), far = (own.part || own.t > 5) && (own.part !== part || Math.abs(own.t - t) > 20);
+  if (!home && (far || was)) b.back = { ...own, to: { part, t }, far: !!far }; else delete b.back;
+  came = home ? null : was ? { from: was, to: b } : came?.to === b ? came : null;
+  const show = () => {
+    const g = tr.segs.find(hit); if (!g) return; if (Math.abs(at() - g.s) > .1) { seekTo(g.s + .01); setFollow(true); }
+    if (g.el) { if (cur.mode === 'read') glide($('#tx'), $('#tx').scrollTop + lineY(g.el) - px('--s5')); g.el.classList.add('flash'); setTimeout(() => g.el.classList.remove('flash'), MS.long); }
+    drawBack();
+  };
+  if (loop) loopOff(); shadowPaused = -1; stopAt = null; readMoved = false;
+  if (cur === b && b.pos.part === part && tr) { if (!open) openBook(b); seekTo(t); setFollow(true); if (open) return show(); }
+  else if (cur === b) { if (!open) openReader(); loadPart(part, t, false); }
+  else { b.pos = { part, t }; openBook(b); }
+  // the book has to open and its text to come first
+  const t0 = performance.now(), wait = setInterval(() => { if (cur !== b || performance.now() - t0 > 6000) return clearInterval(wait); if (loading || !tr || flight) return; clearInterval(wait); show(); }, 80);
 }
 
 /* ---------- the phrases in the dictionary ---------- */
@@ -3095,16 +3206,17 @@ function speedSheet() {
   });
 }
 function navSheet() {
-  const b = cur, mine = marks.filter(m => markIn(m, b)).length, chs = tr ? tr.segs.map((s, i) => ({ s, i })).filter(x => x.s.ch && !tr.segs[x.i - 1]?.ch) : [], c = libOf(b);
+  const b = cur, back = b.back?.far && nearJump(b, 600) && b.back, mine = marks.filter(m => markIn(m, b)).length, chs = tr ? tr.segs.map((s, i) => ({ s, i })).filter(x => x.s.ch && !tr.segs[x.i - 1]?.ch) : [], c = libOf(b);
   const part = (p, i) => {
     const here = i === b.pos.part, f = i < b.pos.part ? 1 : here ? clamp((b.pos.t || 0) / (p.duration || 1), 0, 1) : 0;
     return `<button data-part="${i}"${here ? ' aria-current="true"' : ''}><span class="n">${ring(f, `<small>${i + 1}</small>`)}</span><span class="en">${esc(p.name)}</span><span class="t">${p.tr ? '' : 'без текста, '}${p.duration ? human(p.duration) : ''}</span></button>`;
   };
   openSheet(b.title, `${tr ? `<div class="v-tools">${I.search}<input class="inp en" id="n-q" type="search" enterkeyhint="search" placeholder="Найти в тексте этой части" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Найти в тексте этой части"></div><div class="sr" id="n-res"></div>` : ''}
-    <div id="n-all">${mine ? `<div class="sr"><button id="n-mk">${I.mark}<span class="en">Сохранённые фразы</span><span class="t">${mine}</span></button></div>` : ''}${chs.length > 1 ? `<div class="sub">Главы в этой части</div><div class="sr">${chs.map(x => `<button data-seg="${x.i}"><span class="en">${esc(x.s.t.slice(0, 70))}</span><span class="t">${fmt(x.s.s)}</span></button>`).join('')}</div>` : ''}
+    <div id="n-all">${mine || back ? `<div class="sr n-top">${back ? `<button id="n-bk">${I.again}<span class="en">Где вы остановились</span><span class="t">${spotText(b, back)}</span></button>` : ''}${mine ? `<button id="n-mk">${I.mark}<span class="en">Сохранённые фразы</span><span class="t">${mine}</span></button>` : ''}</div>` : ''}${chs.length > 1 ? `<div class="sub">Главы в этой части</div><div class="sr">${chs.map(x => `<button data-seg="${x.i}"><span class="en">${esc(x.s.t.slice(0, 70))}</span><span class="t">${fmt(x.s.s)}</span></button>`).join('')}</div>` : ''}
     <div class="sub">${b.parts.length > 1 ? `Части, ${b.parts.length}` : 'Часть'}</div><div class="sr">${b.parts.map(part).join('')}</div>${c && c.parts.length > b.parts.length ? `<p class="cap">Ещё ${c.parts.length - b.parts.length} ${plural(c.parts.length - b.parts.length, 'часть докачивается', 'части докачиваются', 'частей докачиваются')}.</p>` : ''}</div>`, el => {
     const jump = root => root.querySelectorAll('[data-seg]').forEach(x => x.onclick = () => { closeSheet(); jumpToSeg(+x.dataset.seg); });
     jump(el); el.querySelector('#n-mk')?.addEventListener('click', () => marksSheet(b, navSheet));
+    el.querySelector('#n-bk')?.addEventListener('click', () => { closeSheet(); goBack(b, back); });
     el.querySelectorAll('[data-part]').forEach(x => x.onclick = () => {
       const i = +x.dataset.part; closeSheet(); if (i === b.pos.part) { setFollow(true); return; }
       loadPart(i, 0, playing() && cur.mode !== 'read');   // the voice goes on if it was on; otherwise the part opens with its new words
@@ -3240,14 +3352,14 @@ function readSelection() {
   if (i1 - i0 < 1) return hide();                          // one word: an ordinary tap does it
   i1 = Math.min(i1, i0 + 39);
   const n = i1 - i0 + 1, fresh = !selRange; selRange = [i0, i1];
-  fab.textContent = `Разобрать ${n} ${plural(n, 'слово', 'слова', 'слов')}`; fab.hidden = save.hidden = false; $('#r-follow').hidden = true;
+  fab.textContent = `Разобрать ${n} ${plural(n, 'слово', 'слова', 'слов')}`; fab.hidden = save.hidden = false; $('#r-follow').hidden = true; drawBack();
   if (fresh) for (const b of [fab, save]) anim(b, [{ transform: 'translateY(16px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], MS.near);
 }
 const dropSelection = () => { try { getSelection().removeAllRanges(); } catch {} selRange = null; $('#sel-fab').hidden = $('#sel-mark').hidden = true; };
 document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(readSelection, 160); });
 
 /* ---------- lookup: a card over the dock. The page stays live: tap the next word and the card changes in place ---------- */
-let look = null, lookUi = null;   // look: { word, i, iEnd, seg, segEnd, sentence, data, phrase }; lookUi: the card and where the voice was
+let look = null, lookUi = null;   // look: { word, i, iEnd, seg, segEnd, sentence, data, phrase, say: its words, hits: where else they are }; lookUi: the card and where the voice was
 const POS = { noun: 'существительное', verb: 'глагол', adjective: 'прилагательное', adverb: 'наречие', pronoun: 'местоимение', preposition: 'предлог', conjunction: 'союз', interjection: 'междометие', determiner: 'определитель', article: 'артикль', numeral: 'числительное', 'proper noun': 'имя собственное' };
 const metaOf = (d, word) => [POS[d.pos] || d.pos, d.lemma && d.lemma.toLowerCase() !== String(word).toLowerCase() ? `от ${d.lemma}` : ''].filter(Boolean).join(', ');
 const explainHTML = d => `<div class="lk-tr">${esc(d.translation_ru || '—')}</div>${d.meaning_en ? `<div class="lk-mean">${esc(d.meaning_en)}</div>` : ''}${d.example ? `<div class="lk-ex">${esc(d.example)}</div>` : ''}${d.note ? `<div class="lk-note">${esc(d.note)}</div>` : ''}`;
@@ -3285,11 +3397,13 @@ function lookCard(word, tools) {
   el.innerHTML = `<div class="grab"></div><div class="lk-h"><div><div class="lk-word${word.length > 20 ? ' long' : ''}" id="lk-w">${esc(word)}</div><div class="lk-meta" id="lk-meta"></div></div><button class="ib voice" id="lk-say" aria-label="Произнести">${I.speaker}</button><button class="ib" id="lk-x" aria-label="Закрыть перевод">${I.close}</button></div>
     <div class="lk-body" id="lk-body" aria-live="polite" style="--hold:${hold}px"><i class="wbars b1"></i><i class="wbars"></i><i class="wbars b3"></i></div>${tools.hint || ''}
     <div class="lk-str" id="lk-str" hidden></div>
+    <button class="lnk lk-wh" id="lk-wh" hidden></button>
     <div class="lk-tools"><button id="lk-ph" aria-label="Прослушать всю фразу">${I.speaker}Вся фраза</button><button id="lk-trs" aria-label="Перевести всю фразу">${I.ru}Перевести</button><button id="lk-here" aria-label="Слушать отсюда">${I.here}Отсюда</button><button id="lk-claude" aria-label="Спросить в Claude">${I.chat}Claude</button></div>
     <div class="lk-main">${tools.known ? '<button class="btn ghost" id="lk-known">Знаю</button>' : ''}<button class="btn primary" id="lk-save"></button></div>`;
+  lookWhere();
   if (fresh) { R.appendChild(el); pushLayer(lookUi); anim(el, [{ transform: `translateY(${el.offsetHeight + 20}px)` }, { transform: 'none' }], MS.big, GLIDE); }
   else { anim(el.querySelector('.lk-h'), [{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], MS.near); resize(h0); }
-  saveBtn(saved); $('#r-follow').hidden = true;
+  saveBtn(saved); $('#r-follow').hidden = true; drawBack();
   $('#lk-x').onclick = () => closeLook();
   $('#lk-say').onclick = e => tools.say(e.currentTarget);
   $('#lk-ph').onclick = () => tools.phrase(); $('#lk-trs').onclick = translateSentence;
@@ -3312,9 +3426,16 @@ function uncover(h) {
 }
 function lookBody(html) {
   const { el } = lookUi, b = $('#lk-body'), h0 = el.offsetHeight;
-  b.style.removeProperty('--hold'); b.innerHTML = html; bindCta(b);
+  b.style.removeProperty('--hold'); b.innerHTML = html; bindCta(b); lookWhere();
   anim(b, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], MS.near);
   resize(h0);
+}
+// «Ещё 4 раза в этой книге»: known with the first frame, so the card does not jump. If the texts are still being read, it comes with the translation
+function lookWhere() {
+  const b = lookUi.el.querySelector('#lk-wh'), L = look; if (!b || !L) return;
+  const key = cur.parts[cur.pos.part].tr, t = tr.words[L.i].s, find = () => whereFind(L.say, { key, t });
+  if (whereReady()) L.hits ||= find(); else readWhere(0); b.hidden = !L.hits?.length; if (b.hidden) return;
+  b.innerHTML = whereText(L.hits, cur) + I.chev; b.onclick = () => whereSheet(L.word, find);
 }
 function closeLook(quiet) {
   const L = lookUi; if (!L) return;
@@ -3324,7 +3445,7 @@ function closeLook(quiet) {
   // the voice returns to its place; if it was sounding, it picks up from the start of the clause
   if (!quiet && L.play && tr) { const i = findWord(L.t); seekTo(i >= 0 ? clauseStart(i) : L.t); setFollow(true); play(); }
   else if (Math.abs(at() - L.t) > .3) seekTo(L.t);
-  if (!follow) aimFollow();
+  if (!follow) aimFollow(); drawBack();
   if (trWait) setTimeout(catchUp, MS.big);
   L.el.id = ''; L.el.style.pointerEvents = 'none'; if (quiet) return L.el.remove();
   const h = L.el.offsetHeight + 20, ms = L.dy ? clamp((h - L.dy) / Math.max(L.v, 1.2), MS.tap, MS.near) : MS.near;
@@ -3365,7 +3486,7 @@ async function lookupWord(i) {
   const W = tr?.words; if (!W?.[i]) return;
   let i0 = i, i1 = i; while (i0 > 0 && glued(W[i0].w)) i0--; while (W[i1 + 1] && glued(W[i1 + 1].w)) i1++;
   const sa = sentenceAround(i), word = bareWord(joinWords(W.slice(i0, i1 + 1).map(x => x.w))), pair = !aiKey() && particlePair(i);
-  const me = look = { word, i: i0, iEnd: i1, seg: W[sa.a].seg, segEnd: W[sa.b].seg, sentence: sa.text, data: null, phrase: false };
+  const me = look = { word, i: i0, iEnd: i1, seg: W[sa.a].seg, segEnd: W[sa.b].seg, sentence: sa.text, data: null, phrase: false, say: W.slice(i0, i1 + 1).map(x => x.w) };
   pickWords(span(i0, i1));
   lookCard(word, {
     known: level !== 'off' && wordStatus(cleanTok(word)) === 'new',
@@ -3386,7 +3507,7 @@ async function lookupWord(i) {
   const idx = data.expression ? locateExpression(data.expression, i, sa.a, sa.b) : null;
   if (idx) {
     const expr = idx.map(k => bareWord(W[k].w)).join(' ');
-    me.word = expr; me.i = Math.min(...idx); me.iEnd = Math.max(...idx); me.phrase = true;
+    me.word = expr; me.i = Math.min(...idx); me.iEnd = Math.max(...idx); me.phrase = true; me.say = idx.map(k => W[k].w); me.hits = null;
     pickWords(idx); $('#lk-w').textContent = expr; $('#lk-w').classList.toggle('long', expr.length > 20); saveBtn(!!findVocab(expr));
     anim($('#lk-w'), [{ opacity: 0 }, { opacity: 1 }], MS.near);
   }
@@ -3395,7 +3516,7 @@ async function lookupWord(i) {
 async function lookupPhrase(i0, i1) {
   const W = tr.words, ws = W.slice(i0, i1 + 1);
   const phrase = joinWords(ws.map(w => w.w)).replace(/^[^A-Za-z'’]+|[^A-Za-z'’!?.]+$/g, '').replace(/[.,;:]+$/, ''), s0 = W[i0].seg, s1 = W[i1].seg;
-  const me = look = { word: phrase, i: i0, iEnd: i1, seg: s0, segEnd: s1, sentence: tr.segs.slice(s0, s1 + 1).map(x => x.t).join(' '), data: null, phrase: true };
+  const me = look = { word: phrase, i: i0, iEnd: i1, seg: s0, segEnd: s1, sentence: tr.segs.slice(s0, s1 + 1).map(x => x.t).join(' '), data: null, phrase: true, say: ws.map(w => w.w) };
   pickWords(span(i0, i1));
   lookCard(phrase, { say: b => { playRange(W[i0].s, W[i1].e); voice(b); }, phrase: () => playRange(tr.segs[s0].s, tr.segs[s1].e) });
   $('#lk-meta').textContent = `${ws.length} ${plural(ws.length, 'слово', 'слова', 'слов')} подряд`;
@@ -3434,6 +3555,118 @@ async function translateSentence() {
   const r = await explainSentence(me.sentence);
   if (look !== me || !box.isConnected) return;
   box.innerHTML = r.error ? esc(r.error) : esc(r.translation_ru || '—') + (r.note ? `<small>${esc(r.note)}</small>` : ''); uncover();
+}
+/* ---------- where else the word was ----------
+   Every sentence with it, in all the books on the phone. The texts are read once, while nobody touches the screen,
+   and are kept as rows of numbers, four bytes a word: a look through a million words takes a few milliseconds */
+const WHERE = new Map(), lexicon = new Map(), nameLike = [];   // key of a text → { ids, at, t }: its words, where the sentences start and when; a word → its number; is it a name
+const COMMON = 400;                             // the most frequent words are everywhere: nothing to look for
+const lexOf = w => { let n = lexicon.get(w); if (n === undefined) lexicon.set(w, n = lexicon.size); return n; };
+const plainWord = w => cleanTok(w).replace(/'s$/, '');
+const whereParts = () => books.flatMap(b => b.parts.map((p, part) => ({ b, p, part }))).filter(x => x.p.tr);
+const whereHas = k => WHERE.has(k) && !staleText.has(k), whereReady = () => whereParts().every(x => whereHas(x.p.tr));
+const ARTICLE = setOf('the a an this that my your his her our their'), capital = w => /^[^A-Za-z]*[A-Z]/.test(w);
+function indexText(c) {
+  const W = (c?.s || []).flatMap(sg => sg[2]), ids = new Uint32Array(W.length), at = [], t = [];
+  for (let i = 0; i < W.length; i++) {
+    const [w, s, , k = 0] = W[i], id = ids[i] = lexOf(plainWord(w)), start = !i || k & 7 || sentenceEnds(W[i - 1][0], w); if (start) { at.push(i); t.push(s); }
+    // Alice and Jim have a capital letter in the middle of a sentence and no article before them: there is nothing to look for. The Duchess and the Mock Turtle are words
+    if (!capital(w)) nameLike[id] = -1e6; else if (!start) { const j = i - 1 > at.at(-1) && capital(W[i - 1][0]) ? i - 2 : i - 1; nameLike[id] = (nameLike[id] || 0) + (ARTICLE.has(plainWord(W[j][0])) ? -1 : 1); }
+  }
+  return { ids, at: Uint32Array.from(at), t: Float32Array.from(t) };
+}
+let whereBusy = null, whereRush = null, touched = 0;
+for (const e of ['pointerdown', 'touchmove', 'wheel']) addEventListener(e, () => { touched = performance.now(); }, { passive: true, capture: true });
+// texts that are new or have changed since the last time, one by one. wait: how long to hold off; 0 means a window is waiting for them, so no more pauses
+function readWhere(wait = 1500) {
+  if (!wait) whereRush?.();
+  return whereBusy ||= (async () => {
+    let lazy = wait > 0; const rush = new Promise(r => { whereRush = () => { lazy = false; r(); }; }), nap = ms => lazy && Promise.race([rush, new Promise(r => setTimeout(r, ms))]);
+    await nap(wait);
+    for (let x; (x = whereParts().find(x => !whereHas(x.p.tr)));) {
+      while (lazy && (flight || swap || performance.now() - touched < 500)) await nap(160);
+      const k = x.p.tr; staleText.delete(k); WHERE.set(k, indexText(await getFile(k).catch(() => null))); await nap(30);
+    }
+    const live = new Set(whereParts().map(x => x.p.tr)); for (const k of WHERE.keys()) if (!live.has(k)) WHERE.delete(k);
+  })().finally(() => { whereBusy = whereRush = null; });
+}
+// what to look for: a word in all its forms, or the words of an expression one after another
+const OWNER = setOf('my your his her its our their one');
+function whereSpec(words) {
+  const t = words.map(plainWord).filter(Boolean), small = w => FUNC.has(w) || PARTICLES.has(w); if (!t.length || t.length > 6 || t.every(small)) return null;
+  if (t.length === 1 && (nameLike[lexicon.get(t[0])] > 0 || basesOf(t[0]).some(b => (freqRank.get(b) ?? Infinity) < COMMON))) return null;
+  return { gap: t.length === 2 && PARTICLES.has(t[1]) ? 3 : 0, sets: t.map(w => OWNER.has(w) ? OWNER : small(w) ? [w] : formsOf(w)) };   // "put the cat out" is "put out"
+}
+const lastUpTo = (A, x) => { let lo = 0, hi = A.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (A[m] <= x) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+// skip: the sentence you came from, { key of its text, t: any moment of it }
+function whereFind(words, skip) {
+  const spec = whereSpec(words); if (!spec) return [];
+  const sets = spec.sets.map(s => { const f = new Uint8Array(lexicon.size); for (const w of s) if (lexicon.has(w)) f[lexicon.get(w)] = 1; return f; }), out = [];
+  for (const { b, p, part } of whereParts()) {
+    if (!whereHas(p.tr)) continue; const { ids, at, t } = WHERE.get(p.tr), from = out.length, not = skip?.key === p.tr ? lastUpTo(t, skip.t + .02) : -1;
+    let seen = false;
+    for (let i = 0; i < ids.length; i++) {
+      if (!sets[0][ids[i]]) continue;
+      const n = lastUpTo(at, i), end = at[n + 1] ?? ids.length, idx = [i]; if (n === not) { seen = true; continue; }
+      for (let q = 1, k = i; q < sets.length; q++) { let j = k + 1; const far = Math.min(end, j + 1 + spec.gap); while (j < far && !sets[q][ids[j]]) j++; if (j >= far) { idx.length = 0; break; } idx.push(k = j); }
+      if (!idx.length) continue; const last = out.length > from && out.at(-1);
+      if (last && last.n === n) last.i.push(...idx); else out.push({ b, p, part, n, a: at[n], z: end, t: t[n], i: idx });
+    }
+    // a word at the very edge of its sentence: after the text was corrected its old time may fall into the next one
+    if (not >= 0 && !seen) { const near = out.findIndex((h, k) => k >= from && (h.n === not - 1 && skip.t - t[not] < 1 || h.n === not + 1 && h.t - skip.t < 1)); if (near >= 0) out.splice(near, 1); }
+  }
+  return out;
+}
+const times = n => `${n} ${plural(n, 'раз', 'раза', 'раз')}`;
+const whereText = (hits, b) => `Ещё ${times(hits.length)} в ${hits.every(h => h.b === b) ? 'этой книге' : 'ваших книгах'}`;
+
+/* ---------- the list of places ---------- */
+const partIn = (b, k) => { const n = b.parts[k]?.name || ''; return b.parts.length < 2 ? '' : /^часть \d+$/i.test(n) ? n : `Часть ${k + 1}`; };
+// a short sentence is shown whole, a long one by a piece around the word, cut between words
+function whereBit(W, h) {
+  const L = k => W[k][0].length + 1, all = W.slice(h.a, h.z).reduce((n, w) => n + w[0].length + 1, 0); let x = h.a, y = h.z;
+  if (all > 150) {
+    x = h.i[0]; y = x + 1; let n = L(x), left = 0;
+    while (x > h.a && left + L(x - 1) < 56) { x--; left += L(x); } n += left;
+    while (y < h.z && n + L(y) < 124) n += L(y++);
+    while (x > h.a && n + L(x - 1) < 124) n += L(--x);
+  }
+  const hit = new Set(h.i), one = k => { const w = W[k][0]; if (!hit.has(k)) return esc(w); const m = w.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/u); return `${esc(m[1])}<mark>${esc(m[2])}</mark>${esc(m[3])}`; };
+  let s = ''; for (let k = x; k < y; k++) s += (k > x ? gapOf(W[k - 1][0], W[k][0]) : '') + (k === y - 1 && y < h.z && !hit.has(k) ? esc(W[k][0].replace(/[\s,;:–—-]+$/, '')) : one(k));
+  return { html: (x > h.a ? '…' : '') + s + (y < h.z ? '…' : ''), s: W[x][1], e: W[y - 1][2], text: joinWords(W.slice(x, y).map(w => w[0])) };
+}
+const WHERE_N = 40;
+// title: the word itself; find: looks its places up; back: the window it was opened from
+async function whereSheet(title, find, back) {
+  if (!whereReady()) await readWhere(0);
+  const hits = find(), here = readerOpen() ? cur : null; if (!hits.length) return;
+  const later = h => { const p = ownPlace(h.b); return (h.b === here || !!h.b.last) && !finished(h.b) && (h.part > p.part || h.part === p.part && h.t > p.t); };
+  // the open book goes first, then the ones you had in your hands lately; what is still ahead stands apart
+  const order = [...new Set(hits.map(h => h.b))].sort((x, y) => (y === here) - (x === here) || (y.last || 0) - (x.last || 0));
+  const list = order.flatMap(b => { const own = hits.filter(h => h.b === b); return [...own.filter(h => !later(h)), ...own.filter(later)]; }), texts = new Map();
+  const load = n => Promise.all([...new Set(list.slice(0, n).map(h => h.p.tr))].filter(k => !texts.has(k)).map(async k => texts.set(k, ((await getFile(k).catch(() => null))?.s || []).flatMap(sg => sg[2]))));
+  const heads = order.length > 1 || order[0] !== here; let shown = Math.min(list.length, WHERE_N); await load(shown);
+  const rows = () => {
+    let html = '', open = false;
+    list.slice(0, shown).forEach((h, k) => {
+      const prev = list[k - 1], newB = h.b !== prev?.b, ahead = later(h), W = texts.get(h.p.tr); if (!W?.[h.z - 1]) return;
+      if (newB || ahead && !later(prev)) {
+        if (open) html += '</div>'; open = true;
+        if (newB && heads) html += `<div class="wh-b"><span class="cov">${coverHTML(h.b)}</span><span><b>${esc(h.b.title)}</b>${ahead ? '<small>Дальше по книге</small>' : ''}</span></div>`; else if (ahead) html += '<div class="sub">Дальше по книге</div>';
+        html += '<div class="wh">';
+      }
+      const q = h.bit ||= whereBit(W, h), place = [partIn(h.b, h.part), fmt(q.s)].filter(Boolean).join(', ');
+      html += `<div><button data-go="${k}"><span class="en">${q.html}</span><small>${place}</small></button><button class="ib" data-say="${k}" aria-label="Послушать">${I.speaker}</button></div>`;
+    });
+    return `${html}${open ? '</div>' : ''}${shown < list.length ? `<div class="lnks"><button class="lnk" id="wh-more">Показать ещё ${Math.min(WHERE_N, list.length - shown)}</button></div>` : ''}`;
+  };
+  openSheet(title, rows(), el => {
+    const view = el.querySelector('.sh-view'), bind = () => {
+      view.querySelectorAll('[data-go]').forEach(x => x.onclick = () => { const h = list[x.dataset.go], W = texts.get(h.p.tr), t = W[h.i[0]][1]; closeSheet(); if (lookUi) closeLook(true); goPlace(h.b, h.part, t, g => t >= g.s - .01 && t <= g.e + .01); });
+      view.querySelectorAll('[data-say]').forEach(x => x.onclick = () => { const h = list[x.dataset.say]; playClip(h.p.mute ? null : h.p.key, h.bit.s, h.bit.e, x, h.bit.text); });
+      view.querySelector('#wh-more')?.addEventListener('click', async () => { shown = Math.min(list.length, shown + WHERE_N); await load(shown); if (!view.isConnected) return; const y = view.scrollTop; view.innerHTML = rows(); view.scrollTop = y; bind(); });
+    }; bind();
+  }, { back, onClose: () => clip.pause() });
 }
 /* ---------- explanations: AI (Claude / Gemini by your key) or the free dictionary ---------- */
 const WORD_SCHEMA = { type: 'object', properties: { expression: { type: 'string' }, lemma: { type: 'string' }, pos: { type: 'string' }, translation_ru: { type: 'string' }, meaning_en: { type: 'string' }, example: { type: 'string' }, note: { type: 'string' } }, required: ['expression', 'lemma', 'pos', 'translation_ru', 'meaning_en', 'example', 'note'], additionalProperties: false };
@@ -3631,6 +3864,7 @@ const strength = v => v.fsrs?.reps ? clamp(Math.log(1 + (v.fsrs.stability || 0))
 const wordRing = (v, p = strength(v)) => ring(p, p >= 1 ? I.tick : '');
 let vocabQ = '', vocabF = 'all';
 function renderVocab() {
+  readWhere(300);
   const m = $('#view'); if (!marks.length) vocabM = 'words';
   if (vocabM === 'marks' || !vocab.length && marks.length) { vocabM = 'marks'; return renderMarks(m); }
   if (!vocab.length) {
@@ -3661,15 +3895,21 @@ const nextText = v => { const s = stageOf(v); if (s === 'новое') return 'Н
 function vocabSheet(v) {
   if (!v) return;
   if (v.partKey) prepClip(v.partKey);
+  // where else it is: next to the sentence it was taken from
+  const own = v.sentence && v.partKey, find = () => whereFind(v.word.split(/\s+/), own && { key: v.partKey + ':tr', t: v.wordStart }), more = () => { const n = find().length; return n && `${own ? 'Ещё ' : ''}${times(n)} в ваших книгах`; };
+  let near = whereReady() && more();
   openSheet(v.word, `<div class="lk-h by-x"><div><div class="lk-word${v.word.length > 20 ? ' long' : ''}">${esc(v.word)}</div><div class="lk-meta">${esc(metaOf(v, v.word))}</div></div><button class="ib voice" id="vs-say" aria-label="Произнести">${I.speaker}</button></div>
     <div class="lk-body">${explainHTML(v)}</div>
-    ${v.sentence ? `<div class="vs-s">${esc(v.sentence).replace(wordRe(esc(v.word)), '<mark>$1</mark>')}</div>${v.partKey ? `<div class="lnks"><button class="lnk" id="vs-ph">${I.speaker}Послушать в книге</button></div>` : ''}` : ''}
+    ${v.sentence ? `<div class="vs-s">${esc(v.sentence).replace(wordRe(esc(v.word)), '<mark>$1</mark>')}</div>` : ''}
+    <div class="lnks stack"${own || near ? '' : ' hidden'}>${own ? `<button class="lnk" id="vs-ph">${I.speaker}Послушать в книге</button>` : ''}<button class="lnk" id="vs-wh"${near ? '' : ' hidden'}>${I.book}<span>${near || ''}</span></button></div>
     <div class="vs-n">${wordRing(v)}<span>${nextText(v)}</span></div>
     <div class="acts even"><button class="btn ghost" id="vs-edit">Изменить</button><button class="btn ghost dz" id="vs-del">Удалить</button></div>`, el => {
     el.querySelector('#vs-edit').onclick = () => cardForm(v);
     el.querySelector('#vs-say').onclick = e => sayWord(v, e.currentTarget);
     el.querySelector('#vs-ph')?.addEventListener('click', () => saySentence(v, el.querySelector('#vs-say')));
     el.querySelector('#vs-del').onclick = () => { closeSheet(); dropWord(v); };
+    const wh = el.querySelector('#vs-wh'); wh.onclick = () => whereSheet(v.word, find, () => vocabSheet(v));
+    if (!whereReady()) readWhere(0).then(() => { near = wh.isConnected && more(); if (!near) return; const h = el.offsetHeight; wh.hidden = wh.parentElement.hidden = false; wh.lastElementChild.textContent = near; anim(wh, [{ opacity: 0 }, { opacity: 1 }], MS.near); if (el.offsetHeight - h > 2) anim(el, [{ height: h + 'px' }, { height: el.offsetHeight + 'px' }], MS.near, GLIDE); });
   }, { bare: true, onClose: () => clip.pause() });
 }
 

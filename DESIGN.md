@@ -140,6 +140,17 @@
 | [Apple Maps, места](https://mobbin.com/screens/c8b908b1-b946-4625-ae4c-ed986a171a52?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) | 16 | +16 | 20 | |
 | [Apple Music, даты](https://mobbin.com/screens/d3c756bc-e311-4c35-bf7b-e7d53ae08de2?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) | 14–16 | | 19 | 30 |
 
+## Откуда решения
+
+На каждый экран несколько референсов, с каждого взято одно решение. Цвет, шрифт и компоненты везде свои.
+
+- **Главная.** Крупная карточка и полка: [Nina Skrbic, Books UI](https://dribbble.com/shots/26297853-Books-UI-mobile-app), одна книга крупно, остальные мелко: [Gemini](https://mobbin.com/screens/07ce3db8-beef-47ba-bd14-02fc593f47f5?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), чистые обложки: [Apple Books](https://mobbin.com/screens/73f3d732-072c-4611-8046-7b106101ec64?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), стрелка в углу обложки: [Headway](https://mobbin.com/screens/2b6cd165-493e-4296-b13f-2aa584ac3fad?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp).
+- **Окно книги.** Одно полотно в цвете книги: [Apple Books](https://mobbin.com/screens/c7044d4e-1770-4d8d-829b-6c4e08b4c5e6?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp).
+- **Таймер сна.** Луна среди кнопок плеера: [Brink](https://mobbin.com/screens/54940658-7776-4430-9b01-e427c4017aa1?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), место справа от названия: [Insight Timer](https://mobbin.com/screens/9f4d6660-a448-4182-b56a-09be46facc81?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), «до конца части» и сколько это минут: [Insight Timer, таймер](https://mobbin.com/screens/3d07ca31-4aa3-4140-88a1-cc8b8b655186?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp).
+- **Сохранённые фразы.** Черта слева от цитаты: [Matter](https://mobbin.com/screens/01f20888-4bcf-41dc-ab36-6785fd0b91fb?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), своя вкладка рядом с остальными: [Headway](https://mobbin.com/screens/cb3f09aa-7a1a-42bb-88de-d3b61e109e81?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp).
+- **Где ещё встречалось слово.** Предложения целиком, слово в них отмечено: [Airbnb](https://mobbin.com/screens/4eaa2d35-db5c-4e89-93d9-f396075627f6?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), поиск по тексту записи в окне цвета книги: [Brink](https://mobbin.com/screens/85897856-0025-41a1-8ed1-87c5b8e8e6dc?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp).
+- **Вопросы.** Вопрос крупно, ответы рядами под большим пальцем: [Cleo AI](https://mobbin.com/screens/85697d81-320d-4547-8956-fd0882dd7455?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), счёт над вопросом: [Brainly](https://mobbin.com/screens/f35e90f4-021b-47de-b3b6-c03c21e76e98?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), объяснение сразу у ответов, лишние гаснут: [Canva](https://mobbin.com/screens/53cc0a75-4d72-4909-8690-5e8f537c90bb?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp), отмечены и ваш ответ, и верный: [Quizlet](https://mobbin.com/screens/4f303c97-3a12-49ee-83ab-97254c04e17b?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp).
+
 ## Где числа остались
 
 - **Ширины, на которых меняется раскладка**, в `@media`: 350, 427, 600 и 700 px по ширине, 640 и 700 по высоте. Переменные туда не подставляются.

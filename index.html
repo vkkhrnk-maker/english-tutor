@@ -72,7 +72,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#000000; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
   --ink:#FFFFFF; --ink-2:#A1A1A8; --ink-3:#98989F; --line:rgba(84,84,88,.6); --key:#FFFFFF; --on-key:#000000;
-  --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF7B74; --on-red:#1D0000;
+  --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF8A83; --on-red:#1D0000;
   --glass:rgba(40,40,44,.8); --glass-on:rgba(255,255,255,.14); --rim:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 1px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.4);
   --wb:#09090B; --pane:rgba(255,255,255,.09); --pb:#245AC8; --pe:#6A9DFF; --ph1:#A9C9FF; --ph2:#457DEA; --edge:rgba(255,255,255,.35); --cast:#000; --pc:#6098FF; --pd:#04094C; --ps:rgba(0,6,50,.6);
   --seg-on:#636366; --scrim:rgba(0,0,0,.46); --shadow:0 14px 44px rgba(0,0,0,.6); --shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)); color-scheme:dark;
@@ -82,7 +82,7 @@
 :root[data-theme="dark"],.on-song{
   --bg:#000000; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
   --ink:#FFFFFF; --ink-2:#A1A1A8; --ink-3:#98989F; --line:rgba(84,84,88,.6); --key:#FFFFFF; --on-key:#000000;
-  --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF7B74; --on-red:#1D0000;
+  --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF8A83; --on-red:#1D0000;
   --glass:rgba(40,40,44,.8); --glass-on:rgba(255,255,255,.14); --rim:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 1px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.4);
   --wb:#09090B; --pane:rgba(255,255,255,.09); --pb:#245AC8; --pe:#6A9DFF; --ph1:#A9C9FF; --ph2:#457DEA; --edge:rgba(255,255,255,.35); --cast:#000; --pc:#6098FF; --pd:#04094C; --ps:rgba(0,6,50,.6);
   --seg-on:#636366; --scrim:rgba(0,0,0,.46); --shadow:0 14px 44px rgba(0,0,0,.6); --shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)); color-scheme:dark;
@@ -402,7 +402,7 @@ button.row:active{opacity:.55}
 .then{margin-top:var(--gap-block)}
 /* строка рядом с крестиком: её первая строка стоит с ним на одной высоте */
 .mk-t.by-x,.lk-h.by-x{padding-right:calc(var(--h-tap) + var(--s2))}
-@media (min-width:600px){.sheet-wrap{align-items:center}.sheet{border-radius:var(--r-big)}}
+@media (min-width:600px){.sheet-wrap{align-items:center}.sheet{border-radius:var(--r-big)}.sheet-wrap.tall .sheet{height:min(calc(var(--w-win)*1.4),100%);background:var(--mat-full)}}
 /* пока открыто окно, огни за ним стоят: размывать подвижное дорого */
 body:has(#sheet,#look) .live i{animation-play-state:paused}
 .box{padding:var(--s4) var(--x-in) var(--x-in);border-radius:var(--r-cell);background:var(--cell)}
@@ -435,6 +435,9 @@ body:has(#sheet,#look) .live i{animation-play-state:paused}
 .opt .cv{color:var(--ink-3);margin:0 calc(-1*var(--s1)) 0 calc(-1*var(--s2))}
 .opt.dz,.opt.dz>svg:first-child{color:var(--red)}
 .opt[aria-pressed]>svg{color:var(--acc)}
+/* пока недоступно: строка тише и без стрелки, а причина читается как обычно */
+.opt:disabled{background:var(--cell);color:var(--ink-2)}
+.opt:disabled .cv{display:none}
 .tg{width:calc(2*var(--s8));height:var(--i-4);border-radius:var(--pill);background:var(--fill-2);position:relative;flex:none;transition:background var(--m-near)}
 .tg::after{content:"";position:absolute;top:var(--s0);left:var(--s0);width:var(--s10);height:var(--s6);border-radius:var(--pill);background:var(--white);box-shadow:var(--sh-s);transition:transform var(--m-move) var(--glide),width var(--m-tap)}
 [aria-checked="true"] .tg{background:var(--sw,var(--acc-g))}
@@ -879,6 +882,35 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .sr button{position:relative;display:flex;gap:var(--gap-item);align-items:center;width:100%;min-height:var(--h-ctl);padding:var(--s3) var(--x-in);transition:background var(--m-tap)}
 .sr button+button::before{content:"";position:absolute;top:0;left:var(--x-in);right:var(--x-in);height:var(--hair);background:var(--line)}
 .sr button:active{background:var(--fill-2)}
+/* вопросы по прослушанному: вопрос крупно, ответы под большим пальцем, верный загорается цветом своих слов */
+.sh-view>.qz-p{padding-top:0;transition:opacity var(--m-near)}
+.qz-p[hidden]{display:none}
+.qz-p .track{overflow:hidden;background:var(--fill-2)}
+.qz-p .track>i{display:block;height:100%;border-radius:inherit;background:var(--ink);transform:translateX(calc(var(--p) - 100%));transition:transform var(--m-move) var(--glide)}
+.qz-q{-webkit-user-select:text;user-select:text;margin:0 0 var(--gap-part);padding:0 var(--x-in);font-size:var(--f-t2);line-height:var(--l-title);letter-spacing:var(--ls-title);font-weight:700;text-wrap:balance}
+.qz-q.big{margin-bottom:var(--gap-near);font-size:var(--f-big)}
+.qz-q .wbars{height:var(--s6);margin:var(--s1) 0}
+.qz-q .wbars+.wbars{width:56%}
+.qz-a{display:grid;gap:var(--gap-near)}
+/* место для галочки занято сразу: после ответа строка не перестраивается */
+.qz-a>*{position:relative;display:flex;align-items:center;min-height:var(--h-row);padding:var(--s3) calc(var(--x-in) + var(--i-3) + var(--s2)) var(--s3) var(--x-in);border-radius:var(--r-cell);background:var(--cell);font-size:var(--f-body);line-height:var(--l-row);font-weight:500;text-align:left;transition:background var(--m-near),color var(--m-near),opacity var(--m-near),transform var(--m-tap)}
+.qz-a button>span{flex:1;min-width:0;text-wrap:pretty}
+.qz-a button:active{transform:scale(.985);background:var(--fill-2)}
+.qz-a svg{position:absolute;right:var(--x-in);top:calc(50% - var(--i-3)/2)}
+.qz-a>:nth-child(2) .wbars{width:66%}
+.qz-a>:nth-child(3) .wbars{width:78%}
+.qz-a button:disabled{transform:none;background:var(--cell);opacity:.62}
+.qz-a button.ok{opacity:1;background:var(--acc);color:var(--on-acc)}
+.qz-a button.no{opacity:1}
+.qz-a .no svg{color:var(--red)}
+.qz-w{margin-top:var(--gap-block)}
+.sh-view .qz-w p{margin-bottom:var(--gap-item)}
+.qz-w p b{color:var(--ink);font-weight:600}
+.sh-view .qz-s{margin:var(--gap-block) 0 0}
+.wh .qz-r{margin-top:var(--gap-pair);font-weight:600}
+.qz-n{padding:0 var(--x-in)}
+.qz-n b{display:block;font-size:var(--f-t2);line-height:var(--l-title);letter-spacing:var(--ls-title);text-wrap:balance}
+.sh-view .qz-n p{margin-top:var(--gap-near);padding:0;font-size:var(--f-body)}
 /* новые слова: слово, под ним перевод, справа закладка; касание открывает предложение из книги */
 .nw{display:grid;border-radius:var(--r-cell);overflow:hidden;background:var(--cell)}
 .nw:empty{display:none}
@@ -906,10 +938,10 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .nw .ex .lnk{min-height:var(--h-tap);padding:0 var(--x-in);font-size:var(--f-sub)}
 .acts.stick{position:sticky;bottom:calc(-1*var(--floor));z-index:2;margin:0 calc(-1*var(--x-side)) calc(-1*var(--floor));padding:var(--s7) var(--x-side) var(--floor)}
 /* a window over the whole screen with little in it: the buttons still stand at the bottom, under the thumb */
-.sheet-wrap.full .sh-view{flex:1}
-.sheet-wrap.full .sh-view>.acts:last-child{position:sticky;top:calc(100% - var(--h-ctl))}
-.sheet-wrap.full .sh-view>.acts.stick:last-child{top:calc(100% - var(--s7) - var(--h-ctl))}
-.sheet-wrap.full .acts.stick::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:var(--mat-full);-webkit-mask:linear-gradient(transparent,#000 var(--s7));mask:linear-gradient(transparent,#000 var(--s7))}
+.sheet-wrap:is(.full,.tall) .sh-view{flex:1}
+.sheet-wrap:is(.full,.tall) .sh-view>.acts:last-child{position:sticky;top:calc(100% - var(--h-ctl))}
+.sheet-wrap:is(.full,.tall) .sh-view>.acts.stick:last-child{top:calc(100% - var(--s7) - var(--h-ctl))}
+.sheet-wrap:is(.full,.tall) .acts.stick::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:var(--mat-full);-webkit-mask:linear-gradient(transparent,#000 var(--s7));mask:linear-gradient(transparent,#000 var(--s7))}
 .sr .en{flex:1;min-width:0;line-height:var(--l-row)}
 .sr [data-seg] .en{font-size:var(--f-sub)}
 .sr .n .ring{width:var(--s8)}
@@ -1297,7 +1329,7 @@ function swipeDown(el, scroller, move, done) {
 
 /* ---------- sheets: one window, nested screens change inside it ---------- */
 let sheetL = null, sheetBack = false;
-// o: { back: opens the parent screen, bare: no title row, clear: no scrim (live preview), onClose }
+// o: { back: opens the parent screen, bare: no title row, clear: no scrim (live preview), tall: one height whatever is in it, on the phone the whole screen, onClose }
 function openSheet(title, html, bind, o = {}) {
   let L = sheetL; const fresh = !L;
   if (fresh) {
@@ -1317,14 +1349,14 @@ function openSheet(title, html, bind, o = {}) {
   L.onClose?.('swap'); L.onClose = o.onClose || null;
   L.prev = o.back ? () => { sheetBack = true; o.back(); } : null;
   const wasFull = w.classList.contains('full');
-  w.className = 'sheet-wrap' + (o.clear ? ' clear' : '') + (o.tone ? ' tint' : readerOpen() && cur?.mode !== 'read' ? ' on-song' : ''); w.style.cssText = o.tone || cur ? toneCSS(o.tone || toneOf(cur)) : '';
+  w.className = 'sheet-wrap' + (o.clear ? ' clear' : '') + (o.tall ? ' tall' : '') + (o.tone ? ' tint' : readerOpen() && cur?.mode !== 'read' ? ' on-song' : ''); w.style.cssText = o.tone || cur ? toneCSS(o.tone || toneOf(cur)) : '';
   box.className = 'sheet' + (o.back ? ' nested' : '') + (o.bare ? ' bare' : '');
   box.innerHTML = `<div class="grab"></div><div class="sh-bar"><button class="ib sh-back" aria-label="Назад">${I.back}</button><h3 id="sh-t">${esc(title)}</h3><button class="ib sh-x" aria-label="Закрыть">${I.close}</button></div><div class="sh-view">${html}</div>`;
   box.querySelector('.sh-back').onclick = () => L.prev?.();
   box.querySelector('.sh-x').onclick = () => closeSheet();
   bind?.(box);
   const pad = getComputedStyle(w), room = w.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
-  w.classList.toggle('full', innerWidth < 600 && (box.offsetHeight > room * .74 || (wasFull && !!o.back)));
+  w.classList.toggle('full', innerWidth < 600 && (!!o.tall || box.offsetHeight > room * .74 || (wasFull && !!o.back)));
   if (fresh) {
     pushLayer(L);
     const wide = innerWidth >= 600;
@@ -1349,7 +1381,7 @@ function closeSheet(now) {
   anim(scrim, [{ opacity: scrim.style.opacity || 1 }, { opacity: 0 }], ms, 'linear', { fill: 'both' });
   setTimeout(() => L.w.remove(), calm.matches ? 20 : ms);
 }
-const optHTML = (a, icon, title, o = {}) => `<button class="opt${o.dz ? ' dz' : ''}" data-a="${a}">${icon ? I[icon] : ''}<span>${title}${o.sub ? `<small>${o.sub}</small>` : ''}</span>${o.val ? `<span class="v">${o.val}</span>` : ''}${o.dz || o.end ? '' : `<span class="cv">${I.chev}</span>`}</button>`;
+const optHTML = (a, icon, title, o = {}) => `<button class="opt${o.dz ? ' dz' : ''}" data-a="${a}"${o.off ? ' disabled' : ''}>${icon ? I[icon] : ''}<span>${title}${o.sub ? `<small>${o.sub}</small>` : ''}</span>${o.val ? `<span class="v">${o.val}</span>` : ''}${o.dz || o.end ? '' : `<span class="cv">${I.chev}</span>`}</button>`;
 const swHTML = (id, title, sub, on) => `<button class="opt" role="switch" aria-checked="${!!on}" id="${id}"><span>${title}<small>${sub}</small></span><i class="tg"></i></button>`;
 const setSw = (el, on) => el?.setAttribute('aria-checked', !!on);
 
@@ -2062,7 +2094,8 @@ audio.addEventListener('ended', () => {
   const go = !sleep?.end, more = cur.pos.part < cur.parts.length - 1; if (!go && more) sleepOver('end');   // the timer was set till the end of the part
   if (more) return loadPart(cur.pos.part + 1, 0, go, go);
   sleep = null; drawSleep();
-  toast(importing?.id === cur.id ? 'Следующая часть ещё скачивается' : `«${cur.title}» дослушана`, 5000);
+  if (importing?.id === cur.id) return toast('Следующая часть ещё скачивается', 5000);
+  toast(`«${cur.title}» дослушана`, 6000, aiKey() && quizSpan(cur) && { label: 'Вопросы', fn: () => quizSheet() });
 });
 function autoTranscribe() {
   if (!cur || trJob || lsGet('et-asr-auto') === '0' || lsGet('et-asr-ready') !== '1') return;
@@ -3267,14 +3300,15 @@ function levelSheet(back) {
   }, { back, clear: back === textSheet });
 }
 function moreSheet() {
-  const b = cur, me = () => moreSheet();
+  const b = cur, me = () => moreSheet(), ask = quizSpan(b);
   openSheet(b.title, `${partStats || trSpeed() ? `<p>${partStats ? `В этой части вы, скорее всего, знаете ${partStats.pct}% слов. Редких слов: ${partStats.rare}. ` : ''}${trSpeed()}</p>` : ''}
     ${tr ? `<div class="sub">Перед прослушиванием</div>${optHTML('words', 'mark', 'Новые слова', { val: tr.list ? freshWords().length || '' : '', end: true })}` : ''}
     <div class="sub">Тренировки</div>
     ${tr ? `${swHTML('m-loop', 'Фраза по кругу', 'то в обычном темпе, то медленно. Быстрее: удерживайте ↺ под текстом', !!loop)}
     ${swHTML('m-shadow', 'Тень', 'пауза после каждой фразы: повторите её вслух, а телефон покажет, какие слова он разобрал', shadow)}
     ${swHTML('m-blind', 'На слух без текста', 'слова скрыты, после каждого куска проверяете себя', blind)}
-    ${optHTML('dict', '', 'Диктант', { sub: 'слушаете фразу и записываете её' })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
+    ${optHTML('dict', '', 'Диктант', { sub: 'слушаете фразу и записываете её' })}
+    ${optHTML('quiz', '', 'Вопросы по содержанию', { sub: !ask ? 'появятся, когда прослушаете хотя бы пару минут' : aiKey() ? `три ответа на выбор, по ${spanText(b, ask)}` : 'три ответа на выбор. Составляет Gemini, ключ бесплатный', off: !ask })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
     <div class="sub">Книга</div>
     ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))}\u00a0МБ` : '', end: true }) : ''}${b.libId ? '' : optHTML('exact', 'book', 'Точный текст', { val: b.txt ? 'сверен с книгой' : '' })}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
     const on = (a, f) => { const x = el.querySelector(a); if (x) x.onclick = f; };
@@ -3282,7 +3316,7 @@ function moreSheet() {
     on('[data-a=words]', wordsSheet);
     on('#m-loop', () => { closeSheet(); loop ? loopOff() : loopOn(); });
     on('#m-shadow', () => { toggleShadow(); sync(); }); on('#m-blind', () => { toggleBlind(); sync(); });
-    on('[data-a=dict]', () => dictationSheet());
+    on('[data-a=dict]', () => dictationSheet()); on('[data-a=quiz]', () => aiKey() ? quizSheet(me) : keySheet(undefined, me));
     on('[data-a=snd]', () => { closeSheet(); b.libId ? wantSound(b) : pickSound(b); });
     on('[data-a=exact]', () => exactSheet(b, me));
     on('[data-a=tr]', () => { closeSheet(); pendingAttach = b; $('#f-files').click(); });
@@ -3668,6 +3702,133 @@ async function whereSheet(title, find, back) {
     }; bind();
   }, { back, onClose: () => clip.pause() });
 }
+/* ---------- short questions on what you have just heard ----------
+   The connected AI writes them by the text of the part, and only up to your place, so nothing is given away.
+   Each answer is shown where it was said: there it can be heard again or opened in the book */
+const QZ_FROM = 90, QZ_BACK = 3600;   // seconds: less is too little to ask about; of a very long file, the last hour
+const quizzes = new Map();            // key of a text → { to, asked, wait, list, k, log }: an unfinished one waits while the app is open
+// this part up to your place, or the whole of the one before it while you are only starting
+function quizSpan(b) {
+  const { part, t } = ownPlace(b), has = k => !!b.parts[k]?.tr;
+  if (t >= QZ_FROM) return has(part) ? { part, to: t } : null;
+  return part && has(part - 1) ? { part: part - 1, to: Infinity } : null;
+}
+const spanAll = (b, s) => s.to === Infinity || s.to > (b.parts[s.part].duration || Infinity) - 20;
+// "по части 3 до 11:24", "по части 2", "по книге"
+const spanText = (b, s) => `${b.parts.length > 1 ? `части\u00a0${s.part + 1}` : 'книге'}${spanAll(b, s) ? '' : ` до\u00a0${fmt(s.to)}`}`;
+// the text as numbered lines: whole sentences, a very long one in pieces. Without the headings and the words of the reader
+function quizLines(c, from, to) {
+  const out = []; let W = [], len = 0, kind = 0;
+  const put = () => { if (W.length) out.push({ s: W[0][1], e: W.at(-1)[2], t: joinWords(W.map(w => w[0])) }); W = []; len = 0; };
+  for (const w of (c?.s || []).flatMap(sg => sg[2])) {
+    const k = (w[3] || 0) & 7, prev = W.at(-1); if (k) kind = k;
+    if (k || prev && (sentenceEnds(prev[0], w[0]) || len > 110 && /[,;:—–]["”’')\]]*$/.test(prev[0]))) put();
+    if (kind !== HEAD && kind !== VOX && w[1] >= from && w[1] < to) { W.push(w); len += w[0].length + 1; }
+  }
+  put(); return out;
+}
+const QUIZ_SCHEMA = { type: 'object', properties: { questions: { type: 'array', items: { type: 'object', properties: { from: { type: 'integer' }, to: { type: 'integer' }, question: { type: 'string' }, right: { type: 'string' }, wrong: { type: 'array', items: { type: 'string' } }, why: { type: 'string' } }, required: ['from', 'to', 'question', 'right', 'wrong', 'why'], additionalProperties: false } } }, required: ['questions'], additionalProperties: false };
+const QUIZ_PROMPT = (n, lines, asked) => `You check how well a Russian-speaking learner of English follows an audiobook. The learner has just heard the text below, up to its last line. Every line starts with its number.
+
+Write ${n} questions about what happens in it, in the order of the text, spread evenly from its beginning to its end. Ask what an attentive listener would remember: who did what, why, how it turned out, what somebody wanted or felt. Do not ask about exact words, numbers, titles or the narrator, and do not ask two questions about the same thing.
+
+For every question:
+from, to: the numbers of the first and the last line where the answer is said, usually one and the same line, three lines at most
+question: in plain English that a B1 learner understands, up to 14 words; it must not give the answer away
+right: the right answer to this question in plain English, up to 9 words
+wrong: two wrong answers of the same length and style as the right one, believable for someone who did not listen closely, but clearly false by the text
+why: one short sentence in natural, correct Russian that explains the right answer
+
+Use only these lines. You may know this book: never mention or hint at anything that happens after the last line.${asked.length ? `\n\nThese were asked before, ask about other things:\n${asked.map(q => '- ' + q).join('\n')}` : ''}
+
+${lines.map((x, k) => `${k + 1} ${x.t}`).join('\n')}`;
+const shuffled = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+async function quizMake(b, span, Q) {
+  const p = b.parts[span.part], end = Math.min(span.to, p.duration || Infinity), from = end < Infinity && end > QZ_BACK * 1.2 ? end - QZ_BACK : 0;
+  const lines = quizLines(await getFile(p.tr).catch(() => null), from, span.to), words = lines.reduce((n, x) => n + x.t.split(' ').length, 0);
+  if (words < 80) throw { code: 'short' };
+  const late = new Promise((_, no) => setTimeout(() => no({ code: 'slow' }), 45000));
+  const r = await Promise.race([askJSON(QUIZ_PROMPT(words < 900 ? 3 : words < 2300 ? 4 : 5, lines, Q.asked), QUIZ_SCHEMA), late]);
+  const nice = s => String(s ?? '').trim().replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’').replace(/"([^"]*)"/g, '“$1”'), tidy = s => nice(s).replace(/([^.])\.$/, '$1'), same = x => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+  // the place of the answer: a line or two or three, as long as they stay readable
+  const said = (i, j) => { const a = lines[i]; if (!a) return null; let { e, t } = a; for (let k = i + 1; k <= Math.min(j, i + 2) && t.length + lines[k]?.t.length < 240; k++) { t += ' ' + lines[k].t; e = lines[k].e; } return { s: a.s, e, t }; };
+  const list = (r?.questions || []).flatMap(q => {
+    const right = tidy(q.right), wrong = [...new Set((q.wrong || []).map(tidy))].filter(x => x && same(x) !== same(right)).slice(0, 2), at = said(q.from - 1, q.to - 1);
+    return tidy(q.question) && right && wrong.length === 2 && at ? [{ q: nice(q.question), right, all: shuffled([right, ...wrong]), why: String(q.why || '').trim().replace(/"([^"]*)"/g, '«$1»'), at }] : [];
+  });
+  if (list.length < 2) throw { code: 'other' };
+  return list;
+}
+// why there are no questions and what helps: [title, text]. The second set is about the key: a third value says that only another key helps
+const QZ_NO = {
+  short: () => ['Здесь пока мало текста', 'Послушайте ещё немного: спрошу, когда будет о чём.'],
+  offline: () => ['Нет связи', `Вопросы составляет ${AI_NAMES[aiProvider()]}, для этого нужен интернет.`],
+  slow: () => ['Ответ не пришёл', 'Похоже, связь слабая. Попробуйте ещё раз.'],
+  rate_limited: () => ['Бесплатные запросы кончились', 'Чаще всего хватает минуты. Если это дневной предел, он обновится завтра.'],
+  refused: () => ['По этому тексту вопросов не будет', `${AI_NAMES[aiProvider()]} не стал его разбирать. С другой частью может получиться.`],
+  other: () => ['Вопросы не получились', `${AI_NAMES[aiProvider()]} ответил не так, как нужно. Попробуйте ещё раз.`],
+  region: () => ['Отсюда Gemini не отвечает', 'Google работает не во всех странах. Если включён VPN, выключите его и попробуйте ещё раз.'],
+}, QZ_KEY = {
+  fresh: () => ['Google пока не принимает ключ', 'Новый включается в течение минуты. Если не помогло, создайте другой и вставьте его вместо этого.'],
+  bad_key: () => [`${AI_NAMES[aiProvider()]} не узнаёт этот ключ`, 'Скопируйте его ещё раз, целиком, и вставьте заново.', true],
+  denied: () => ['Google закрыл доступ этому ключу', 'Создайте новый и вставьте его вместо старого.', true],
+  verify: e => ['Google просит подтвердить проект', `Это один QR-код, без номера телефона. ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Подтвердить проект</a>` : `Откройте Projects в ${STUDIO}.`}`],
+};
+function quizSheet(back) {
+  const b = cur, span = b && quizSpan(b); if (!span) return;
+  const p = b.parts[span.part], old = quizzes.get(p.tr), place = q => [partIn(b, span.part), fmt(q.at.s)].filter(Boolean).join(', ');
+  let Q = old && (old.wait || old.k < old.list?.length) && (span.to === old.to || span.to - old.to < 240) ? old : null;
+  audio.pause();
+  openSheet('Вопросы', `<div class="c-prog qz-p">${bar(0)}<span> </span></div><div class="qz" aria-live="polite"></div><div class="acts stick"></div>`, el => {
+    const view = el.querySelector('.sh-view'), prog = el.querySelector('.qz-p'), box = el.querySelector('.qz'), acts = el.querySelector('.acts');
+    const put = (html, btns, dx) => { box.innerHTML = html; acts.innerHTML = btns; view.scrollTop = 0; clip.pause(); if (dx) anim(box, [{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'none' }], MS.near); };
+    // how many are answered, which one is on, of how many. No questions yet: the line keeps its place
+    const step = (done, k, n) => { prog.hidden = done === null; prog.style.opacity = n ? 1 : 0; prog.firstElementChild.style.setProperty('--p', pct(n ? done / n : 0) + '%'); if (n) prog.lastElementChild.textContent = `${k + 1} из ${n}`; };
+    const quote = (qs, row) => `<div class="wh">${qs.map((q, k) => `<div><button data-go="${k}">${row(q)}<small>${place(q)}</small></button><button class="ib" data-say="${k}" aria-label="Послушать">${I.speaker}</button></div>`).join('')}</div>`;
+    const bindQuote = (root, qs) => {
+      root.querySelectorAll('[data-go]').forEach(x => x.onclick = () => { const { at: g } = qs[x.dataset.go]; closeSheet(); goPlace(b, span.part, g.s + .01, s => g.s >= s.s - .01 && g.s <= s.e + .01); });
+      root.querySelectorAll('[data-say]').forEach(x => x.onclick = () => { const { at: g } = qs[x.dataset.say]; playClip(p.mute ? null : p.key, g.s, g.e, x, g.t); });
+    };
+    const ask = async () => {
+      step(0, 0, 0); put(`<div class="qz-q"><i class="wbars"></i><i class="wbars"></i></div><div class="qz-a">${'<span><i class="wbars"></i></span>'.repeat(3)}</div><p class="qz-s">Составляю вопросы по ${spanText(b, span)}.</p>`, '');
+      Q ||= { to: span.to, asked: old?.asked || [], list: null, k: 0, log: [] }; const mine = Q; quizzes.set(p.tr, mine);
+      // the answer is kept with the set itself: it arrives even if the window has been closed meanwhile
+      mine.wait ||= quizMake(b, span, mine).then(l => { mine.list = l; mine.asked = [...mine.asked, ...l.map(q => q.q)].slice(-15); }).finally(() => { mine.wait = null; });
+      try { await mine.wait; } catch (e) { if (Q === mine) Q = null; if (box.isConnected) fail(e); return; }
+      if (box.isConnected) card();
+    };
+    const fail = e => {
+      const key = QZ_KEY[e?.code], t = (key || QZ_NO[e?.code] || QZ_NO.other)(e);
+      put(`<div class="qz-n"><b>${t[0]}</b><p>${t[1]}</p></div>`, t[2] ? '<button class="btn ghost" data-r>Ещё раз</button><button class="btn primary" data-k>Вставить ключ</button>' : `${key ? '<button class="btn ghost" data-k>Ключ</button>' : ''}${e?.code === 'short' ? '' : '<button class="btn primary" data-r>Ещё раз</button>'}`, 26);
+      acts.querySelector('[data-r]')?.addEventListener('click', ask); acts.querySelector('[data-k]')?.addEventListener('click', () => keySheet(undefined, () => quizSheet(back)));
+    };
+    const card = () => {
+      const { list, k } = Q, q = list[k]; step(k, k, list.length);
+      put(`<h4 class="qz-q" tabindex="-1">${esc(q.q)}</h4><div class="qz-a">${q.all.map((x, i) => `<button data-o="${i}"><span>${esc(x)}</span></button>`).join('')}</div><div class="qz-w"></div>`, '<button class="btn ghost" data-r>Не знаю</button>', 26); box.firstElementChild.focus({ preventScroll: true });
+      const pick = i => {
+        const all = [...box.querySelectorAll('[data-o]')], good = q.all.indexOf(q.right), w = box.querySelector('.qz-w'), ok = i === good; if (w.innerHTML) return;
+        Q.log.push(ok); Q.k++;
+        all.forEach((x, n) => { x.disabled = true; if (n === good || n === i) { x.className = n === good ? 'ok' : 'no'; x.setAttribute('aria-label', `${q.all[n]}. ${n === good ? 'Верный ответ' : 'Ваш ответ'}`); x.insertAdjacentHTML('beforeend', n === good ? I.tick : I.close); anim(x.lastElementChild, [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.16)', opacity: 1, offset: .6 }, { transform: 'none' }], MS.move, OUT, { delay: n === good && !ok ? MS.beat : 0 }); } });
+        w.innerHTML = `<p>${i < 0 ? '' : `<b>${ok ? 'Верно.' : 'Нет.'}</b> `}${esc(q.why)}</p>${quote([q], x => `<span class="en">${esc(x.at.t)}</span>`)}`; bindQuote(w, [q]);
+        acts.innerHTML = '<button class="btn primary" data-r>Дальше</button>'; acts.firstElementChild.onclick = () => Q.k < list.length ? card() : sum();
+        step(k + 1, k, list.length); acts.firstElementChild.focus({ preventScroll: true });
+        anim(w, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], MS.move, OUT, { delay: MS.beat }); anim(acts.firstElementChild, [{ opacity: 0 }, { opacity: 1 }], MS.near);
+        // the place in the book comes into view, but never at the cost of the marks on the answers
+        const top = x => x.getBoundingClientRect().top, low = Math.min(w.getBoundingClientRect().bottom - top(acts) - px('--s7'), top(all.find(x => x.className)) - top(view) - px('--s5'));
+        if (low > 0) view.scrollBy({ top: low, behavior: calm.matches ? 'auto' : 'smooth' });
+      };
+      box.querySelectorAll('[data-o]').forEach(x => x.onclick = () => pick(+x.dataset.o)); acts.firstElementChild.onclick = () => pick(-1);
+    };
+    const sum = () => {
+      const n = Q.list.length, miss = Q.list.filter((_, k) => !Q.log[k]), on = cur.mode !== 'read' && !finished(b); step(null);
+      put(`<h4 class="qz-q big" tabindex="-1">${miss.length ? `Верно ${n - miss.length} из ${n}` : 'Всё верно'}</h4><p>${!miss.length ? `${n} из ${n}. ${on ? 'Можно слушать дальше.' : ''}` : miss.length === n ? 'Эту часть стоит переслушать. Ответы были здесь:' : miss.length === 1 ? 'Это место стоит переслушать:' : 'Эти места стоит переслушать:'}</p>${miss.length ? quote(miss, q => `<span class="en">${esc(q.q)}</span><span class="en qz-r">${esc(q.right)}</span>`) : ''}`,
+        `<button class="btn ghost" data-m>Ещё вопросы</button><button class="btn primary" data-r>${on ? 'Слушать' : 'Готово'}</button>`, 26);
+      bindQuote(box, miss); acts.querySelector('[data-r]').onclick = () => { closeSheet(); if (on) play(); };
+      acts.querySelector('[data-m]').onclick = () => { Q = { to: span.to, asked: Q.asked, list: null, k: 0, log: [] }; ask(); };
+    };
+    Q?.list ? card() : ask();
+  }, { back, tall: true, onClose: () => clip.pause() });
+}
 /* ---------- explanations: AI (Claude / Gemini by your key) or the free dictionary ---------- */
 const WORD_SCHEMA = { type: 'object', properties: { expression: { type: 'string' }, lemma: { type: 'string' }, pos: { type: 'string' }, translation_ru: { type: 'string' }, meaning_en: { type: 'string' }, example: { type: 'string' }, note: { type: 'string' } }, required: ['expression', 'lemma', 'pos', 'translation_ru', 'meaning_en', 'example', 'note'], additionalProperties: false };
 const SENT_SCHEMA = { type: 'object', properties: { translation_ru: { type: 'string' }, note: { type: 'string' } }, required: ['translation_ru', 'note'], additionalProperties: false };
@@ -3715,8 +3876,10 @@ async function askJSON(prompt, schema) {
 }
 // the free plan counts requests for every model apart: when one has run out (or is gone), the next one answers. The light ones come first: they are quick and allow far more words a day
 const GEMINI = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-latest'], restTill = {};
+// the form of the answer in Google's words: types in capitals, and the order of the fields kept, or they come by the alphabet
+const gemForm = s => s.properties ? { type: 'OBJECT', properties: Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, gemForm(v)])), required: s.required, propertyOrdering: Object.keys(s.properties) } : s.items ? { type: 'ARRAY', items: gemForm(s.items) } : { type: (s.type || 'string').toUpperCase() };
 async function askGemini(prompt, schema, key) {
-  const body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: Object.fromEntries(Object.keys(schema.properties).map(k => [k, { type: 'STRING' }])), required: schema.required } } });
+  const body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: gemForm(schema) } });
   let err = null;
   for (const m of GEMINI) {
     if (restTill[key + m] > Date.now()) { err ||= { code: 'rate_limited' }; continue; }
@@ -3820,10 +3983,10 @@ const KEY_HELP = {
 function keySheet(pv = aiProvider(), back) {
   const isG = pv === 'gemini', store = isG ? KEY_GEMINI : KEY_CLAUDE, has = !!lsGet(store), dots = '••••••••';
   const done = () => { if (back) back(); else closeSheet(); if (look && lookUi) look.phrase ? lookupPhrase(look.i, look.iEnd) : lookupWord(look.i); };
-  openSheet('ИИ для разбора слов', `<p>С ИИ перевод учитывает смысл фразы, объясняет идиомы и фразовые глаголы. Без ключа работает бесплатный словарь.</p>
+  openSheet('ИИ для слов и вопросов', `<p>С ИИ перевод учитывает смысл фразы, объясняет идиомы и фразовые глаголы, а по прослушанному можно ответить на вопросы. Без ключа работает бесплатный словарь.</p>
     ${segHTML('pv', 'Сервис', [['gemini', 'Gemini, бесплатно'], ['claude', 'Claude']], pv)}
     ${isG ? `<ol class="steps" role="list"><li><span>Откройте ${STUDIO}</span></li><li>Скопируйте ключ. Если его ещё нет, нажмите «Create API key»</li><li>Вставьте его сюда</li></ol>`
-      : '<p class="then">Ключ создаётся на <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Оплата по факту с вашего аккаунта Anthropic, разбор слова моделью Haiku стоит доли копейки.</p>'}
+      : '<p class="then">Ключ создаётся на <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Оплата по факту с вашего аккаунта Anthropic, разбор слова моделью Haiku стоит доли копейки, вопросы по главе дороже.</p>'}
     <div class="field">${isG ? '' : '<label for="k-in">Ключ Claude</label>'}<input class="inp" id="k-in" aria-label="Ключ ${AI_NAMES[pv]}" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isG ? 'Ключ Gemini' : 'sk-ant-…'}" value="${has ? dots : ''}"></div>
     <div class="k-st" role="status"></div>
     <div class="acts">${has ? '<button class="btn ghost" data-a="del">Отключить</button>' : ''}<button class="btn primary" data-a="ok">${has ? 'Сохранить' : 'Подключить'}</button></div>

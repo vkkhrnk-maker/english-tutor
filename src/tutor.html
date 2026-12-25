@@ -1,16 +1,17 @@
 <title>English Tutor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Страница белая или чёрная, цвет приходит от обложки книги: им залиты карточка «Продолжить», экран «Слушать» и карточки слов (.tone).
+/* Цвет приходит от обложки книги: им залиты карточка книги на главной, экран «Слушать» и карточки слов (.tone), а сама главная чуть подкрашена по углам (.wash).
    Текст там поётся: сказанное горит, текущее слово наполняется, остальное ждёт в полутоне (.lyr, .song).
-   Бирюзовый (--acc) только для вашего: сохранённые слова, кольца и полоски прогресса, выбранный раздел.
+   Синий (--acc) только для вашего: сохранённые слова, кольца и полоски прогресса, выбранный раздел.
    Главные кнопки чёрные на белом и белые на чёрном (--key). Всё, что нажимают, — капсула или круг (--pill).
    Все цвета заданы в этих двух блоках: светлая тема и тёмная. */
 :root{
   --bg:#FFFFFF; --bg-2:#F2F2F7; --sheet:#F2F2F7; --cell:#FFFFFF; --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.22);
   --ink:#000000; --ink-2:#636366; --ink-3:#6E6E73; --line:rgba(60,60,67,.18); --key:#000000; --on-key:#FFFFFF;
-  --acc:#006C76; --acc-g:#00A3AD; --on-acc:#FFFFFF; --acc-soft:rgba(0,163,173,.16); --red:#C9000F; --on-red:#FFFFFF;
+  --acc:#1556D6; --acc-g:#1F66F0; --on-acc:#FFFFFF; --acc-soft:rgba(31,102,240,.13); --red:#C9000F; --on-red:#FFFFFF;
   --glass:rgba(255,255,255,.66); --glass-on:rgba(118,118,128,.16); --rim:inset 0 0 0 .5px rgba(255,255,255,.8),inset 0 1px 1px #fff,0 0 0 .5px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.12);
+  --wb:#F6F5F8; --pane:rgba(255,255,255,.62); --pb:#5B9BFF; --pe:#1A5FE6; --ph1:#BFD9FF; --ph2:#86B7FF; --edge:rgba(255,255,255,.75); --cast:rgba(20,16,60,.34);
   --seg-on:#FFFFFF; --scrim:rgba(0,0,0,.36); --shadow:0 14px 44px rgba(0,0,0,.2); --shade:transparent;
   --t1:#83899A; --t2:#42475A; --t3:#6F7690; --t4:#DFE3EE;
   --ui:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; --book:ui-serif,"New York","Literata",Georgia,"Times New Roman",serif;
@@ -22,15 +23,17 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#000000; --bg-2:#1C1C1E; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
   --ink:#FFFFFF; --ink-2:#A1A1A8; --ink-3:#98989F; --line:rgba(84,84,88,.6); --key:#FFFFFF; --on-key:#000000;
-  --acc:#4FCDD6; --acc-g:#3DBECA; --on-acc:#00262A; --acc-soft:rgba(79,205,214,.18); --red:#FF7B74; --on-red:#1D0000;
+  --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF7B74; --on-red:#1D0000;
   --glass:rgba(40,40,44,.8); --glass-on:rgba(255,255,255,.14); --rim:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 1px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.4);
+  --wb:#09090B; --pane:rgba(255,255,255,.09); --pb:#245AC8; --pe:#6A9DFF; --ph1:#A9C9FF; --ph2:#457DEA; --edge:rgba(255,255,255,.35); --cast:#000;
   --seg-on:#636366; --scrim:rgba(0,0,0,.6); --shadow:0 14px 44px rgba(0,0,0,.6); --shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)); color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#000000; --bg-2:#1C1C1E; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
   --ink:#FFFFFF; --ink-2:#A1A1A8; --ink-3:#98989F; --line:rgba(84,84,88,.6); --key:#FFFFFF; --on-key:#000000;
-  --acc:#4FCDD6; --acc-g:#3DBECA; --on-acc:#00262A; --acc-soft:rgba(79,205,214,.18); --red:#FF7B74; --on-red:#1D0000;
+  --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF7B74; --on-red:#1D0000;
   --glass:rgba(40,40,44,.8); --glass-on:rgba(255,255,255,.14); --rim:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 1px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.4);
+  --wb:#09090B; --pane:rgba(255,255,255,.09); --pb:#245AC8; --pe:#6A9DFF; --ph1:#A9C9FF; --ph2:#457DEA; --edge:rgba(255,255,255,.35); --cast:#000;
   --seg-on:#636366; --scrim:rgba(0,0,0,.6); --shadow:0 14px 44px rgba(0,0,0,.6); --shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)); color-scheme:dark;
 }
 /* на цвете книги всё белое, а своё — светлый оттенок этого цвета */
@@ -51,7 +54,7 @@ input,textarea{font:inherit;letter-spacing:inherit;color:inherit}
 svg{display:block;flex:none}
 h1,h2,h3,p{margin:0}
 time,output,.c-prog,.bars{font-variant-numeric:tabular-nums}
-::selection{background:rgba(0,163,173,.3)}
+::selection{background:rgba(31,102,240,.28)}
 :focus{outline:none}
 :focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
@@ -152,10 +155,28 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;ov
 #view{flex:1 0 auto;display:flex;flex-direction:column}
 main.fit{overflow:hidden;padding-bottom:calc(var(--foot) + 12px)}
 main.fit #view{flex:1 1 0;min-height:0}
-main::-webkit-scrollbar,.tx::-webkit-scrollbar,.sh-view::-webkit-scrollbar,.card::-webkit-scrollbar,.look::-webkit-scrollbar,.lane::-webkit-scrollbar{display:none}
+main::-webkit-scrollbar,.tx::-webkit-scrollbar,.sh-view::-webkit-scrollbar,.card::-webkit-scrollbar,.look::-webkit-scrollbar,.sf-l::-webkit-scrollbar{display:none}
 .pg{padding:4px max(20px,var(--sr)) 0 max(20px,var(--sl))}
 .col{width:100%;max-width:680px;margin:0 auto}
 .hero~.col{padding:0 20px}
+/* главная: большого заголовка нет, страница чуть подкрашена цветом книги и тает у краёв сама, без белой дымки */
+@property --wa{syntax:"<color>";inherits:false;initial-value:transparent}
+@property --wz{syntax:"<color>";inherits:false;initial-value:transparent}
+.wash{position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;background:radial-gradient(130% 60% at 0 0,var(--wa),transparent 71%),radial-gradient(120% 50% at 100% 100%,var(--wz),transparent 73%),var(--wb);transition:opacity .3s,--wa .7s var(--out),--wz .7s var(--out)}
+.at-books .wash{opacity:1}
+.at-books .lt{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.at-books .top-t,.at-books .top>.edge,.at-books .foot::before{display:none}
+.at-books main{--low:22px;padding-bottom:calc(var(--foot) + 21px);-webkit-mask-image:linear-gradient(transparent calc(var(--st) + 8px),#000 calc(var(--st) + 60px),#000 calc(100% - var(--foot) - var(--low)),transparent calc(100% - 34px));mask-image:linear-gradient(transparent calc(var(--st) + 8px),#000 calc(var(--st) + 60px),#000 calc(100% - var(--foot) - var(--low)),transparent calc(100% - 34px))}
+.at-books.has-mini main{--low:88px;padding-bottom:calc(var(--foot) + 90px)}
+.at-books #view{--gap:clamp(12px,calc(var(--vh,100dvh)*.12 - 68px),34px);padding-top:calc(var(--st) + 64px)}
+/* сегодняшнее кольцо и серия дней */
+.goal{display:flex;align-items:center;gap:9px;height:44px;margin-right:auto;padding:0 16px 0 11px;border-radius:var(--pill);font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;transition:transform .25s var(--out),opacity .2s}
+.goal:active{transform:scale(.96)}
+.goal.off{opacity:0;visibility:hidden}
+.goal .ring{width:22px}
+.goal .ring circle{stroke-width:5}
+.goal .ring svg:last-child{opacity:0;transform:scale(.4);transition:transform .34s var(--out),opacity .2s}
+.goal .ring.full svg:last-child{opacity:1;transform:none}
 
 /* ---------- нижняя панель: стеклянная капсула парит над страницей, над ней плеер ---------- */
 .foot{position:absolute;inset:auto 0 0;z-index:10;padding:0 max(16px,var(--sr)) max(12px,var(--sb) - 10px) max(16px,var(--sl));pointer-events:none}
@@ -187,49 +208,70 @@ main.fit+.foot::before{display:none}
 .mini-in .pp{width:27px}
 .mini-in .ib svg{width:28px;height:28px}
 
-/* ---------- полка ---------- */
-.hero{position:relative;width:100%;max-width:720px;margin:0 auto;padding:6px 16px 0}
-.glow{--g:.42;position:absolute;inset:36% 46px 16px;border-radius:60px;box-shadow:0 18px 60px 10px var(--t2);opacity:var(--g)}
+/* ---------- главная: карточка книги, которая сейчас в руках. Вместе с полкой занимает ровно экран, поэтому картинка на ней растёт и сжимается (--vh даёт fitShelf) ---------- */
+.hero{position:relative;width:100%;max-width:720px;margin:0 auto;padding:0 16px;--ch:clamp(300px,calc(var(--vh,100dvh) - var(--st) - 131px - var(--gap) - var(--bh) - var(--foot) - var(--nh,0px)),500px)}
+.glow{--g:.42;position:absolute;inset:36% 62px 16px;border-radius:60px;box-shadow:0 18px 60px 10px var(--t2);opacity:var(--g)}
 /* the book is in the hands: its place on the shelf stays empty until it is back, there are never two cards of one book */
-.away .hero::before{content:'';position:absolute;inset:6px 16px 0;border-radius:34px;background:var(--fill)}
+.away .hero::before{content:'';position:absolute;inset:0 16px;border-radius:34px;background:var(--fill)}
 .away .hero-in,.away .glow{opacity:0}
 .hero-in{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:0 20px 18px;border-radius:34px;transform:translateZ(0)}
-.hero-pic{display:block;flex:none;width:calc(100% + 40px);height:clamp(150px,min(58vw,31vh),300px);margin:0 -20px -14px;-webkit-mask-image:linear-gradient(#000 38%,transparent 98%);mask-image:linear-gradient(#000 38%,transparent 98%)}
+.hero:not(.demo) .hero-in{height:var(--ch)}
+.hero-pic{display:block;flex:1 1 0;width:calc(100% + 40px);min-height:96px;margin:0 -20px -14px;-webkit-mask-image:linear-gradient(#000 38%,transparent 98%);mask-image:linear-gradient(#000 38%,transparent 98%)}
 .hero-pic .cov{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:none}
 .hero-pic .cov::after{display:none}
 .hero-pic img{object-position:50% 0}
-.hero-pic:has(.ph){height:26px}
 .hero-pic .ph{display:none}
 .hero-q{position:relative;display:block;width:100%;font-weight:700;font-size:var(--hq,clamp(22px,6.3vw,27px));line-height:1.24;letter-spacing:-.022em}
-.hero-q.lyr{height:calc(1.24em*5.6);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 70%,transparent)}
-.hl{position:relative;display:block;padding-top:.24em}
+.hero-q.lyr{flex:none;height:calc(1.24em*4.5);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 71%,transparent 97%);mask-image:linear-gradient(transparent,#000 5%,#000 71%,transparent 97%)}
+.hl{position:relative;display:block;padding-top:.24em;transition:transform .5s var(--glide)}
 .hl .sg{display:block;margin-bottom:.62em}
 .hl .was{position:absolute;left:0;right:0;bottom:calc(100% - .24em)}
 .hero-q .w{white-space:nowrap}
 .hero-q.name{padding:6px 0 4px;font-size:clamp(30px,8.6vw,40px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
 .hero-q .wbars{margin:.5em 0 .62em}
-.hero-b{display:flex;align-items:center;gap:14px;margin-top:12px}
+.hero-b{display:flex;flex:none;align-items:center;gap:14px;margin-top:10px}
 .hero-t{flex:1;min-width:0;min-height:44px}
 .hero-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;font-weight:600;line-height:1.25}
 .hero-t small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:var(--ink-2)}
 /* без обложки слова начинаются у самого верха, там цвет глубже */
-.demo .live,.hero:has(.ph) .live{background:linear-gradient(color-mix(in srgb,var(--t1) 46%,var(--t2)),var(--t2))}
-.demo .live i,.hero:has(.ph) .live i{opacity:.34}
+.demo .live{background:linear-gradient(color-mix(in srgb,var(--t1) 46%,var(--t2)),var(--t2))}
+.demo .live i{opacity:.34}
 .demo .hero-in{padding-top:30px}
 .demo-c{margin-top:14px;font-size:17px;line-height:1.42;color:var(--ink-2);max-width:36ch}
 .demo .hero-q.lyr{height:auto;min-height:4.9em;-webkit-mask-image:none;mask-image:none}
 .demo .hl,.demo .sg{padding:0;margin:0}
-.sec{margin:32px 0 8px;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.022em}
-.goal{display:block;width:100%;margin-top:26px;padding:16px 18px;border-radius:var(--box);background:var(--bg-2);transition:transform .25s var(--out)}
-.goal:active{transform:scale(.98)}
-.goal-t{display:flex;align-items:baseline;justify-content:space-between;gap:2px 12px;flex-wrap:wrap}
-.goal-t b{font-weight:600}
-.goal-t>span{font-size:15px;color:var(--ink-2)}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px;justify-items:center}
-.wk>*{width:100%;display:grid;justify-items:center}
-.wk .ring{width:min(36px,100%)}
-.wk small{font-size:12px;font-weight:600;letter-spacing:0;color:inherit}
-.wk .now .ring:not(.full){color:var(--ink)}
+/* ---------- полка: книги стоят за толстой пластиной синего акрила на двух винтах. Обложки начинаются на одной линии с заголовком и с текстом карточки (36 px).
+   Ту часть обложки, что за акрилом, рисует paintCover(). Ширину --bw, высоту --bh и край пластины --by считает fitShelf() ---------- */
+.shelf{position:relative;width:100%;max-width:720px;margin:0 auto}
+.sf-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:var(--gap) 36px 0;line-height:22px}
+.sf-h h2{font-size:17px;font-weight:600;letter-spacing:-.014em}
+.sf-h span{flex:none;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sf{position:relative;isolation:isolate;height:calc(var(--bh) + 13px);margin:11px 8px 0}
+.sf-p,.sf-r{position:absolute;inset:var(--by) 0 0;border-radius:9px;pointer-events:none}
+.sf-p{background:var(--pb);box-shadow:0 1.5px 2px color-mix(in srgb,var(--cast) 48%,transparent),0 11px 18px -9px var(--cast)}
+.sf-r{box-shadow:inset 0 0 0 1px var(--pe),inset 0 2px 0 -.4px var(--ph1),inset 0 -2px 0 -.4px var(--ph2)}
+.sf-r::before,.sf-r::after{content:"";position:absolute;top:calc(50% - 5.5px);left:8.5px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.75) 0 6%,transparent 22%),conic-gradient(from 24deg,#f7f7f8,#a2a3a8 9%,#eceded 19%,#b2b3b8 29%,#fbfbfb 40%,#96979c 52%,#e9e9ea 63%,#a9aaaf 74%,#fff 86%,#c0c1c5 93%,#f7f7f8);box-shadow:0 0 0 .5px rgba(12,30,80,.4),inset 0 0 0 .8px rgba(255,255,255,.55),0 2px 3px rgba(6,24,90,.5)}
+.sf-r::after{left:auto;right:8.5px;transform:rotate(70deg)}
+.sf-l{position:absolute;inset:-18px 0 0;display:flex;gap:var(--bs);padding:18px 28px 0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 28px;scrollbar-width:none;border-radius:0 0 9px 9px}
+/* книги едут между винтами, а не под ними */
+.sf-l.more{-webkit-mask-image:linear-gradient(90deg,transparent 20px,#000 28px,#000 calc(100% - 42px),transparent calc(100% - 21px));mask-image:linear-gradient(90deg,transparent 20px,#000 28px,#000 calc(100% - 42px),transparent calc(100% - 21px))}
+.sf-l.more::after{content:"";flex:0 0 calc(28px - var(--bs))}
+.bk{position:relative;flex:none;width:var(--bw);height:var(--bh);border-radius:3px;scroll-snap-align:start;transition:transform .34s var(--out)}
+.bk:active,.bk.up{transform:translateY(-7px)}
+.bk i{position:absolute;inset:0 0 auto;height:var(--by);border-radius:3px 3px 0 0;background:linear-gradient(color-mix(in srgb,var(--t1) 55%,var(--t2)),var(--t2)) 0 0/100% var(--bh);box-shadow:2.4px -.6px 5px var(--cast),.7px -.7px 0 var(--edge);clip-path:inset(-9px -9px 0)}
+.bk canvas{position:absolute;left:-6px;top:0;width:calc(var(--bw) + 12px);height:calc(var(--bh) + 6px)}
+.bk b{position:absolute;inset:8px 7px auto 9px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(11px,calc(var(--bw)*.138),13px);font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#fff;overflow-wrap:break-word;hyphens:auto}
+/* значок в нижнем правом углу обложки: до правого и нижнего края поровну, и при этом он на одной линии с винтами */
+.bk-m{--in:calc((var(--bh) - var(--by) - 13px)/2 - 11px);position:absolute;right:var(--in);bottom:var(--in);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#0A2A7A;box-shadow:0 1px 3px rgba(0,10,60,.28)}
+.bk-m .ring{width:16px;--fill-2:rgba(10,42,122,.2);--acc-g:#1F66F0}
+.bk-m .ring circle{stroke-width:6}
+/* книгу берут с полки: карточки меняются местами поверх неё */
+.swap .hero{z-index:1}
+.swap .hero-in{transform-origin:0 0}
+.hero-pl{position:absolute;left:0;top:0}
+span.hero-pl{width:100%}
+.hero-pl i{height:var(--bh)}
+.hero-pl img{display:block;width:100%}
 .row{display:flex;align-items:center;gap:14px;width:100%;transition:opacity .15s}
 button.row:active{opacity:.55}
 .row .cov{width:58px;border-radius:12px}
@@ -240,17 +282,8 @@ button.row:active{opacity:.55}
 .row .track{margin-top:9px;max-width:220px}
 .cov.add{display:grid;place-items:center;background:var(--fill);color:var(--ink)}
 .cov.add::after{display:none}
-.lane{display:flex;gap:14px;margin:0 -20px;padding:4px 20px 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;scrollbar-width:none}
-.bk{position:relative;flex:0 0 clamp(148px,42vw,176px);scroll-snap-align:start}
-.bk-o{display:block;width:100%;transition:transform .25s var(--out),opacity .15s}
-.bk-o:active{transform:scale(.97);opacity:.8}
-.bk .cov{width:100%;border-radius:18px}
-.bk b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:9px;font-size:15px;font-weight:600;line-height:1.26}
-.bk small{display:block;margin-top:2px;font-size:14px;color:var(--ink-2)}
-.get{position:absolute;right:8px;top:calc(clamp(148px,42vw,176px) - 48px);width:40px;height:40px;color:#000;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:50%;display:grid;place-items:center;--fill-2:rgba(0,0,0,.14);--acc-g:#00808B}
-.get::after{content:"";position:absolute;inset:-4px}
-.warn{margin-top:24px;padding:14px 18px;border-radius:var(--box);background:var(--bg-2);font-size:15px;line-height:1.42}
-.col>.warn:first-child{margin-top:20px}
+.warn{margin-top:16px;padding:14px 18px;border-radius:var(--box);background:var(--pane);font-size:15px;line-height:1.42}
+.shelf~.col{margin-top:18px}
 .warn-b{display:flex;gap:22px;margin:2px 0 -10px}
 .lnk.dim{color:var(--ink-2)}
 
@@ -352,7 +385,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .toast{position:fixed;left:0;right:0;top:calc(var(--st) + 6px);z-index:80;display:flex;justify-content:center;padding:0 12px;pointer-events:none;visibility:hidden;transform:translateY(-130%);opacity:0;transition:transform .36s var(--glide),opacity .2s,visibility 0s .36s}
 .toast.show{visibility:visible;transform:none;opacity:1;transition:transform .42s var(--glide),opacity .15s,visibility 0s}
 .ts{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;max-width:440px;min-height:52px;padding:10px 22px;border-radius:26px;background:rgba(40,40,43,.96);color:#fff;box-shadow:var(--shadow);font-size:15px;font-weight:500;line-height:1.35}
-.ts button{flex:none;min-height:44px;margin:-8px -10px -8px 4px;padding:0 12px;color:#5FE1EA;font-weight:600}
+.ts button{flex:none;min-height:44px;margin:-8px -10px -8px 4px;padding:0 12px;color:#8DBBFF;font-weight:600}
 .drop-ov{position:fixed;inset:10px;z-index:70;border-radius:36px;background:var(--key);color:var(--on-key);display:none;place-items:center;text-align:center;font-size:26px;font-weight:700}
 .dropping .drop-ov{display:grid}
 
@@ -741,9 +774,9 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .fly-o{border-radius:50%}
 .reader.closing{pointer-events:none}
 
-@media (min-width:700px){.hero-in{display:grid;grid-template-columns:minmax(0,280px) 1fr;column-gap:28px;align-content:center;padding:0 26px 22px 0}.hero-pic{grid-row:1/4;width:100%;height:100%;min-height:320px;margin:0 0 -22px;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}.hero-q{margin-top:26px}.demo .hero-in{display:flex;padding:30px 26px 22px}.demo .hero-q{margin-top:0}}
+@media (min-width:700px){.hero-in{display:grid;grid-template:1fr auto auto 1fr/minmax(0,280px) 1fr;column-gap:28px;padding:0 26px 0 0}.hero-pic{grid-row:1/5;width:100%;min-height:0;margin:0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}.hero-q{grid-row:2}.hero-b{grid-row:3}.demo .hero-in{display:flex;padding:30px 26px 22px}}
 @media (max-width:340px){.lt{font-size:30px}.rd-bar{gap:4px}.rd-bar .seg button{font-size:13.5px;padding:0 4px}.ctl .ib{width:46px}.ctl #r-again{height:46px}.dr-b .btn{flex:1 1 auto;padding:0 8px}.dr-b .btn.sm{flex:0 0 44px;padding:0}.c-acts:has([data-r]){gap:5px}.c-acts [data-r]{font-size:13px;letter-spacing:-.03em}.c-acts .btn small{font-size:12px}}
-@media (max-height:640px){.hero-pic{height:120px}.hero-q.lyr{height:calc(1.24em*4.6)}.c-prog{padding:9px 4px}.c-acts{padding:16px 0 0}.card{padding:18px 18px 16px}.ctl{margin-top:-2px}.ctl .play{width:62px;height:62px}.dk-t{min-height:48px}.dk-t .cov{width:38px}}
+@media (max-height:640px){.c-prog{padding:9px 4px}.c-acts{padding:16px 0 0}.card{padding:18px 18px 16px}.ctl{margin-top:-2px}.ctl .play{width:62px;height:62px}.dk-t{min-height:48px}.dk-t .cov{width:38px}}
 @media (display-mode:standalone){:root:not([data-theme="dark"]) body::before{display:block}}
 @media (display-mode:standalone) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{display:none!important}}
 @media (prefers-reduced-transparency:reduce){:root{--glass:var(--sheet)!important}}
@@ -752,8 +785,9 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 
 <header class="top" id="top">
   <i class="edge"></i><button class="top-t" id="top-t" tabindex="-1" aria-hidden="true">Книги</button>
-  <div class="caps glass"><button class="ib" id="set-btn" aria-label="Настройки"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="add-btn" aria-label="Добавить книгу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <button class="goal glass off" id="goal"><span id="g-s"></span></button><div class="caps glass"><button class="ib" id="set-btn" aria-label="Настройки"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="add-btn" aria-label="Добавить книгу"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 </header>
+<i class="wash" id="wash" aria-hidden="true"></i>
 <main id="main"><h1 class="lt" id="page-t">Книги</h1><div id="view"></div></main>
 <div class="foot" id="foot">
   <div class="mini" id="mini"><div></div></div>
@@ -873,8 +907,9 @@ const pct = p => (clamp(p || 0, 0, 1) * 100).toFixed(1);
 const bar = p => `<i class="track" style="--p:${pct(p)}%" aria-hidden="true"><i></i></i>`;
 // a circle of this radius is exactly 100 long, so the dash is the per cent
 const ring = (p, inner = '') => `<span class="ring${p >= 1 ? ' full' : ''}" style="--p:${pct(p)}" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9155"/><circle cx="18" cy="18" r="15.9155"/></svg>${inner}</span>`;
+const coverUrl = b => { if (!coverUrls.has(b.id)) coverUrls.set(b.id, URL.createObjectURL(b.cover)); return coverUrls.get(b.id); };
 function coverHTML(b) {
-  if (b.cover) { if (!coverUrls.has(b.id)) coverUrls.set(b.id, URL.createObjectURL(b.cover)); return `<img src="${coverUrls.get(b.id)}" alt="">`; }
+  if (b.cover) return `<img src="${coverUrl(b)}" alt="">`;
   return `<span class="ph" ${toneAttr(b)}>${esc((String(b.title).match(/[\p{L}\d]/u) || ['•'])[0].toUpperCase())}</span>`;
 }
 
@@ -891,6 +926,7 @@ function toLab(r, g, b) {
   const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
   return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
 }
+const hexLab = x => toLab(...[1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)));
 function oklch(L, C, h) {
   for (;; C -= .008) {   // less vivid until the screen can show it
     const v = fromLab(L, C * Math.cos(h * Math.PI / 180), C * Math.sin(h * Math.PI / 180));
@@ -900,7 +936,7 @@ function oklch(L, C, h) {
 // where a colour goes in the depth and which one plays along: red to crimson and rose, green to fir and lime, turquoise to blue, never to a swamp
 const turn = h => (h = (h % 360 + 360) % 360) > 345 || h < 45 ? [-14, -26] : h < 110 ? [-28, -34] : h < 175 ? [8, Math.max(-36, 128 - h)] : h < 230 ? [36, 46] : h < 300 ? [14, 34] : [-14, 34];
 const toneFrom = (h, h2 = h + turn(h)[1], c = .16) => [oklch(.64, c * .95, h), oklch(.44, c * 1.05, h + turn(h)[0]), oklch(.64, c, h2), oklch(.9, Math.min(.085, c * .55), h)];
-const GREY = ['#83899A', '#42475A', '#6F7690', '#DFE3EE'], HUES = [268, 22, 318, 155, 245, 352, 48];
+const GREY = ['#83899A', '#42475A', '#6F7690', '#DFE3EE'], HUES = [268, 22, 318, 288, 245, 352, 48];
 const plainTone = s => toneFrom(HUES[[...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length]);   // no cover: the same title always gets the same colour
 async function coverPixels(blob, n) {
   const img = new Image(), url = URL.createObjectURL(blob);
@@ -932,13 +968,13 @@ async function coverTone(blob) {
    Hardly any colour is left there. The cover itself, blurred beyond recognition and darkened, drifts behind the text while the voice sounds */
 const quiet = t => t.map((c, k) => {
   if (k > 2) return c;
-  const [, a, b] = toLab(...[1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)));
+  const [, a, b] = hexLab(c);
   return oklch([.45, .28, .42][k], Math.min(.05, Math.hypot(a, b) * .36), Math.atan2(b, a) * 180 / Math.PI);
 });
 const HAZE = 48, hazes = new Map();
 // a book without a cover: a few soft spots of its own colours stand in for the picture
 const spots = (t, n) => {
-  const [a, b, c, d] = t.map(x => toLab(...[1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)))), near = (x, y, cx, cy, r) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (r * r));
+  const [a, b, c, d] = t.map(hexLab), near = (x, y, cx, cy, r) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (r * r));
   return Array.from({ length: n * n }, (_, i) => { const x = i % n / n, y = (i / n | 0) / n, w = [near(x, y, .2, .15, .42), near(x, y, .75, .8, .45), near(x, y, .85, .25, .34), .5 * near(x, y, .2, .75, .26)], s = w[0] + w[1] + w[2] + w[3]; return [1, .6, .6].map((q, j) => q * (a[j] * w[0] + b[j] * w[1] + c[j] * w[2] + d[j] * w[3]) / s); });
 };
 // two pictures: the calm one always lies there, the livelier one, a round patch melting at the edge, comes up with the voice
@@ -963,7 +999,7 @@ async function haze(b) {
 const toneCSS = t => t.map((c, k) => `--t${k + 1}:${c}`).join(';'), toning = new Set();
 function toneOf(b) {
   if (b.tone) return b.tone; if (!b.cover) return plainTone(b.title);
-  if (!toning.has(b.id)) { toning.add(b.id); coverTone(b.cover).then(t => { b.tone = t; putBook(b); $$(`[data-tone="${b.id}"]`).forEach(el => t.forEach((c, k) => el.style.setProperty(`--t${k + 1}`, c))); if (cur === b && readerOpen()) paintTone(); }); }
+  if (!toning.has(b.id)) { toning.add(b.id); coverTone(b.cover).then(t => { b.tone = t; putBook(b); $$(`[data-tone="${b.id}"]`).forEach(el => t.forEach((c, k) => el.style.setProperty(`--t${k + 1}`, c))); if (cur === b && readerOpen()) paintTone(); if (heroShown === b) paintWash(t); }); }
   return GREY;
 }
 const dropCover = b => { if (coverUrls.has(b.id)) { URL.revokeObjectURL(coverUrls.get(b.id)); coverUrls.delete(b.id); } toning.delete(b.id); hazes.delete(b.id); };
@@ -991,7 +1027,8 @@ const segHTML = (attr, label, items, val, cls = '') => `<div class="seg ${cls}" 
 function segPick(btn) { const all = [...btn.parentElement.children]; btn.parentElement.style.setProperty('--i', all.indexOf(btn)); all.forEach(x => x.setAttribute('aria-pressed', x === btn)); }
 
 /* ---------- theme ---------- */
-const getTheme = () => lsGet('et-theme') || 'auto';
+const getTheme = () => lsGet('et-theme') || 'auto', night = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => getTheme() === 'dark' || getTheme() === 'auto' && night.matches;
 function setTheme(th) {
   lsSet('et-theme', th);
   if (th === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th);
@@ -1000,7 +1037,10 @@ setTheme(getTheme());
 new MutationObserver(() => { if (getTheme() === 'auto' && document.documentElement.hasAttribute('data-theme')) document.documentElement.removeAttribute('data-theme'); })
   .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 const themeSeg = () => segHTML('th', 'Тема', [['light', 'Светлая'], ['dark', 'Тёмная'], ['auto', 'Авто']], getTheme());
-const bindTheme = el => el.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { setTheme(b.dataset.th); segPick(b); });
+// the plate and the tint of the page are painted for one theme: they follow when it changes
+const themeTurned = () => { paintWash(); if (curTab === 'books') paintShelf(); };
+night.addEventListener?.('change', themeTurned);
+const bindTheme = el => el.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { setTheme(b.dataset.th); segPick(b); themeTurned(); });
 
 /* ---------- layers: what Back and Escape close, topmost first ----------
    While anything is open the history holds one spare entry, so the system Back gesture closes the layer instead of the app. */
@@ -1250,21 +1290,20 @@ function commonPrefix(names) {
 
 const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const mbs = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0).replace('.', ',');
-// what is being added right now: { id, title, got, total, at: 'lib' | 'own' | 'more', libId }. The row of that book on the shelf shows it
+// what is being added right now: { id, title, got, total, at: 'lib' | 'own' | 'more', libId }. A ring on that book and the line over the shelf show it
 let importing = null, impRaf = 0;
 const impText = () => `${mbs(importing.got)} из ${mbs(importing.total)}\u00a0МБ`;
 const impP = () => importing.got / (importing.total || 1);
-const impHTML = () => `<b>${esc(importing.title)}</b><small>${impText()}. Не закрывайте приложение</small>${bar(impP())}`;
 function drawImport() {
   impRaf ||= requestAnimationFrame(() => {
     impRaf = 0; if (!importing) return;
-    const row = $('#imp'), more = $('#imp-more');
-    if (row) { row.querySelector('.track, .ring').style.setProperty('--p', pct(impP())); row.querySelector('b').textContent = importing.title; row.querySelector('small').textContent = impText() + (importing.at === 'own' ? '. Не закрывайте приложение' : ''); }
+    const mark = $('#imp'), line = $('#imp-t'), more = $('#imp-more');
+    if (mark) mark.firstElementChild.style.setProperty('--p', pct(impP())); if (line && importing.at !== 'more') line.textContent = impText();
     if (more) more.textContent = `Докачиваю: ${impText()}`;
     const here = $('#dl-more'); if (here) { here.textContent = impText(); here.closest('.dr-in').querySelector('.track').style.setProperty('--p', pct(impP())  + '%'); }
   });
 }
-const startImport = o => { importing = { got: 0, ...o }; if (curTab === 'books') render(); };
+const startImport = o => { importing = { got: 0, ...o }; if (curTab === 'books' && !opening) render(); };
 async function importFiles(files, folderName) {
   if (importing) { toast('Подождите, добавляю предыдущую книгу'); return; }
   const copy = files.find(f => /\.zip$/i.test(f.name)); if (copy) return openCopy(copy);
@@ -1313,13 +1352,15 @@ async function importFiles(files, folderName) {
 
 /* ---------- library: public-domain LibriVox books ----------
    Transcripts ship with the app, audio comes straight from archive.org */
-let catalog = [];
+let catalog = [], catalogOver = false;   // over: the list has come, or it never will
 async function loadCatalog() {
   try { catalog = (await (await fetch('library/library.json')).json()).books || []; } catch { catalog = []; }
-  // the library covers used to be black and white: books added then get the colour ones, your own covers stay
+  catalogOver = true;
+  // the library covers have been redrawn, some more than once: books added before get the new ones, your own covers stay
   for (const b of books) {
-    const c = libOf(b); if (!c?.tone || !b.cover || b.cover.size !== c.was) continue;
-    try { b.cover = await fetchBlob(c.cover); b.tone = c.tone; dropCover(b); await putBook(b); } catch {}
+    const c = libOf(b); if (!c) continue; let fresh = b.x !== c.x; b.x = c.x;
+    if (c.tone && b.cover && [].concat(c.was).includes(b.cover.size)) try { b.cover = await fetchBlob(c.cover); b.tone = c.tone; dropCover(b); fresh = true; } catch {}
+    if (fresh) await putBook(b).catch(() => {});
   }
   freshTexts();
 }
@@ -1356,7 +1397,7 @@ async function addFromLibrary(c, open) {
   const have = books.find(b => b.libId === c.id);
   if (have) return openBook(have);
   if (importing) { toast('Подождите, скачивается другая книга'); return; }
-  const book = { id: newId('b'), libId: c.id, title: c.title, author: c.author, reader: c.reader, cover: null, tone: c.tone, parts: [], pos: { part: 0, t: 0 }, speed: 1, added: Date.now(), last: 0, importing: true };
+  const book = { id: newId('b'), libId: c.id, title: c.title, author: c.author, reader: c.reader, cover: null, x: c.x, tone: c.tone, parts: [], pos: { part: 0, t: 0 }, speed: 1, added: Date.now(), last: 0, importing: true };
   startImport({ id: book.id, libId: c.id, title: c.title, at: 'lib', total: libSize(c.parts) });
   const keep = async () => { await putBook(book); if (!books.includes(book)) books.push(book); };
   let err = null;
@@ -1442,12 +1483,13 @@ function render() {
   $('#page-t').textContent = $('#top-t').textContent = { books: 'Книги', vocab: 'Словарь', cards: 'Карточки' }[curTab];
   $('#add-btn').classList.toggle('off', curTab === 'cards'); $('#main').classList.toggle('fit', curTab === 'cards');
   $('#add-btn').setAttribute('aria-label', curTab === 'vocab' ? 'Добавить слово' : 'Добавить книгу');
-  counters(); clearTimeout(demoT); heroIO?.disconnect(); heroSeen = true;
+  document.body.classList.toggle('at-books', curTab === 'books'); swap?.end(); drawGoal(); counters(); clearTimeout(demoT); heroIO?.disconnect(); heroSeen = true;
   if (curTab === 'vocab') renderVocab(); else if (curTab === 'cards') renderCards(); else renderBooks();
-  renderMini();
+  renderMini(); barTint();
 }
 
-/* ---------- shelf: the sentence where you stopped, then the goal, books and the library ---------- */
+/* ---------- shelf ----------
+   The book in hand is a large card with the sentence where you stopped. The others stand in a row behind a plate of blue acrylic: a tap takes one into the hands */
 const bookTotal = b => b.parts.reduce((s, p) => s + (p.duration || 0), 0);
 const bookDone = b => b.parts.slice(0, b.pos.part).reduce((s, p) => s + (p.duration || 0), 0) + (b.pos.t || 0);
 const bookPart = b => bookTotal(b) ? clamp(bookDone(b) / bookTotal(b), 0, 1) : 0;
@@ -1457,25 +1499,23 @@ const started = b => b.pos.part > 0 || (b.pos.t || 0) > 20;   // the first secon
 const authorOf = b => String(b.author || '').split(' · ')[0];
 const recent = (a, b) => (b.last || b.added) - (a.last || a.added);
 const onShelf = () => books.filter(b => !(importing && importing.at !== 'more' && importing.id === b.id)).sort(recent);
-const heroBook = () => cur && !audio.paused ? cur : onShelf()[0];
+const heroBook = () => { const a = onShelf(); return cur && !audio.paused ? cur : a.find(b => b.last) || a[0]; };   // a book that has just come waits on the shelf until you take it
 function finishWhen(left) {
   const goal = goalMin() * 60, rest = Math.max(0, goal - todaySec()), n = left <= rest ? 0 : Math.ceil((left - rest) / goal);
   if (n < 2) return n ? 'завтра' : 'сегодня';
   const d = new Date(); d.setDate(d.getDate() + n);
   return 'к ' + d.toLocaleDateString('ru', { day: 'numeric', month: 'long', ...(n > 300 ? { year: 'numeric' } : {}) });
 }
-function heroNote(b) {
-  if (importing?.id === b.id) return `<small id="imp-more">Докачиваю: ${impText()}</small>`;
-  if (finished(b)) return '<small>дослушана</small>';
-  const left = human(bookLeft(b));
-  return `<small>${bookTotal(b) ? `${left}, дослушаете ${finishWhen(bookLeft(b))}` : 'длительность пока неизвестна'}</small>`;
+// how much is left, or what the book still lacks
+function bookNote(b, now) {
+  const n = b.parts.length, c = libOf(b), bare = b.parts.filter(p => !p.tr).length, dumb = b.parts.filter(p => p.mute).length, left = human(bookLeft(b));
+  if (dumb) return dumb === n ? 'звук не скачан' : `без звука ${dumb} из ${n} частей`;
+  if (c && n < c.parts.length) return `скачано ${n} из ${c.parts.length} частей`;
+  if (finished(b)) return 'дослушана'; if (!bookTotal(b)) return 'длительность пока неизвестна';
+  if (bare) return `${left}, ${bare === n ? 'пока без текста' : `без текста ${bare} из ${n} частей`}`;
+  return now ? `${left}, дослушаете ${finishWhen(bookLeft(b))}` : (started(b) ? 'осталось ' : '') + left;
 }
-function rowNote(b) {
-  const n = b.parts.length, c = libOf(b), bare = b.parts.filter(p => !p.tr).length, dumb = b.parts.filter(p => p.mute).length;
-  if (importing?.id === b.id) return `<small id="imp-more">Докачиваю: ${impText()}</small>`;
-  const a = finished(b) ? 'дослушана' : (started(b) ? 'осталось ' : '') + human(bookLeft(b));
-  return `<small>${a}${dumb ? dumb === n ? ', звук не скачан' : `, без звука ${dumb} из ${n} частей` : c && n < c.parts.length ? `, скачано ${n} из ${c.parts.length} частей` : bare === n ? ', пока без текста' : bare ? `, без текста ${bare} из ${n} частей` : ''}</small>`;
-}
+const heroNote = b => importing?.id === b.id ? `<small id="imp-more">Докачиваю: ${impText()}</small>` : `<small>${bookNote(b, true)}</small>`;
 let heroSeen = true, heroShown = null, heroC = null, demoT = 0;
 const heroIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { heroSeen = es[es.length - 1].isIntersecting; renderMini(); }, { root: $('#main'), rootMargin: '-56px 0px -84px' }) : null;
 function heroHTML(b) {
@@ -1491,13 +1531,15 @@ function syncHero(jump) {
   const q = $('#hero-q'); if (!q || !tr) return;
   const now = activeW < 0 ? findWord(at()) : activeW, i = Math.max(0, now), w = tr.words[i], si = w?.seg ?? 0;   // the text can be here before the sound has said where it stands
   if (heroC?.tr !== tr || heroC.si !== si || !heroC.on.isConnected) {
-    const turn = heroC?.tr === tr && si === heroC.si + 1 && heroC.on.isConnected;
+    const turn = heroC?.tr === tr && si === heroC.si + 1 && heroC.on.isConnected, up = heroC?.up || 0;
     q.innerHTML = `<span class="hl">${lineHTML(si - 1, ' was')}${lineHTML(si, ' on')}${lineHTML(si + 1, '')}</span>`;
     const hl = q.firstChild, on = hl.querySelector('.on'); if (!on) return;
-    heroC = { tr, si, on, els: [...on.children] };
-    if (turn && !jump) anim(hl, [{ transform: `translateY(${on.offsetTop - hl.firstChild.offsetTop}px)` }, { transform: 'none' }], 620, GLIDE);
+    heroC = { tr, si, on, hl, up: 0, lh: parseFloat(getComputedStyle(on).lineHeight), els: [...on.children] };
+    if (turn && !jump) anim(hl, [{ transform: `translateY(${on.offsetTop - hl.firstChild.offsetTop - up}px)` }, { transform: 'none' }], 620, GLIDE);
   }
-  if (now >= 0) sing(heroC.els, i - tr.segs[si].wi0, w);
+  const k = i - tr.segs[si].wi0, me = heroC.els[k]; if (now >= 0) sing(heroC.els, k, w);
+  // three lines of the window are clear, the fourth fades: a long phrase moves up when the voice gets there
+  if (me) { const up = Math.max(0, Math.round((me.offsetTop - heroC.els[0].offsetTop) / heroC.lh) - 2) * heroC.lh; if (up !== heroC.up) { heroC.up = up; heroC.hl.style.transition = jump ? 'none' : ''; heroC.hl.style.transform = up ? `translateY(${-up}px)` : ''; } }
 }
 // first run: one line of Alice shows what the app does. Plays once, again on a tap
 const DEMO = ['Alice', 'was', 'beginning', 'to', 'get', 'very', 'tired', 'of', 'sitting', 'by', 'her', 'sister', 'on', 'the', 'bank.'];
@@ -1513,31 +1555,106 @@ function demoHero() {
   };
   if (calm.matches) step(6); else demoT = setTimeout(step, 700, 0);
 }
-const shelfRow = b => `<button class="row" data-open="${b.id}"><span class="cov">${coverHTML(b)}</span><span class="tx1"><b>${esc(b.title)}</b>${rowNote(b)}${started(b) && !finished(b) ? bar(bookPart(b)) : ''}</span></button>`;
-function libCard(c) {
-  const busy = importing?.libId === c.id && importing.at === 'lib';
-  return `<div class="bk"${busy ? ' id="imp"' : ''}><button class="bk-o" data-lib="${c.id}"><span class="cov"><img src="${c.cover}" alt="" loading="lazy"></span><b>${esc(c.title)}</b><small>${busy ? impText() : `${esc(c.level)}, ${human(libDur(c))}`}</small></button>${busy ? `<span class="get">${ring(impP())}</span>`
-    : `<button class="ib get" data-get="${c.id}" aria-label="Скачать «${esc(c.title)}», ${mbs(libSize(c.parts))}\u00a0МБ">${I.load}</button>`}</div>`;
-}
 const firstTone = () => catalog.find(c => c.id === 'alice')?.tone || toneFrom(262, 285);   // the colour of an empty shelf
+
+const mixHex = (p, q, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(p.slice(i, i + 2), 16) * k + parseInt(q.slice(i, i + 2), 16) * (1 - k)).toString(16).padStart(2, '0')).join('');
+// the page itself has a breath of the book's colour: one corner at the top, one at the bottom
+let washed = null, washBar = '';
+function paintWash(t = washed) {
+  if (!t) return; washed = t;
+  const [, [c2, h2], [c3, h3], [c4, h4]] = t.map(x => { const [, a, b] = hexLab(x); return [Math.hypot(a, b), Math.atan2(b, a) * 180 / Math.PI]; }), dark = isDark();
+  const [a, z] = dark ? [oklch(.292, Math.min(.11, c2 * .54), h2), oklch(.265, Math.min(.09, c2 * .46), h2)] : [oklch(.93, Math.min(.044, c4 * .8), h4), oklch(.908, Math.min(.048, c3 * .3), h3)], s = $('#wash').style;
+  s.setProperty('--wa', a); s.setProperty('--wz', z);
+  washBar = mixHex(a, dark ? '#09090B' : '#F6F5F8', .46); barTint();   // the status bar takes what the middle of the top edge has
+}
+
+/* ---------- the plate of acrylic ----------
+   The sheet is thick: what stands behind it turns blue, moves a little aside under the edge and bends in long soft waves. Every cover is painted once and then only moved */
+const SHELF = { n: 3, w: 98, h: 137, y: 87 };   // how many books, the size of a cover and the height at which the plate begins
+// three covers take the width of the card's text. When there are more, they are a little smaller, and the fourth looks out
+function fitShelf(n = SHELF.n) {
+  const s = document.documentElement.style, w = innerWidth, many = (SHELF.n = n) > 3, bw = SHELF.w = clamp(Math.floor((w - (many ? 135 : 98)) / 3), 66, 112), bh = SHELF.h = Math.round(bw * 1.4), by = SHELF.y = Math.round(bh * .635);
+  for (const [k, v] of [['--bw', bw], ['--bh', bh], ['--by', by], ['--bs', many ? 12 : clamp((w - 72 - 3 * bw) / 2, 12, 14)], ['--vh', document.documentElement.clientHeight]]) s.setProperty(k, v + 'px');
+}
+const PLATE = { light: { c: [112, 170, 255], deep: [6, 16, 112], sh: 'rgba(8,30,110,.42)' }, dark: { c: [96, 152, 255], deep: [4, 9, 76], sh: 'rgba(0,6,50,.6)' } };
+const LIN = Float32Array.from({ length: 256 }, (_, v) => unGamma(v)), GAM = Uint8ClampedArray.from({ length: 4097 }, (_, i) => 255 * gamma(i / 4096));
+const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// where the picture of a cover lies on the shelf: the whole height is seen, the sides are cut
+const coverFit = (nw, nh, x = .5) => { const { w, h } = SHELF, k = Math.max(w / nw, h / nh); return { k, left: (nw * k - w) * x }; };
+async function paintCover(x, dark) {
+  const { w: W, h: H, y: Y } = SHELF, K = 3, M = 6, h = H - Y, { c, deep, sh } = PLATE[dark ? 'dark' : 'light'], src = canvasOf(W * K, H * K), g = src.getContext('2d', { willReadFrequently: true });
+  if (x.src) { const img = new Image(); img.src = x.src; await img.decode(); const nw = img.naturalWidth, nh = img.naturalHeight, f = coverFit(nw, nh, x.x); g.imageSmoothingQuality = 'high'; g.drawImage(img, f.left / f.k, 0, W / f.k, H / f.k, 0, 0, W * K, H * K); }
+  else { const q = g.createLinearGradient(0, 0, 0, H * K); q.addColorStop(0, mixHex(x.tone[0], x.tone[1], .55)); q.addColorStop(1, x.tone[1]); g.fillStyle = q; g.fillRect(0, 0, W * K, H * K); }
+  const S = g.getImageData(0, 0, W * K, H * K).data, sw = W * K, sy = H * K, ow = (W + 2 * M) * K, oh = (h + M) * K, out = new ImageData(ow, oh), O = out.data, P = toLab(...c), D = toLab(...deep), ph = [...x.id].reduce((n, q) => n + q.charCodeAt(0), 0) * 1.3;
+  for (let j = 0; j < oh; j++) {
+    const py = j / K, t = py / h, dx = 1.2 * Math.sin(t * 4.4 + ph) * Math.min(1, t * 3) - 3 * Math.max(0, 1 - t) ** 1.6, dy = 1.2 * (1 - t);
+    for (let i = 0; i < ow; i++) {
+      const px = i / K - M, ux = px - dx, uy = py - .96 * Math.sin(px / W * 5.2 + ph * 1.7) * t + dy, a = Math.min(1, Math.min(ux, W - ux, h - uy) * K + .5); if (a <= 0) continue;
+      const fx = clamp(ux * K - .5, 0, sw - 1.001), fy = clamp((uy + Y) * K - .5, 0, sy - 1.001), x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0, q = (y0 * sw + x0) * 4, n = q + sw * 4, w0 = (1 - tx) * (1 - ty), w1 = tx * (1 - ty), w2 = (1 - tx) * ty, w3 = tx * ty;
+      const r = LIN[S[q] * w0 + S[q + 4] * w1 + S[n] * w2 + S[n + 4] * w3 + .5 | 0], e = LIN[S[q + 1] * w0 + S[q + 5] * w1 + S[n + 1] * w2 + S[n + 5] * w3 + .5 | 0], b = LIN[S[q + 2] * w0 + S[q + 6] * w1 + S[n + 2] * w2 + S[n + 6] * w3 + .5 | 0];
+      const l = Math.cbrt(.4122214708 * r + .5363325363 * e + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * e + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * e + .6299787005 * b);
+      // dark parts turn deep blue, light ones take the colour of the sheet, and a part of the picture's own hue stays
+      const u = clamp((.2104542553 * l + .793617785 * m - .0040720468 * s - .2) / .76, 0, 1) ** 1.25, R = r * LIN[c[0]], E = e * LIN[c[1]], B = b * LIN[c[2]];
+      const l2 = Math.cbrt(.4122214708 * R + .5363325363 * E + .0514459929 * B), m2 = Math.cbrt(.2119034982 * R + .6806995451 * E + .1073969566 * B), s2 = Math.cbrt(.0883024619 * R + .2817188376 * E + .6299787005 * B);
+      const da = D[1] + (P[1] - D[1]) * u, db = D[2] + (P[2] - D[2]) * u, v = fromLab(D[0] + (P[0] - D[0]) * u, da + (1.9779984951 * l2 - 2.428592205 * m2 + .4505937099 * s2 - da) * .4, db + (.0259040371 * l2 + .7827717662 * m2 - .808675766 * s2 - db) * .4), z = (j * ow + i) * 4;
+      O[z] = GAM[clamp(v[0], 0, 1) * 4096 | 0]; O[z + 1] = GAM[clamp(v[1], 0, 1) * 4096 | 0]; O[z + 2] = GAM[clamp(v[2], 0, 1) * 4096 | 0]; O[z + 3] = 255 * a;
+    }
+  }
+  const low = canvasOf(ow, oh); low.getContext('2d').putImageData(out, 0, 0);
+  const cv = canvasOf(ow, (H + M) * K), d = cv.getContext('2d'), r = 3 * K, L = M * K, T = Y * K;
+  d.save(); d.beginPath(); d.rect(0, T, ow, oh); d.clip(); d.shadowColor = sh; d.shadowBlur = 5 * K; d.shadowOffsetX = 2.4 * K; d.shadowOffsetY = -.6 * K; d.drawImage(low, 0, T); d.restore();
+  d.beginPath(); d.moveTo(L, T); d.lineTo(L, r); d.arcTo(L, 0, L + r, 0, r); d.lineTo(L + sw - r, 0); d.arcTo(L + sw, 0, L + sw, r, r); d.lineTo(L + sw, T); d.closePath(); d.clip(); d.drawImage(src, 0, 0, sw, T, L, 0, sw, T);
+  cv.setAttribute('aria-hidden', 'true'); return cv;
+}
+
+// what stands there: a book on its way, the ones you are in, the library, and at the end the finished ones
+function shelfList(hero) {
+  const mine = onShelf().filter(b => b !== hero), busy = importing?.at !== 'more' && importing;
+  const of = b => ({ id: b.id, title: b.title, src: b.cover && coverUrl(b), ver: b.cover?.size, x: b.x, tone: toneOf(b), mark: importing?.id === b.id ? 'busy' : finished(b) ? 'done' : b.parts.every(p => p.mute) ? 'load' : '', say: bookNote(b), tap: () => take(b) });
+  return [
+    ...(busy?.at === 'own' ? [{ id: busy.id, title: busy.title, tone: plainTone(busy.title), mark: 'busy', say: 'добавляется' }] : []),
+    ...mine.filter(b => !finished(b)).map(of),
+    ...catalog.filter(c => busy?.libId === c.id || !books.some(b => b.libId === c.id)).map(c => ({ id: c.id, title: c.title, src: c.cover, x: c.x, tone: c.tone || GREY, mark: busy?.libId === c.id ? 'busy' : 'load', say: `${c.level.toLowerCase()} уровень, ${human(libDur(c))}, ${busy?.libId === c.id ? 'скачивается' : 'ещё не скачана'}`, tap: () => libSheet(c) })),
+    ...mine.filter(finished).map(of)];
+}
+const MARK = { load: ic('<path d="M12 4v13M6.5 11.5 12 17l5.5-5.5"/>', 14, 2.6), done: ic('<path d="M5.5 12.5l4.3 4.3L18.5 8"/>', 14, 2.8) };
+const shelfHead = (n, hero) => importing && importing.at !== 'more' ? [importing.at === 'own' ? 'Добавляю, не закрывайте' : 'Скачиваю книгу', impText()] : hero ? ['На полке', n ? `${n} ${plural(n, 'книга', 'книги', 'книг')}` : ''] : ['Начните с одной из этих книг', ''];
+function shelfHTML(list, hero) {
+  const [name, note] = shelfHead(list.length, hero);
+  return `<section class="shelf" aria-labelledby="sf-t"><div class="sf-h"><h2 id="sf-t">${name}</h2><span id="imp-t">${note}</span></div><div class="sf"><i class="sf-p"></i><div class="sf-l${list.length > 3 ? ' more' : ''}">${list.map(x =>
+    `<button class="bk" data-id="${x.id}" data-tone="${x.id}" style="${toneCSS(x.tone)}" aria-label="${esc(`${x.title}: ${x.say}`)}"><i></i>${x.src ? '' : `<b>${esc(x.title)}</b>`}${x.mark ? `<span class="bk-m"${x.mark === 'busy' ? ' id="imp"' : ''}>${x.mark === 'busy' ? ring(impP()) : MARK[x.mark]}</span>` : ''}</button>`).join('')}</div><i class="sf-r"></i></div></section>`;
+}
+let shelfNow = [], paintRun = 0; const painted = new Map();
+async function paintShelf() {
+  const run = ++paintRun, dark = isDark(), todo = [];
+  const put = (el, cv) => { el.querySelector('canvas')?.remove(); el.firstElementChild.after(cv); };
+  for (const x of shelfNow) {
+    const el = $(`.bk[data-id="${x.id}"]`), key = [x.id, x.ver, x.x, SHELF.w, dark, x.src ? '' : x.tone[0]].join('|'); if (!el) continue;
+    if (painted.has(key)) put(el, painted.get(key)); else todo.push([el, x, key]);
+  }
+  for (const [el, x, key] of todo) {
+    const cv = await paintCover(x, dark).catch(() => null); if (!cv) continue;
+    if (painted.size > 40) painted.clear(); painted.set(key, cv);
+    if (run !== paintRun) return; const fresh = !el.querySelector('canvas'); put(el, cv); if (fresh) anim(cv, [{ opacity: 0 }, { opacity: 1 }], 200, 'linear');
+  }
+}
 function renderBooks() {
-  const m = $('#view'), hero = heroBook(), rest = onShelf().filter(b => b !== hero), own = importing?.at === 'own';
-  const lib = catalog.filter(c => !books.some(b => b.libId === c.id) || importing?.at === 'lib' && importing.libId === c.id);
+  swap?.end();
+  const m = $('#view'), hero = heroBook(), list = shelfList(hero), x = $('.sf-l')?.scrollLeft || 0, was = shelfNow[0]?.id;
   const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let warn = persistent ? '' : '<div class="warn">Браузер не даёт сохранить книги: они пропадут после закрытия страницы.</div>';
   if (iOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
     warn += '<div class="warn"><b>Сначала установите приложение.</b> В Safari откройте меню, нажмите «Поделиться», затем «На экран „Домой“», и дальше открывайте с иконки. У Safari и приложения разные полки.</div>';
-  const add = `<button class="row" id="e-add"><span class="cov add">${I.plus}</span><span class="tx1"><b>Своя книга</b><small>MP3 с телефона, текст расшифруется на месте</small></span></button>`;
-  const back = hero || vocab.length ? '' : `<button class="row" id="e-copy"><span class="cov add">${I.box}</span><span class="tx1"><b>Восстановить из копии</b><small>если приложение уже было на другом телефоне</small></span></button>`;
-  const lane = lib.length ? `<h2 class="sec">${hero ? 'Библиотека' : 'Начните с одной из этих книг'}</h2><div class="lane">${lib.map(libCard).join('')}</div>` : '';
+  const row = (id, icon, name, note) => `<button class="row" id="${id}"><span class="cov add">${icon}</span><span class="tx1"><b>${name}</b><small>${note}</small></span></button>`;
+  const own = hero ? '' : `<div class="col">${row('e-add', I.plus, 'Своя книга', 'MP3 с телефона, текст расшифруется на месте')}${vocab.length ? '' : row('e-copy', I.box, 'Восстановить из копии', 'если приложение уже было на другом телефоне')}</div>`;
   m.innerHTML = (hero ? heroHTML(hero) : `<section class="hero demo" style="${toneCSS(firstTone())}"><i class="glow"></i><div class="hero-in tone">${LIVE}<button class="hero-q lyr" id="demo" aria-label="${DEMO.join(' ')} Показать ещё раз"></button><div class="demo-c">Книга звучит, и слова загораются вслед за голосом. Тап по любому слову даёт перевод, сохранённые слова приходят в карточках.</div></div></section>`) +
-    `<div class="col">${warn}${hero ? goalHTML() : lane}${warn ? '' : nudgeHTML()}
-    <h2 class="sec">На полке</h2>${own ? `<div class="row"><span class="cov add">${I.load}</span><span class="tx1" id="imp">${impHTML()}</span></div>` : ''}${rest.map(shelfRow).join('')}${add}${back}
-    ${hero ? lane : ''}</div>`;
-  m.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openBook(books.find(x => x.id === el.dataset.open), false, el));
-  m.querySelectorAll('[data-lib]').forEach(el => el.onclick = () => libSheet(catalog.find(c => c.id === el.dataset.lib)));
-  m.querySelectorAll('[data-get]').forEach(el => el.onclick = () => addFromLibrary(catalog.find(c => c.id === el.dataset.get)));
-  $('#e-add').onclick = addSheet; $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge(); $('#goal')?.addEventListener('click', () => goalSheet());
+    `<div class="col">${warn || nudgeHTML()}</div>${list.length || !catalogOver ? shelfHTML(list, hero) : ''}${own}`;
+  shelfNow = list; fitShelf(list.length); const L = $('.sf-l'), H = $('.hero'), sh = $('.shelf');
+  m.style.setProperty('--nh', hero && sh ? sh.offsetTop - H.offsetTop - H.offsetHeight + 'px' : '0px');   // a reminder between the card and the shelf takes its height from the card
+  if (L && was === list[0]?.id) L.scrollLeft = x;
+  m.querySelectorAll('.bk').forEach((el, i) => el.onclick = () => list[i].tap?.());
+  $('#e-add')?.addEventListener('click', addSheet); $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge();
+  paintShelf(); paintWash(hero ? toneOf(hero) : firstTone());
   if (hero) bindHero(hero); else { heroShown = null; $('#demo').onclick = demoHero; demoHero(); }
 }
 function bindHero(b) {
@@ -1546,8 +1663,9 @@ function bindHero(b) {
   $('#h-play').onclick = () => playBook(b);
   syncHero(true); heroIO?.disconnect(); heroIO?.observe($('#h-play'));
 }
-// only the hero: the list below keeps its place and pictures
+// only the card: the shelf below keeps its place and pictures
 function drawHero() {
+  swap?.end();
   const el = $('.hero'), b = heroBook(), named = !!$('#hero-t'); if (!el || !b) return;
   const t = document.createElement('template'); t.innerHTML = heroHTML(b);
   const old = el.querySelector('.cov'), fresh = t.content.firstElementChild; fresh.querySelector('.cov').replaceWith(old); fresh.querySelector('.live').replaceWith(el.querySelector('.live')); el.replaceWith(fresh); bindHero(b);
@@ -1559,6 +1677,47 @@ function noteTick(now) {
   if (curTab !== 'books' || readerOpen() || heroShown !== cur || !cur || !now && Date.now() - noteAt < 5000) return;
   noteAt = Date.now(); const el = $('#h-open small'), t = document.createElement('template'); t.innerHTML = heroNote(cur);
   if (el && el.textContent !== t.content.textContent) el.replaceWith(t.content);
+}
+
+/* ---------- a book is taken from the shelf ----------
+   Its cover grows into the large card, the card that lay there becomes a cover and goes to its place on the shelf, the rest move up */
+let swap = null;
+// the same card, made as small as the cover at r and cut to the part of it that stands above the plate
+function asCover(box, img, r, x) {
+  const { w: W, y: Y } = SHELF, nw = img?.naturalWidth, f = nw && coverFit(nw, img.naturalHeight, x), k = nw ? f.k / (box.width / nw) : W / box.width, tx = r.left - (f?.left || 0) - box.left, left = (r.left - box.left - tx) / k;
+  return { transform: `translate(${tx}px,${r.top - box.top}px) scale(${k})`, clipPath: `inset(0px ${box.width - left - W / k}px ${Math.max(0, box.height - Y / k)}px ${left}px round ${3 / k}px)` };
+}
+async function take(b) {
+  const m = $('#main'), card = $('.hero .hero-in'), a = heroShown, el = $(`.bk[data-id="${b.id}"]`); if (opening || !el || b === a) return;
+  opening = true; el.classList.add('up');   // the page stays as it was until the sentence of the book is here
+  const pics = [], load = async () => { const i = new Image(); i.src = coverUrl(b); await i.decode().then(() => pics.push(i), () => {}); };
+  await Promise.race([Promise.all([setBook(b, false), ...(b.cover ? [load(), load()] : [])]), new Promise(r => setTimeout(r, 500))]); opening = false;
+  if (cur !== b || readerOpen() || curTab !== 'books' || !el.isConnected) return;
+  const at = e => e.getBoundingClientRect(), still = calm.matches || document.hidden || innerWidth >= 700, from = at(el), box = card && at(card), y = m.scrollTop, places = new Map($$('.sf-l .bk').map(e => [e.dataset.id, at(e).left])); el.classList.remove('up');
+  m.scrollTop = 0; render(); if (byTab) $('#h-open').focus({ preventScroll: true });
+  if (still) return anim($('#view'), [{ opacity: .4 }, { opacity: 1 }], 240, 'linear');
+  const T = 640, list = [], junk = [], next = $('.hero .hero-in'), hero = $('.hero'), to = at(next), whole = { transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 34px)' };
+  const go = (e, p, q, f = 0, t = 1, ease = SPRING) => e && list.push(e.animate([p, q], { delay: T * f, duration: T * (t - f), easing: ease, fill: 'both' })), fade = (e, p, q, f, t) => go(e, { opacity: p }, { opacity: q }, f, t, 'linear');
+  // on the card the picture melts into the colour, on the shelf it does not: a clean copy of the cover hides the difference
+  const plain = (host, img, b, w) => {
+    const e = document.createElement(img ? 'span' : 'div'); e.className = img ? 'hero-pl' : 'hero-pl bk'; if (img) e.append(img); else { e.innerHTML = `<i></i><b>${esc(b.title)}</b>`; e.style.cssText = `transform-origin:0 0;transform:scale(${w / SHELF.w})`; }
+    host.querySelector('.hero-pic').after(e); junk.push(e); return e;
+  };
+  const [big, clean] = pics; if (big) next.querySelector('.hero-pic img').replaceWith(big);
+  go(next, asCover(to, big, from, b.x), whole); fade(plain(next, clean, b, to.width), 1, 0, .1, .5); fade(hero.querySelector('.glow'), 0, getComputedStyle(hero.querySelector('.glow')).getPropertyValue('--g'), .5, 1);
+  next.querySelectorAll('.hero-q,.hero-b').forEach((e, i) => { fade(e, 0, 1, .26 + .08 * i, .68 + .08 * i); go(e, { transform: 'translateY(30px)' }, { transform: 'none' }, .1, 1); });
+  const home = a && $(`.bk[data-id="${a.id}"]`), spot = home && at(home);
+  if (box) {
+    const img = card.querySelector('.hero-pic img'), h = at(hero); card.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); card.inert = true;
+    card.style.cssText = toneCSS(toneOf(a)); Object.assign(card.style, { position: 'absolute', left: box.left - h.left + 'px', top: box.top - h.top + 'px', width: box.width + 'px', height: box.height + 'px' }); hero.prepend(card); junk.push(card);
+    if (spot && spot.left < innerWidth - 40) { go(card, whole, asCover(box, img, spot, a.x)); fade(plain(card, img?.cloneNode(), a, box.width), 0, 1, .2, .6); card.querySelectorAll('.hero-q,.hero-b').forEach(e => fade(e, 1, 0, 0, .3)); fade(card, 1, 0, .86, 1); fade(home, 0, 1, .66, .94); }
+    else go(card, { transform: 'none', opacity: 1 }, { transform: 'translate(4%,4%) scale(.92)', opacity: 0 }, 0, .5);   // its place is far along the shelf, out of sight
+  }
+  $$('.sf-l .bk').forEach(e => { if (e === home) return; const d = (places.get(e.dataset.id) ?? at(e).left + 60) - at(e).left; if (Math.abs(d) > 1) go(e, { transform: `translateX(${d}px)` }, { transform: 'none' }); });
+  if (y) go($('.shelf'), { transform: `translateY(${-y}px)` }, { transform: 'none' });
+  document.body.classList.add('swap');
+  const me = swap = { end() { if (swap !== me) return; swap = null; clearTimeout(me.t); list.forEach(x => x.cancel()); junk.forEach(e => e.remove()); document.body.classList.remove('swap'); const p = $('#h-play'); heroSeen = true; if (p) { heroIO?.unobserve(p); heroIO?.observe(p); } renderMini(); } };
+  me.t = setTimeout(me.end, T + 40);
 }
 
 /* ---------- playback ---------- */
@@ -1800,15 +1959,16 @@ function textStyle() {
   const w = innerWidth, fs = FS[fsAt()]; s.setProperty('--fs', fs + 'px');
   // the phrase on the card is as much smaller than in the book as the card is narrower: then its lines break in the same places
   s.setProperty('--hq', (w < 700 ? Math.min(27, fs * 1.36 * (w - 72) / (w - 48)) : 27).toFixed(2) + 'px');
+  fitShelf();
   if (lsGet('et-font') === 'ui') s.setProperty('--read-font', 'var(--ui)'); else s.removeProperty('--read-font');
 }
-textStyle(); addEventListener('resize', textStyle);
+textStyle(); addEventListener('resize', () => { const was = SHELF.w; textStyle(); if (was !== SHELF.w && curTab === 'books') paintShelf(); });
 let dockAt = 0, seeking = false, readMoved = false, partStats = null;
 function openReader(from) {
   if (readerOpen()) return renderReader();
   if (cur.mode === 'read' && playing()) cur.mode = 'listen';
   flight?.end();
-  const R = $('#reader'), still = calm.matches || document.hidden, A = still ? null : nest(from);   // the place on the shelf is taken before the shelf changes
+  swap?.end(); const R = $('#reader'), still = calm.matches || document.hidden, A = still ? null : nest(from);   // the place on the shelf is taken before the shelf changes
   pushLayer({ id: 'reader', modal: false, back: () => closeReader() });
   opening = false; drawReader(R);
   if (A) fly('in', A); else if (!still) anim(R, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 440, GLIDE);
@@ -2053,7 +2213,7 @@ function firstVisibleSeg() {
   return -1;
 }
 // Android paints its status bar in the colour of the page
-const barTint = () => { const c = readerOpen() && cur?.mode !== 'read' ? quiet(toneOf(cur))[0] : ''; document.documentElement.style.setProperty('--bar', c); };
+const barTint = () => { const c = readerOpen() ? cur?.mode !== 'read' ? quiet(toneOf(cur))[0] : '' : curTab === 'books' ? washBar : ''; document.documentElement.style.setProperty('--bar', c); };
 function showMode() {
   const read = cur.mode === 'read';
   $('#reader').classList.toggle('song', !read); $('#tx').classList.toggle('reading', read); $('#r-bottom').classList.toggle('read', read);
@@ -2111,10 +2271,8 @@ function nest(from) {
   const hero = curTab === 'books' && heroShown === cur && $('.hero-in'), p = hero && boxOf($('#h-play')), near = p && p.y + p.h > 56 && p.y < innerHeight - 84;
   if (near && !(from && !hero.contains(from))) {
     const q = $('#hero-q'), b = boxOf(q), w = wordsIn(q?.querySelector('.sg.on'))[0];
-    return { box: boxOf(hero), r: 34, live: hero.querySelector('.live'), pic: hero.querySelector('.hero-pic'), text: q || $('#hero-t'), line: q?.querySelector('.sg.on'), foot: w ? footOf(w) : 0, see: r => veil(r, b, 0, b.h * .05, b.h * .7, b.h), title: $('#h-open b'), note: $('#h-open small'), play: $('#h-play') };
+    return { box: boxOf(hero), r: 34, live: hero.querySelector('.live'), pic: hero.querySelector('.hero-pic'), text: q || $('#hero-t'), line: q?.querySelector('.sg.on'), foot: w ? footOf(w) : 0, see: r => veil(r, b, 0, b.h * .05, b.h * .71, b.h * .97), title: $('#h-open b'), note: $('#h-open small'), play: $('#h-play') };
   }
-  const row = from?.matches?.('[data-open]') && from.querySelector('.cov');
-  if (row) return { box: boxOf(row), r: parseFloat(getComputedStyle(row).borderRadius) || 12, cover: row };
   if (curTab === 'books' && heroSeen && !readerOpen()) { heroSeen = false; renderMini(); }
   const el = $('#mini'), m = el.classList.contains('on') && el.querySelector('.mini-in'); if (!m) return null;
   el.style.transition = 'none'; const box = boxOf(m); el.style.transition = '';   // it may be on its way up: its place counts
@@ -2156,7 +2314,6 @@ function fly(dir, A, dy = 0) {
   if (A.live) { const e = copy(back, A.live, c); go(e, STAY, move(full, c, full.w / c.w, full.h / c.h)); fade(e, 1, 0, l0, l1); }
   if (A.pad) { const e = document.createElement('i'); e.className = 'fly-p'; back.append(e); fade(e, 1, 0, l0, l1); }
   if (A.pic) { const r = boxOf(A.pic), e = copy(back, A.pic, r); go(e, { ...STAY, filter: 'blur(0px)' }, { ...move(full, r, full.w / r.w), filter: 'blur(16px)' }); fade(e, 1, 0, into ? l0 * .5 : .25, into ? l1 * .9 : .85); }
-  if (A.cover) { const k = Math.max(full.w / c.w, full.h / c.h) * 1.04, e = copy(back, A.cover, c); go(e, { ...STAY, filter: 'blur(0px)' }, { ...move({ x: (W - c.w * k) / 2, y: (H - c.h * k) / 2 }, c, k), filter: 'blur(3px)' }); fade(e, 1, 0, into ? .08 : .25, into ? .52 : .75); }
 
   // the phrase, word by word: the size of the text and the breaks of the lines may differ, it stays one phrase
   const wa = wordsIn(A.line), wb = wordsIn(B.line), same = !page && wa.length > 0 && wa.length === wb.length && wa.every((w, i) => w.textContent === wb[i].textContent);
@@ -3242,7 +3399,7 @@ async function renderCards() {
 const backToBook = () => cur ? `<button class="btn primary" id="c-book">${cur.last ? 'Вернуться к книге' : 'Открыть книгу'}</button>` : '<button class="btn primary" id="c-book">Выбрать книгу</button>';
 const bindBack = () => $('#c-book')?.addEventListener('click', () => cur ? openBook(cur) : go('books'));
 function cardNote(title, text, list = '', above = '') {
-  const b = cur || onShelf()[0];
+  const b = cur || heroBook();
   $('#view').innerHTML = `<div class="cards"><div class="deck" style="margin-top:12px"><div class="card sum tone" style="${toneCSS(b ? toneOf(b) : firstTone())}">${above}<h2>${title}</h2><p>${text}</p>${list}</div></div><div class="c-acts">${backToBook()}</div></div>`;
   bindBack();
 }
@@ -3808,11 +3965,11 @@ async function restoreCopy(data, get) {
 // a quiet reminder on the shelf once there is something to lose
 const copyLater = () => +lsGet('et-copy-later') || 0;
 const needCopy = () => (vocab.length >= 15 || Object.keys(days).length >= 5) && Date.now() - Math.max(lastCopy(), copyLater()) > 30 * 864e5;
-const nudgeHTML = () => needCopy() ? `<div class="warn" id="nudge"><b>${lastCopy() ? 'Последней копии больше месяца.' : 'Слова и прогресс есть только на этом телефоне.'}</b> Сохраните копию, чтобы не потерять ${lastCopy() ? 'новые слова' : 'их'}.<div class="warn-b"><button class="lnk" id="nd-go">Сохранить копию</button><button class="lnk dim" id="nd-no">Позже</button></div></div>` : '';
+const nudgeHTML = () => needCopy() ? `<div class="warn" id="nudge"><b>${lastCopy() ? 'Последней копии больше месяца' : 'У слов и прогресса нет копии'}</b><div class="warn-b"><button class="lnk" id="nd-go">Сохранить копию</button><button class="lnk dim" id="nd-no">Позже</button></div></div>` : '';
 function bindNudge() {
   const el = $('#nudge'); if (!el) return;
   $('#nd-go').onclick = () => copySheet();
-  $('#nd-no').onclick = () => { lsSet('et-copy-later', Date.now()); anim(el, [{ height: el.offsetHeight + 'px', opacity: 1 }, { height: 0, opacity: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0 }], 300, GLIDE, { fill: 'forwards' }); setTimeout(() => el.remove(), calm.matches ? 0 : 300); toast('Копию можно сделать в настройках'); };
+  $('#nd-no').onclick = () => { lsSet('et-copy-later', Date.now()); $('#view').style.setProperty('--nh', '0px'); anim(el, [{ height: el.offsetHeight + 'px', opacity: 1 }, { height: 0, opacity: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0 }], 300, GLIDE, { fill: 'forwards' }); setTimeout(() => el.remove(), calm.matches ? 0 : 300); toast('Копию можно сделать в настройках'); };
 }
 
 /* ---------- books that have a text but no sound yet: they came from a copy ---------- */
@@ -4186,14 +4343,15 @@ const streakText = n => n ? `${n} ${plural(n, 'день', 'дня', 'дней')}
 const lastWeek = () => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { m: (days[dayKey(d)] || 0) / 60, name: d.toLocaleDateString('ru', { weekday: 'short' }), now: i === 6 }; });
 const goalText = () => { const m = Math.floor(todaySec() / 60), g = goalMin(), w = plural(m, 'минута', 'минуты', 'минут'); return m >= g ? `Сегодня ${m} ${w}, цель есть` : `Сегодня ${m} ${w} из ${g}`; };
 const goalP = () => todaySec() / 60 / goalMin();
-const goalHTML = () => `<button class="goal" id="goal"><span class="goal-t"><b id="g-t">${goalText()}</b><span id="g-s">${streakText(streak())}</span></span>
-  <span class="wk">${lastWeek().map(x => `<span${x.now ? ' class="now"' : ''}>${ring(x.now ? goalP() : x.m / goalMin(), `<small>${x.name}</small>`)}</span>`).join('')}</span></button>`;
+// in the top bar: the ring is today, the words are the days in a row. A tap opens the week
+function drawGoal() { goalAt = -1; $('#goal').classList.toggle('off', curTab !== 'books' || !onShelf().length); updateGoal(); }
 let goalAt = -1;
 function updateGoal() {
-  const el = $('#g-t'), s = Math.floor(todaySec() / 10); if (!el || s === goalAt) return; goalAt = s;
-  el.textContent = goalText(); $('#g-s').textContent = streakText(streak());
-  const r = $('#goal .now .ring'); r.style.setProperty('--p', pct(goalP())); r.classList.toggle('full', goalP() >= 1);
+  const el = $('#goal'), s = Math.floor(todaySec() / 10), n = streak(); if (s === goalAt) return; goalAt = s;
+  $('#g-s').textContent = n ? streakText(n) : `${Math.floor(todaySec() / 60)} мин из ${goalMin()}`; el.setAttribute('aria-label', `${goalText()}. ${streakText(n)}`);
+  const r = el.querySelector('.ring'); r.style.setProperty('--p', pct(goalP())); r.classList.toggle('full', goalP() >= 1);
 }
+$('#goal').insertAdjacentHTML('afterbegin', ring(0, ic('<path d="M5.5 12.5l4.3 4.3L18.5 8"/>', 14, 3))); $('#goal').onclick = () => goalSheet();
 function goalSheet(back) {
   const week = lastWeek().map(x => ({ ...x, m: Math.floor(x.m) }));
   const chart = () => {
@@ -4205,16 +4363,16 @@ function goalSheet(back) {
     <p style="margin:16px 0 0">Считаются слушание, чтение и карточки. ${streak() ? `Сейчас ${streakText(streak())}.` : 'Серия растёт за каждый день, когда цель выполнена.'}</p>`, el => {
     const sel = () => el.querySelectorAll('[data-g]').forEach(b => { const on = +b.dataset.g === goalMin(); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); sel();
     el.querySelectorAll('.pl i').forEach((x, i) => anim(x, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 420, OUT, { delay: calm.matches ? 0 : 90 + i * 28 }));
-    el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { lsSet('et-goal', b.dataset.g); el.querySelector('#g-c').innerHTML = chart(); sel(); if (!readerOpen() && curTab === 'books') renderBooks(); });
+    el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { lsSet('et-goal', b.dataset.g); el.querySelector('#g-c').innerHTML = chart(); sel(); drawGoal(); if (!readerOpen() && curTab === 'books') noteTick(true); });
   }, { back });
 }
 
-/* ---------- mini player: on the shelf once the big play button has scrolled away, in the vocabulary while a book is on ---------- */
+/* ---------- mini player: with the books once the big play button has scrolled away, in the vocabulary while a book is on ---------- */
 let miniKey = '';
 function renderMini() {
-  const el = $('#mini'), b = cur, here = !!b && (curTab === 'vocab' ? heard : curTab === 'books' && (heard || heroShown === b)), on = here && !readerOpen() && !(curTab === 'books' && heroSeen);
-  // the page keeps room for it from the start: it comes up while you scroll, and must not cover the last lines
-  el.classList.toggle('on', on); document.body.classList.toggle('has-mini', here); el.inert = !on; if (!on) return;
+  const el = $('#mini'), b = cur, here = !!b && (curTab === 'vocab' ? heard : curTab === 'books' && (heard || heroShown === b)), on = here && !readerOpen() && !(curTab === 'books' && (heroSeen || swap));
+  // the vocabulary keeps room for it from the start: it comes up while you scroll, and must not cover the last lines
+  el.classList.toggle('on', on); document.body.classList.toggle('has-mini', curTab === 'books' ? on : here); el.inert = !on; if (!on) return;
   if (miniKey !== b.id || !$('#m-play')) {
     miniKey = b.id;
     el.firstElementChild.innerHTML = `<div class="mini-in glass"><button class="t" id="m-open"><span class="cov">${coverHTML(b)}</span><span class="tx1"><b>${esc(b.title)}</b><small></small></span></button><button class="play" id="m-play">${PP}</button><button class="ib" id="m-next">${I.next}</button></div>`;
@@ -4246,7 +4404,7 @@ addEventListener('keydown', e => {
 // the last book is opened behind the scenes: its sentence is on the shelf and the first tap already plays.
 // The colours of the covers are prepared too: a picture decoded while a book opens would make it stumble
 async function warmUp() {
-  const b = onShelf()[0]; if (b && !cur) { cur = b; await loadPart(b.pos.part, b.pos.t, false); }
+  const b = heroBook(); if (b && !cur) { cur = b; await loadPart(b.pos.part, b.pos.t, false); }
   for (const x of onShelf().slice(0, 8)) { await new Promise(r => setTimeout(r, 250)); if (!flight) await haze(x).catch(() => {}); }
 }
 (async () => {

@@ -10,12 +10,16 @@
    "first": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies.",
    "source": "https://archive.org/details/giftofmagi",
    "cover": "library/magi/cover.jpg",
-   "was": 106903,
+   "x": 0.52,
+   "was": [
+    106903,
+    340051
+   ],
    "tone": [
-    "#36A06A",
-    "#0F6B4E",
-    "#6FA83C",
-    "#CFF7D6"
+    "#7B5BF2",
+    "#3A1C9C",
+    "#9A63EE",
+    "#DDD3FF"
    ],
    "parts": [
     {
@@ -38,6 +42,7 @@
    "first": "High above the city, on a tall column, stood the statue of the Happy Prince.",
    "source": "https://archive.org/details/thehappyprinceandothertales_1411_librivox",
    "cover": "library/wilde/cover.jpg",
+   "x": 0.46,
    "was": 225504,
    "tone": [
     "#E06E61",
@@ -98,6 +103,7 @@
    "first": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do…",
    "source": "https://archive.org/details/alices_adventures_1003",
    "cover": "library/alice/cover.jpg",
+   "x": 0.4,
    "was": 230226,
    "tone": [
     "#4E89DF",
@@ -214,6 +220,7 @@
    "first": "To Sherlock Holmes she is always the woman.",
    "source": "https://archive.org/details/adventures_sherlock_holmes_rg_librivox",
    "cover": "library/holmes/cover.jpg",
+   "x": 0.8,
    "was": 191652,
    "tone": [
     "#DB5558",

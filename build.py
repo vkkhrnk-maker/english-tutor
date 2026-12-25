@@ -2,15 +2,72 @@
 """Собирает index.html для GitHub Pages из src/tutor.html (страница в формате артефакта Claude).
 
 Запуск: python3 build.py
+Сначала проверяет, что все размеры, цвета, кегли, скругления и длительности взяты из токенов (правила в DESIGN.md).
+Если что-то вписано числом, печатает строки и ничего не собирает.
 Добавляет полноценный <head>, манифест, иконки и регистрацию service worker.
 Версия кэша в sw.js обновляется автоматически, чтобы телефон подхватил новую сборку.
 """
 import hashlib
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).parent
+
+
+def off_tokens(text):
+    """Всё, что записано мимо токенов: список (строка файла, что не так, где)."""
+    start, end = text.index("<style>") + 7, text.index("</style>")
+    css, scripts, found = text[start:end], text[end:], []
+    line = lambda pos: text[:pos].count("\n") + 1
+    # вырезанное заменяется пробелами, чтобы номера строк не съехали
+    cut = lambda pattern, s: re.sub(pattern, lambda m: re.sub(r"[^\n]", " ", m[0]), s, flags=re.S)
+    bare = lambda s: re.sub(r"var\((?:[^()]|\([^()]*\))*\)", "", s)
+
+    # блок токенов сверху и до метки «конец токенов» пишется числами, ниже чисел быть не должно
+    tokens_end = css.rindex("конец токенов")
+    rules = cut(r".*", css[:tokens_end]) + cut(r"/\*.*?\*/", css[tokens_end:])
+    rules = cut(r"@property[^{]*\{[^}]*\}", cut(r"@(?:media|supports)[^{]*\{", rules))
+    for m in re.finditer(r"(?:^|[{;])\s*([-\w]+)\s*:\s*([^;{}]+)(?=[;}])", rules):
+        name, value = m[1], m[2].strip()
+        if name.endswith("backdrop-filter"):  # Safari не берёт сюда переменные, см. DESIGN.md
+            continue
+        wrong = []
+        if any(float(n) for n in re.findall(r"(?<![\w#.])(-?\d*\.?\d+)px", value)):
+            wrong.append("размер")
+        if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(|\boklch\(", value) and "mask" not in name:  # в маске чёрный значит «видно»
+            wrong.append("цвет")
+        if name in ("line-height", "letter-spacing") and value not in ("0", "1") and re.search(r"\d", bare(value)):
+            wrong.append("межстрочный или разрядка")
+        if name == "font" and re.search(r"/\s*[\d.]", value):
+            wrong.append("межстрочный")
+        if name.startswith(("transition", "animation")):
+            if any(float(n) for n in re.findall(r"(?<![\w.#-])(\d*\.?\d+)s\b", value)) or "cubic-bezier(" in value:
+                wrong.append("длительность или кривая")
+        if wrong:
+            found.append((line(start + m.start(1)), ", ".join(wrong), f"{name}:{value}"))
+
+    # в скриптах можно только то, что посчитано на ходу
+    for i, row in enumerate(scripts.split("\n"), line(end)):
+        for style in re.findall(r'style="([^"]*)"', row):
+            if re.search(r"(?<![\w.${}-])\d*\.?\d+px", re.sub(r"\$\{(?:[^{}]|\{[^{}]*\})*\}px", "", style)):
+                found.append((i, "размер в скрипте", style))
+        for pattern, what in ((r"""['"`]#[0-9a-fA-F]{6}\b|\brgba?\(\d|\boklch\(\s*[\d.]+%?\s""", "цвет"), (r"cubic-bezier\(", "кривая"), (r"\}\], \d{2,}", "длительность")):
+            if m := re.search(pattern, row):
+                found.append((i, what + " в скрипте", row[max(0, m.start() - 40):m.end() + 20].strip()))
+
+    # опечатка в имени токена молча даёт пустое значение
+    known = set(re.findall(r"(--[\w-]+)\s*:", text)) | set(re.findall(r"""['"](--[\w-]+)['"]""", text))
+    for m in re.finditer(r"var\((--[\w-]*\w)[),]", text):
+        if m[1] not in known:
+            found.append((line(m.start()), "нет такого токена", m[0]))
+    return sorted(found)
+
+
 src = (ROOT / "src" / "tutor.html").read_text(encoding="utf-8")
+if missed := off_tokens(src):
+    print(f"Мимо токенов: {len(missed)}. Сборка не сделана, правила в DESIGN.md")
+    sys.exit("\n".join(f"  src/tutor.html:{n}  {what}: {where[:110]}" for n, what, where in missed))
 
 # всё до первого <header> — title, meta, шрифты, стили — уходит в <head>
 split = src.find("<header")

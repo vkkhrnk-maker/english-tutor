@@ -1425,7 +1425,7 @@ function rebuildVocabSet() {
   }
 }
 const findVocab = w => { const k = String(w).toLowerCase(); return vocab.find(v => v.word.toLowerCase() === k); };
-async function saveVocab() { rebuildVocabSet(); await putMeta('vocab', vocab); counters(); }
+async function saveVocab() { rebuildVocabSet(); await putMeta('vocab', vocab); counters(); shareSoon(); }
 async function saveKnown() { await putMeta('known', [...known]); }
 /* ---------- the forms of a word: "went" and "goes" belong to "go" ----------
    Irregular ones come from the list, regular ones are built by the rules and checked against the list of frequent words */
@@ -4341,11 +4341,11 @@ function settingsSheet() {
     ${optHTML('ai', '', 'Разбор слов', { val: aiLabel() })}${optHTML('lvl', '', 'Подчёркивать редкие слова', { val: levelText[level] })}
     ${swHTML('s-auto', 'Расшифровывать на ходу', 'в книгах без текста он появляется чуть впереди того места, где вы слушаете', lsGet('et-asr-auto') !== '0')}
     <div class="sub">Данные</div>
-    ${optHTML('copy', '', 'Резервная копия', { val: lastCopy() ? dayName(lastCopy()) : 'ещё не делали' })}`, el => {
+    ${optHTML('words', '', 'Общий словарь с Homewords', { val: wordsCfg().code ? 'включён' : 'выключен' })}${optHTML('copy', '', 'Резервная копия', { val: lastCopy() ? dayName(lastCopy()) : 'ещё не делали' })}`, el => {
     const on = (a, f) => { el.querySelector(`[data-a=${a}]`).onclick = f; };
     el.querySelector('#s-auto').onclick = e => { const v = lsGet('et-asr-auto') === '0'; lsSet('et-asr-auto', v ? '1' : '0'); setSw(e.currentTarget, v); };
     bindTheme(el);
-    on('goal', () => goalSheet(me)); on('lvl', () => levelSheet(me)); on('ai', () => keySheet(undefined, me)); on('copy', () => copySheet(me));
+    on('goal', () => goalSheet(me)); on('lvl', () => levelSheet(me)); on('ai', () => keySheet(undefined, me)); on('copy', () => copySheet(me)); on('words', () => homeSheet(me));
     on('newd', () => openSheet('Новых карточек в день', `<p>Столько новых слов приходит на повторение за день. Остальные подождут, а уже начатые повторяются всегда.</p><div class="picks five">${[5, 10, 20, 30, 50].map(n => `<button data-n="${n}" class="${n === newPerDay() ? 'sel' : ''}" aria-pressed="${n === newPerDay()}">${n}</button>`).join('')}</div>`, e2 => {
       e2.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { lsSet('et-newday', b.dataset.n); session = null; render(); sheetL.back(); });
     }, { back: me }));
@@ -4655,7 +4655,7 @@ async function copyFiles(sound) {
 function saveFile(file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 function copySheet(back) {
   let job = 0, file = null, sound = false;
-  openSheet('Резервная копия', `<div class="box"><b>Всё хранится только на этом телефоне</b><p>Если удалить приложение или потерять телефон, пропадут книги, слова и прогресс. Копию можно положить в «Файлы» или отправить себе в чат.</p><button class="btn primary" id="cp-do" disabled>Готовлю копию</button></div>
+  openSheet('Резервная копия', `<div class="box"><b>${wordsCfg().code ? 'Книги хранятся' : 'Всё хранится'} только на этом телефоне</b><p>Если удалить приложение или потерять телефон, пропадут книги${wordsCfg().code ? '' : ', слова'} и прогресс. Копию можно положить в «Файлы» или отправить себе в чат.</p><button class="btn primary" id="cp-do" disabled>Готовлю копию</button></div>
     <p class="cap" id="cp-cap"></p><div id="cp-sw"></div>${optHTML('restore', '', 'Восстановить из копии', { sub: 'на новом телефоне или после переустановки' })}`, el => {
     const btn = el.querySelector('#cp-do'), cap = el.querySelector('#cp-cap'), live = my => my === job && btn.isConnected;
     const note = () => { cap.textContent = `В файле ${listed([books.length && nBooks(onShelf().length), vocab.length && nWords(vocab.length), marks.length && nMarks(marks.length), Object.keys(days).length && nDays(Object.keys(days).length)].filter(Boolean)) || 'пока пусто'}. ${lastCopy() ? `Последняя копия: ${dayName(lastCopy())}.` : 'Копию ещё не делали.'}${aiKey() ? ' Ключ ИИ в файл не попадает.' : ''}`; };
@@ -5205,6 +5205,105 @@ addEventListener('keydown', e => {
   else if ((e.key === 'l' || e.key === 'д') && readerOpen()) loop ? loopOff() : loopOn();
 });
 
+/* ---------- one vocabulary with Homewords: words travel through its server, books and their sound stay here ----------
+   The account is the same: an email and a code from the letter. What a word looks like on the way is in vendor/words.mjs */
+const WORDS_KEY = 'et-words', WORDS_URL = 'https://homework-sync-vika.fly.dev';
+const wordsCfg = () => { try { return JSON.parse(lsGet(WORDS_KEY)) || {}; } catch { return {}; } };
+const wordsURL = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && lsGet('et-words-url') || WORDS_URL;   // another server only for a page opened on the computer itself
+let vocabRead = false, wordsBusy = null, wordsT, wordsAt = 0;
+const shareSoon = (wait = 2500) => { if (!vocabRead || !wordsCfg().code) return; clearTimeout(wordsT); wordsT = setTimeout(() => shareWords().catch(() => {}), wait); };
+async function wordsAsk(path, body, code) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const r = await fetch(wordsURL() + path, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', ...(code ? { Authorization: 'Bearer ' + code } : {}) }, body: JSON.stringify(body) });
+    return { ...await r.json().catch(() => ({})), ok: r.ok, status: r.status };
+  } catch { return { ok: false, error: 'offline' }; } finally { clearTimeout(t); }
+}
+const shareWords = () => wordsBusy ||= shareRun().finally(() => { wordsBusy = null; });
+async function shareRun() {
+  const { code } = wordsCfg(); if (!code || !vocabRead) return 0;
+  const W = await import('./vendor/words.mjs'), hasPart = k => books.some(b => b.parts.some(p => p.key === k)), look1 = v => W.print(W.toShared(v));
+  let news = 0;
+  for (let turn = 0; turn < 3; turn++) {
+    let was = await getMeta('words'); if (was?.code !== code) was = { code, seen: {}, gone: {} };
+    const { send, gone } = W.outgoing(vocab, was.seen, was.gone, Date.now());
+    if (turn && !send.length && Object.keys(gone).every(id => was.gone[id])) break;
+    const then = new Map(vocab.map(v => [v.id, look1(v)])), m = await wordsAsk('/api/state', { vocab: send, deleted: gone }, code);
+    if (!m.ok || !Array.isArray(m.vocab)) throw { code: m.status === 401 ? 'code' : 'offline' };
+    if (wordsCfg().code !== code) return 0;   // signed out while the answer was on its way
+    const seen = {}, { words, drop } = W.unite(m.vocab), here = new Map(vocab.map(v => [v.id, v])), dead = m.deleted || {};
+    for (const o of m.vocab) { seen[o.id] = { h: look1(W.fromShared(o, hasPart)) }; delete gone[o.id]; }
+    const moved = id => then.get(id) !== (here.has(id) ? look1(here.get(id)) : undefined);   // changed on the phone during the exchange: the next turn sends it
+    const got = new Set(words.map(o => o.id)), n0 = news;
+    for (const o of words) {
+      const v = here.get(o.id); if (moved(o.id)) continue;
+      const x = W.fromShared(o, hasPart); if (v && look1(v) === look1(x)) continue;
+      if (v) { for (const k in v) if (!(k in x)) delete v[k]; Object.assign(v, x); } else vocab.push(x);   // the same object: an open card holds on to it
+      news++;
+    }
+    const n = vocab.length; vocab = vocab.filter(v => got.has(v.id) || moved(v.id) || !drop.includes(v.id) && !dead[v.id]); news += n - vocab.length;
+    if (news > n0) { vocab.sort((a, b) => (b.added || 0) - (a.added || 0)); rebuildVocabSet(); await putMeta('vocab', vocab); }
+    await putMeta('words', { code, seen, gone });
+  }
+  wordsAt = Date.now();
+  if (news) { counters(); if (tr && readerOpen()) paint(); else if (!sheetL && !session && (curTab === 'vocab' && document.activeElement?.id !== 'v-q' || curTab === 'cards')) render(); }
+  return news;
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (wordsT) { clearTimeout(wordsT); wordsT = 0; shareSoon(0); } } else if (Date.now() - wordsAt > 6e4) shareSoon(300); });
+addEventListener('online', () => shareSoon(300));
+
+const WORDS_SAY = { bad_email: 'Проверьте почту: нужны @ и домен', offline: 'Нет связи с сервером. Проверьте интернет', mail: 'Письмо не ушло. Попробуйте через минуту', expired: 'Код устарел. Отправьте новый' };
+function homeSheet(back, email = '') {
+  const cfg = wordsCfg();
+  if (cfg.code) return openSheet('Общий словарь', `<p>Слова из книг и из Homewords лежат вместе и повторяются по одному расписанию. Книги и их звук остаются только на этом телефоне.</p>
+    <div class="box"><b>${esc(cfg.email)}</b><p id="ws-n">${nWords(vocab.length)} в словаре</p><button class="btn primary" data-a="go">Обновить сейчас</button></div>
+    <p class="cap">Обычно слова обновляются сами, когда приложение открыто и есть интернет.</p>
+    ${optHTML('out', '', 'Отключить на этом телефоне', { sub: 'слова останутся и здесь, и в Homewords', dz: true })}`, el => {
+    const go = el.querySelector('[data-a=go]'), n = el.querySelector('#ws-n');
+    go.onclick = async () => {
+      go.disabled = true; go.textContent = 'Обновляю';
+      try { await shareWords(); n.textContent = `${nWords(vocab.length)} в словаре`; toast('Словарь обновлён'); }
+      catch (e) { toast(e?.code === 'code' ? 'Сервер не узнал вход. Отключите словарь и войдите ещё раз' : WORDS_SAY.offline, 4000); }
+      go.disabled = false; go.textContent = 'Обновить сейчас';
+    };
+    el.querySelector('[data-a=out]').onclick = () => { try { localStorage.removeItem(WORDS_KEY); } catch {} toast('Общий словарь отключён'); if (back) back(); else closeSheet(); };
+  }, { back });
+  openSheet('Общий словарь', `<p>Слова из книг появятся в Homewords, а слова из уроков здесь. Войдите по той же почте, что и в Homewords. Пароль не нужен: придёт код.</p>
+    <div class="field"><label for="ws-in">Почта</label><input class="inp" id="ws-in" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(email)}"></div>
+    <div class="k-st" role="status"></div>
+    <div class="acts"><button class="btn primary" data-a="ok">Получить код</button></div>
+    <p class="cap k-cap">На сервер Homewords уйдут слова, переводы и фразы, в которых они встретились. Книги и их звук никуда не отправляются.</p>`, el => {
+    const inp = el.querySelector('#ws-in'), ok = el.querySelector('[data-a=ok]'), say = t => { el.querySelector('.k-st').innerHTML = t ? `<p>${t}</p>` : ''; };
+    inp.oninput = () => say(); inp.onkeydown = e => { if (e.key === 'Enter') ok.click(); };
+    ok.onclick = async () => {
+      const mail = inp.value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mail)) { say(WORDS_SAY.bad_email); inp.focus(); return; }
+      say(); ok.disabled = true; ok.textContent = 'Отправляю';
+      const r = await wordsAsk('/api/auth/start', { email: mail, lang: 'ru' }); if (!ok.isConnected) return;
+      ok.disabled = false; ok.textContent = 'Получить код';
+      if (r.ok || r.error === 'wait') wordsCode(back, mail); else say(WORDS_SAY[r.error] || WORDS_SAY.mail);
+    };
+  }, { back });
+}
+function wordsCode(back, email) {
+  openSheet('Код из письма', `<p>Отправлен на ${esc(email)}. Письмо может идти минуту.</p>
+    <div class="field"><input class="inp" id="ws-c" aria-label="Код из письма" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 цифр"></div>
+    <div class="k-st" role="status"></div>
+    <div class="acts"><button class="btn primary" data-a="ok">Войти</button></div>`, el => {
+    const inp = el.querySelector('#ws-c'), ok = el.querySelector('[data-a=ok]'), say = t => { el.querySelector('.k-st').innerHTML = t ? `<p>${t}</p>` : ''; };
+    inp.focus({ preventScroll: true });
+    inp.oninput = () => { inp.value = inp.value.replace(/\D/g, ''); say(); if (inp.value.length === 6) ok.click(); };
+    ok.onclick = async () => {
+      if (ok.disabled) return; if (inp.value.length < 6) { say('В коде шесть цифр'); return; }
+      ok.disabled = true; ok.textContent = 'Вхожу';
+      const r = await wordsAsk('/api/auth/verify', { email, code: inp.value }); if (!ok.isConnected) return;
+      if (!r.ok || !r.code) { ok.disabled = false; ok.textContent = 'Войти'; inp.value = ''; say(r.error === 'bad_code' ? `Код не подходит.${r.left ? ` Осталось попыток: ${r.left}` : ''}` : WORDS_SAY[r.error] || WORDS_SAY.offline); return; }
+      lsSet(WORDS_KEY, JSON.stringify({ code: r.code, email }));
+      try { await shareWords(); toast('Словарь теперь общий'); } catch { toast('Вы вошли. Слова появятся, когда будет связь', 4000); }
+      if (ok.isConnected) homeSheet(back);
+    };
+  }, { back: () => homeSheet(back, email) });
+}
+
 /* ---------- boot ---------- */
 // the last book is opened behind the scenes: its sentence is on the shelf and the first tap already plays.
 // The colours of the covers are prepared too: a picture decoded while a book opens would make it stumble
@@ -5214,12 +5313,12 @@ async function warmUp() {
 }
 (async () => {
   try { books = await allBooks() || []; } catch { books = []; }
-  try { vocab = (await getMeta('vocab')) || []; marks = (await getMeta('marks')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; } catch {}
+  try { vocab = (await getMeta('vocab')) || []; marks = (await getMeta('marks')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; vocabRead = true; } catch {}
   rebuildVocabSet(); render(); warmUp();
   loadFrequency().then(paint);
   await loadCatalog(); if (curTab === 'books' && !readerOpen()) render(); else if (mute()) drawDrill();
   if (location.hash === '#demo' || location.hash === '#holmes') { history.replaceState(null, '', location.pathname); const c = catalog.find(x => x.id === 'holmes'); if (c) addFromLibrary(c, true); }
-  setTimeout(fsrsReady, 1500);
+  setTimeout(fsrsReady, 1500); shareSoon(2000);
 })();
 })();
 </script>

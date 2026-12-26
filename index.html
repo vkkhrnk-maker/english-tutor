@@ -3312,7 +3312,8 @@ function moreSheet() {
     ${swHTML('m-shadow', 'Тень', 'пауза после каждой фразы: повторите её вслух, а телефон покажет, какие слова он разобрал', shadow)}
     ${swHTML('m-blind', 'На слух без текста', 'слова скрыты, после каждого куска проверяете себя', blind)}
     ${optHTML('dict', '', 'Диктант', { sub: 'слушаете фразу и записываете её' })}
-    ${optHTML('quiz', '', 'Вопросы по содержанию', { sub: !ask ? 'появятся, когда прослушаете хотя бы пару минут' : aiKey() ? `три ответа на выбор, по ${spanText(b, ask)}` : 'три ответа на выбор. Составляет Gemini, ключ бесплатный', off: !ask })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
+    ${optHTML('quiz', '', 'Вопросы по содержанию', { sub: !ask ? 'появятся, когда прослушаете хотя бы пару минут' : aiKey() ? `три ответа на выбор, по ${spanText(b, ask)}` : 'три ответа на выбор. Составляет Gemini, ключ бесплатный', off: !ask })}
+    ${optHTML('lesson', '', 'Урок по главе', { sub: ask ? 'ваши слова, упражнения и пересказ, откроется в Homewords' : 'появится, когда прослушаете хотя бы пару минут', off: !ask })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
     <div class="sub">Книга</div>
     ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))}\u00a0МБ` : '', end: true }) : ''}${b.libId ? '' : optHTML('exact', 'book', 'Точный текст', { val: b.txt ? 'сверен с книгой' : '' })}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
     const on = (a, f) => { const x = el.querySelector(a); if (x) x.onclick = f; };
@@ -3321,6 +3322,7 @@ function moreSheet() {
     on('#m-loop', () => { closeSheet(); loop ? loopOff() : loopOn(); });
     on('#m-shadow', () => { toggleShadow(); sync(); }); on('#m-blind', () => { toggleBlind(); sync(); });
     on('[data-a=dict]', () => dictationSheet()); on('[data-a=quiz]', () => aiKey() ? quizSheet(me) : keySheet(undefined, me, () => quizSheet(me)));
+    on('[data-a=lesson]', () => lessonSheet(me));
     on('[data-a=snd]', () => { closeSheet(); b.libId ? wantSound(b) : pickSound(b); });
     on('[data-a=exact]', () => exactSheet(b, me));
     on('[data-a=tr]', () => { closeSheet(); pendingAttach = b; $('#f-files').click(); });
@@ -3833,6 +3835,37 @@ function quizSheet(back) {
     Q?.list ? card() : ask();
   }, { back, tall: true, onClose: () => clip.pause() });
 }
+/* ---------- a lesson on what you have just heard, made and done in Homewords ----------
+   The text up to your place and the words saved in it go over in the link itself, after the #: that part of an address never leaves the browser.
+   Homewords gives them to the AI. How the link is packed is in vendor/chapter.mjs */
+const HOMEWORDS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '../tutor/index.html' : '../homework/';
+async function lessonChapter(b, span) {
+  const p = b.parts[span.part], C = await import('./vendor/chapter.mjs'), all = quizLines(await getFile(p.tr).catch(() => null), 0, span.to), lines = C.tail(all);
+  if (lines.reduce((n, x) => n + x.t.split(' ').length, 0) < 80) throw { code: 'short' };
+  // the words you know least come first, then the latest
+  const from = lines[0].s, to = lines.at(-1).e, words = vocab.filter(v => v.partKey === p.key && v.sentStart >= from - 1 && v.sentStart < to).sort((x, y) => (x.reps || 0) - (y.reps || 0) || (y.added || 0) - (x.added || 0));
+  const ch = C.chapterOf({ book: b.title, author: authorOf(b), part: partIn(b, span.part), from, to, text: lines.map(x => x.t).join(' '), words: words.map(v => ({ en: v.lemma || v.word, ru: v.translation_ru, sentence: v.sentence })) });
+  return { ch, cut: lines.length < all.length, href: `${HOMEWORDS}#chapter=${await C.pack(ch)}` };
+}
+function lessonSheet(back) {
+  const b = cur, span = b && quizSpan(b); if (!span) return;
+  audio.pause();
+  openSheet('Урок по главе', `<p>Короткий урок по ${spanText(b, span)}: слова, упражнения на предложениях из книги, вопросы и пересказ вслух. Откроется в Homewords и соберётся примерно за минуту.</p>
+    <div class="box" id="ls-w"><p>Готовлю текст</p></div>
+    <div class="acts"><button class="btn primary" data-a="ok" disabled>Собрать урок</button></div>
+    <p class="cap k-cap" id="ls-cap"></p>`, async el => {
+    const box = el.querySelector('#ls-w'), ok = el.querySelector('[data-a=ok]');
+    try {
+      const { ch, cut, href } = await lessonChapter(b, span); if (!ok.isConnected) return;
+      const n = ch.words.length, len = ch.text.split(' ').length;
+      box.innerHTML = n ? `<b>${n === 1 ? 'Ваше слово отсюда' : 'Ваши слова отсюда'}</b><p class="en">${ch.words.map(w => esc(w.en)).join(', ')}</p>` : '<b>Своих слов здесь пока нет</b><p>Урок возьмёт полезные слова из текста. Чтобы были ваши, сохраняйте их, пока слушаете.</p>';
+      el.querySelector('#ls-cap').textContent = `${cut ? `Часть длинная, в урок войдут последние ${human(ch.to - ch.from)}. ` : ''}ИИ получит этот текст (${nWords(len)})${n ? ' и ваши слова с переводами' : ''} через сервер Homewords, на сервере текст не хранится. Звук и остальная книга останутся на телефоне.`;
+      ok.disabled = false; ok.onclick = () => { openLink(href); closeSheet(); };
+    } catch (e) {
+      if (box.isConnected) box.innerHTML = e?.code === 'short' ? '<b>Здесь пока мало текста</b><p>Послушайте ещё немного, и урок будет из чего собрать.</p>' : '<b>Текст не открылся</b><p>Закройте окно и попробуйте ещё раз.</p>';
+    }
+  }, { back });
+}
 /* ---------- explanations: AI (Claude / Gemini by your key) or the free dictionary ---------- */
 const WORD_SCHEMA = { type: 'object', properties: { expression: { type: 'string' }, lemma: { type: 'string' }, pos: { type: 'string' }, translation_ru: { type: 'string' }, meaning_en: { type: 'string' }, example: { type: 'string' }, note: { type: 'string' } }, required: ['expression', 'lemma', 'pos', 'translation_ru', 'meaning_en', 'example', 'note'], additionalProperties: false };
 const SENT_SCHEMA = { type: 'object', properties: { translation_ru: { type: 'string' }, note: { type: 'string' } }, required: ['translation_ru', 'note'], additionalProperties: false };
@@ -4117,10 +4150,10 @@ function cardForm(v, word = '') {
 }
 
 /* ---------- flashcards: FSRS scheduling, four task types ---------- */
-let fsrsLib = null, fsrsInst = null;
+let fsrsLib = null, fsrsInst = null, cardLib = null;   // cardLib: what the cards share with Homewords
 async function fsrsReady() {
   if (fsrsInst) return true;
-  try { fsrsLib = await import('./vendor/ts-fsrs.mjs'); fsrsInst = fsrsLib.fsrs(fsrsLib.generatorParameters({ enable_fuzz: true, learning_steps: ['10m'], relearning_steps: ['10m'] })); return true; }
+  try { [fsrsLib, cardLib] = await Promise.all([import('./vendor/ts-fsrs.mjs'), import('./vendor/cards.mjs')]); fsrsInst = cardLib.engine(fsrsLib); return true; }
   catch { return false; }
 }
 const RATING = () => [fsrsLib.Rating.Again, fsrsLib.Rating.Hard, fsrsLib.Rating.Good, fsrsLib.Rating.Easy];
@@ -4163,13 +4196,6 @@ function pickTask(v) {
   if (m === 'listen' && t.includes('listen')) return 'listen';
   if (m === 'quick') return 'rec';
   return t.includes('cloze') ? 'cloze' : t.includes('recall') ? 'recall' : 'rec';
-}
-const normAns = x => String(x || '').toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
-function editDist(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
 }
 // letters of the answer that are out of place
 function diffLetters(a, want) {
@@ -4245,9 +4271,8 @@ function showCard(how) {
   if (!typed) { cardActs('<button class="btn primary" id="c-open">Показать перевод</button>'); $('#c-open').onclick = $('#c-a').onclick = () => openCard(); return; }
   cardActs('<button class="btn onc" id="c-dunno">Не знаю</button><button class="btn primary" id="c-check">Проверить</button>');
   const inp = $('#c-in'), check = () => {
-    const a = normAns(inp.value), want = normAns(v.word); if (!a) { inp.focus(); anim(inp.parentElement, [{ transform: 'none' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], MS.near); return; }
-    const dist = editDist(a, want);
-    s.answer = { text: inp.value.trim(), ok: a === want ? 'ok' : (want.length > 3 && dist <= 1) || (want.length > 7 && dist <= 2) ? 'almost' : 'no' };
+    if (!cardLib.normAns(inp.value)) { inp.focus(); anim(inp.parentElement, [{ transform: 'none' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], MS.near); return; }
+    s.answer = { text: inp.value.trim(), ok: cardLib.judge(inp.value, v.word) };
     openCard(); if (s.answer.ok !== 'no') sayWord(v, $('#c-say'));
   };
   inp.oninput = () => { inp.style.width = Math.max(6, inp.value.length + .5) + 'ch'; };

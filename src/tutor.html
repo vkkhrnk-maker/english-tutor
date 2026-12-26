@@ -2086,9 +2086,11 @@ audio.addEventListener('ended', () => {
   toast(`«${cur.title}» дослушана`, 6000, aiKey() && quizSpan(cur) && { label: 'Вопросы', fn: () => quizSheet() });
 });
 function autoTranscribe() {
-  if (!cur || trJob || lsGet('et-asr-auto') === '0' || lsGet('et-asr-ready') !== '1') return;
+  if (!cur || trJob) return;
   const p = cur.parts[cur.pos.part];
-  if (p && (!p.tr || p.trPartial)) { startTranscription(cur, [cur.pos.part], true); toast('Расшифровываю на опережение: текст появится там, где вы слушаете', 3500); }
+  if (p && asrName() === 'quick' && !lsGet('et-asr-told') && !cur.libId && weakPart(p)) { const b = cur; lsSet('et-asr-told', '1'); toast('Текст этой книги можно сделать точнее', 9000, { label: 'Как', fn: () => betterSheet(b) }); }
+  if (lsGet('et-asr-auto') === '0' || lsGet('et-asr-ready') !== '1') return;
+  if (p && (!p.tr || p.trPartial || p.redo)) { startTranscription(cur, [cur.pos.part], true); toast(p.redo ? 'Продолжаю улучшать текст' : 'Расшифровываю на опережение: текст появится там, где вы слушаете', 3500); }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { wake(); tick(); } });
 addEventListener('pagehide', () => { save(); putMeta('days', days); });
@@ -3299,7 +3301,7 @@ function moreSheet() {
     ${optHTML('quiz', '', 'Вопросы по содержанию', { sub: !ask ? 'появятся, когда прослушаете хотя бы пару минут' : aiKey() ? `три ответа на выбор, по ${spanText(b, ask)}` : 'три ответа на выбор. Составляет Gemini, ключ бесплатный', off: !ask })}
     ${optHTML('lesson', '', 'Урок по главе', { sub: ask ? 'ваши слова, упражнения и пересказ, откроется в Homewords' : 'появится, когда прослушаете хотя бы пару минут', off: !ask })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
     <div class="sub">Книга</div>
-    ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))}\u00a0МБ` : '', end: true }) : ''}${b.libId ? '' : optHTML('exact', 'book', 'Точный текст', { val: b.txt ? 'сверен с книгой' : '' })}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
+    ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))}\u00a0МБ` : '', end: true }) : ''}${b.libId ? '' : `${b.parts.some(weakPart) ? optHTML('better', 'lines', 'Улучшить текст') : ''}${optHTML('exact', 'book', 'Точный текст', { val: b.txt ? 'сверен с книгой' : '' })}`}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
     const on = (a, f) => { const x = el.querySelector(a); if (x) x.onclick = f; };
     const sync = () => { setSw(el.querySelector('#m-shadow'), shadow); setSw(el.querySelector('#m-blind'), blind); };
     on('[data-a=words]', wordsSheet);
@@ -3308,7 +3310,7 @@ function moreSheet() {
     on('[data-a=dict]', () => dictationSheet()); on('[data-a=quiz]', () => aiKey() ? quizSheet(me) : keySheet(undefined, me, () => quizSheet(me)));
     on('[data-a=lesson]', () => lessonSheet(me));
     on('[data-a=snd]', () => { closeSheet(); b.libId ? wantSound(b) : pickSound(b); });
-    on('[data-a=exact]', () => exactSheet(b, me));
+    on('[data-a=better]', () => betterSheet(b, me)); on('[data-a=exact]', () => exactSheet(b, me));
     on('[data-a=tr]', () => { closeSheet(); pendingAttach = b; $('#f-files').click(); });
     on('[data-a=cover]', () => { closeSheet(); pickCover(b); });
     on('[data-a=edit]', () => openSheet('Название и автор', `<div class="field"><label for="e-t">Название</label><input class="inp" id="e-t" value="${esc(b.title)}"></div><div class="field"><label for="e-a">Автор</label><input class="inp" id="e-a" value="${esc(authorOf(b))}"></div><div class="acts"><button class="btn primary" id="e-ok">Сохранить</button></div>`, e2 => {
@@ -4348,12 +4350,12 @@ function settingsSheet() {
     ${optHTML('goal', '', 'Цель на день', { val: `${goalMin()} мин` })}${optHTML('newd', '', 'Новых карточек в день', { val: newPerDay() })}
     <div class="sub">Перевод и текст</div>
     ${optHTML('ai', '', 'Разбор слов', { val: aiLabel() })}${optHTML('lvl', '', 'Подчёркивать редкие слова', { val: levelText[level] })}
-    ${swHTML('s-auto', 'Расшифровывать на ходу', 'в книгах без текста он появляется чуть впереди того места, где вы слушаете', lsGet('et-asr-auto') !== '0')}
+    ${swHTML('s-auto', 'Расшифровывать на ходу', 'в книгах без текста он появляется чуть впереди того места, где вы слушаете', lsGet('et-asr-auto') !== '0')}${fineOk ? optHTML('asr', '', 'Распознавание', { val: asrName() === 'fine' ? 'точное' : 'быстрое' }) : ''}
     <div class="sub">Данные</div>
     ${optHTML('words', '', 'Общий словарь с Homewords', { val: wordsCfg().code ? 'включён' : 'выключен' })}${optHTML('copy', '', 'Резервная копия', { val: lastCopy() ? dayName(lastCopy()) : 'ещё не делали' })}`, el => {
     const on = (a, f) => { el.querySelector(`[data-a=${a}]`).onclick = f; };
     el.querySelector('#s-auto').onclick = e => { const v = lsGet('et-asr-auto') === '0'; lsSet('et-asr-auto', v ? '1' : '0'); setSw(e.currentTarget, v); };
-    bindTheme(el);
+    bindTheme(el); if (fineOk) on('asr', () => modelSheet(me));
     on('goal', () => goalSheet(me)); on('lvl', () => levelSheet(me)); on('ai', () => keySheet(undefined, me)); on('copy', () => copySheet(me)); on('words', () => homeSheet(me));
     on('newd', () => openSheet('Новых карточек в день', `<p>Столько новых слов приходит на повторение за день. Остальные подождут, а уже начатые повторяются всегда.</p><div class="picks five">${[5, 10, 20, 30, 50].map(n => `<button data-n="${n}" class="${n === newPerDay() ? 'sel' : ''}" aria-pressed="${n === newPerDay()}">${n}</button>`).join('')}</div>`, e2 => {
       e2.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { lsSet('et-newday', b.dataset.n); session = null; render(); sheetL.back(); });
@@ -4361,26 +4363,39 @@ function settingsSheet() {
   });
 }
 
-/* ---------- transcription on the phone: Whisper with word timestamps, 30-second chunks ---------- */
-const ASR_MODEL = 'onnx-community/whisper-base.en_timestamped';
-const asrMB = () => navigator.gpu ? 200 : 80;   // the graphics chip needs the bigger files, and answers several times faster
+/* ---------- transcription on the phone: Whisper with word timestamps, windows of up to 30 seconds ----------
+   Two models. On four LibriVox recordings the fine one made about a quarter fewer mistakes, but it needs a graphics chip that counts in halves (shader-f16);
+   the quick one works everywhere. What is on the phone already goes on working: the fine one is downloaded only when you ask for it */
+const ASR = {
+  fine: { id: 'onnx-community/whisper-small.en_timestamped', gpu: { encoder_model: 'fp16', decoder_model_merged: 'q4f16' } },
+  quick: { id: 'onnx-community/whisper-base.en_timestamped', gpu: { encoder_model: 'fp32', decoder_model_merged: 'q4' }, cpu: { encoder_model: 'q8', decoder_model_merged: 'q4' } },
+};
+let fineOk = false, gpuOk = false; const fineAsked = navigator.gpu ? navigator.gpu.requestAdapter().then(a => { gpuOk = !!a; fineOk = !!a?.features.has('shader-f16'); }).catch(() => {}) : Promise.resolve();
+// the page died twice while a model was being unpacked: this phone has too little memory for it, a lighter one is next
+if (+lsGet('et-asr-try') > 1) { if (lsGet('et-asr-model') === 'quick') lsSet('et-asr-cpu', 'light'); lsSet('et-asr-model', 'quick'); lsSet('et-asr-try', '0'); lsSet('et-asr-told', '1'); }
+const asrName = () => { const m = lsGet('et-asr-model'); return fineOk && (m === 'fine' || !m && lsGet('et-asr-ready') !== '1') ? 'fine' : 'quick'; };
+// without a graphics chip the quick model used to have a light decoder, which lost whole sentences: twice as many mistakes.
+// A phone that has it keeps it until you ask for a better text, a phone that can't hold the other one gets it
+const asrLight = () => !gpuOk && (lsGet('et-asr-cpu') === 'light' || lsGet('et-asr-ready') === '1' && lsGet('et-asr-cpu') !== 'full');
+const asrMB = (m = asrName()) => m === 'fine' ? 325 : gpuOk ? 200 : lsGet('et-asr-cpu') === 'light' ? 80 : 150;
 const ASR_WORKER = `
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.0/+esm';
 env.allowLocalModels = false;
-let pipe = null, device = null;
-async function load(model, id, noGpu) {
+let pipe = null, device = null, loaded = '';
+async function load({ key, id: model, gpu, cpu }, id, noGpu) {
+  if (pipe) { const old = pipe; pipe = null; await old.dispose(); } loaded = key;
   const progress_callback = p => { if (p.status === 'progress' && p.total) self.postMessage({ id, type: 'download', file: p.file, loaded: p.loaded, total: p.total }); };
   if (!noGpu && self.navigator.gpu) {
     try {
       const adapter = await self.navigator.gpu.requestAdapter();
       if (adapter) {
-        pipe = await pipeline('automatic-speech-recognition', model, { device: 'webgpu', dtype: { encoder_model: 'fp32', decoder_model_merged: 'q4' }, progress_callback });
+        pipe = await pipeline('automatic-speech-recognition', model, { device: 'webgpu', dtype: gpu, progress_callback });
         device = 'webgpu'; return;
       }
     } catch (e) { pipe = null; }
   }
   env.backends.onnx.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, (self.navigator.hardwareConcurrency || 2) - 1)) : 1;
-  pipe = await pipeline('automatic-speech-recognition', model, { dtype: 'q8', device: 'wasm', progress_callback });
+  pipe = await pipeline('automatic-speech-recognition', cpu.id, { dtype: cpu.dtype, device: 'wasm', progress_callback });
   device = 'wasm-' + env.backends.onnx.wasm.numThreads;
 }
 // one job at a time: your voice may come while a chapter is being transcribed
@@ -4388,12 +4403,12 @@ let turn = Promise.resolve();
 self.onmessage = e => { turn = turn.then(() => run(e.data)); };
 async function run({ id, model, audio }) {
   try {
-    if (!pipe) await load(model, id, false);
+    if (!pipe || loaded !== model.key) await load(model, id, false);
     let out;
     try { out = await pipe(audio, { return_timestamps: 'word' }); }
     catch (err) {
       if (device !== 'webgpu') throw err;
-      pipe = null; await load(model, id, true);              // the GPU path failed: fall back to the CPU
+      await load(model, id, true);              // the GPU path failed: fall back to the CPU
       out = await pipe(audio, { return_timestamps: 'word' });
     }
     self.postMessage({ id, type: 'done', chunks: (out && out.chunks) || [], device });
@@ -4401,7 +4416,8 @@ async function run({ id, model, audio }) {
 }`;
 let asrWorker = null, asrSeq = 0, asrDevice = '';
 const asrJobs = new Map();
-function asrRun(audio, onDownload) {
+async function asrRun(audio, onDownload) {
+  await fineAsked; const name = asrName(), light = asrLight(), files = {}; lsSet('et-asr-model', name); if (!light && !gpuOk) lsSet('et-asr-cpu', 'full'); let unpacking = false;
   if (!asrWorker) {
     asrWorker = new Worker(URL.createObjectURL(new Blob([ASR_WORKER], { type: 'text/javascript' })), { type: 'module' });
     asrWorker.onmessage = e => asrJobs.get(e.data.id)?.(e.data);
@@ -4410,10 +4426,14 @@ function asrRun(audio, onDownload) {
   const id = ++asrSeq;
   return new Promise((res, rej) => {
     asrJobs.set(id, m => {
-      if (m.type === 'download') onDownload?.(m);
-      else { asrJobs.delete(id); if (m.device) asrDevice = m.device; m.type === 'done' ? res(m.chunks) : rej(new Error(m.message)); }
+      if (m.type === 'download') {
+        onDownload?.(m); files[m.file] = m.loaded >= m.total; const big = Object.keys(files).filter(f => /\.onnx/.test(f));
+        if ((name === 'fine' || !gpuOk && !light) && !unpacking && big.length > 1 && big.every(f => files[f])) { unpacking = true; lsSet('et-asr-try', String((+lsGet('et-asr-try') || 0) + 1)); }
+      } else { asrJobs.delete(id); if (unpacking) lsSet('et-asr-try', '0'); if (m.device) asrDevice = m.device;
+        if (name === 'fine' && /^wasm/.test(m.device)) { lsSet('et-asr-model', 'quick'); lsSet('et-asr-told', '1'); }   // the chip refused the fine model, the quick one has done the work
+        m.type === 'done' ? res(m.chunks) : rej(new Error(m.message)); }
     });
-    asrWorker.postMessage({ id, model: ASR_MODEL, audio }, [audio.buffer]);
+    asrWorker.postMessage({ id, model: { key: name + light, id: ASR[name].id, gpu: ASR[name].gpu, cpu: { id: ASR.quick.id, dtype: light ? 'q8' : ASR.quick.cpu } }, audio }, [audio.buffer]);
   });
 }
 // MP3: режем только нужный кусок по границам кадров, чтобы не декодировать всю главу
@@ -4431,16 +4451,40 @@ function mp3FrameLen(b, i) {
   if (!sr || !br) return 0;
   return Math.floor((ver===3 ? 144000 : 72000) * br / sr) + pad;
 }
-async function mp3Slice(blob, start, end, duration) {
-  const a0 = await mp3AudioStart(blob);
-  const bps = (blob.size - a0) / duration;
-  let b0 = Math.max(a0, Math.floor(a0 + start * bps)), b1 = Math.min(blob.size, Math.ceil(a0 + end * bps));
-  const win = new Uint8Array(await blob.slice(b0, Math.min(blob.size, b0 + 8192)).arrayBuffer());
-  for (let i = 0; i + 4 < win.length; i++) {
-    const L = mp3FrameLen(win, i);
-    if (L && (i + L + 4 > win.length || mp3FrameLen(win, i + L))) { b0 += i; break; }
+// where the seconds lie in the file: a mark about every half a second. Counted from bytes they would drift, because a recording
+// may have a variable bit rate, a picture at the end or a wrong length in its transcript, and the words would go off the voice
+async function mp3Map(blob) {
+  const pos = [], time = []; let off = await mp3AudioStart(blob), t = 0, next = 0;
+  while (off < blob.size) {
+    const b = new Uint8Array(await blob.slice(off, off + 4194304).arrayBuffer()), last = off + b.length >= blob.size; let i = 0;
+    while (i + 4 <= b.length) {
+      const L = mp3FrameLen(b, i); if (L && i + L + 4 > b.length && !last) break;
+      if (!L || i + L + 4 <= b.length && !mp3FrameLen(b, i + L)) { i++; continue; }
+      if (!pos.length && /Xing|Info|VBRI/.test(String.fromCharCode(...b.subarray(i, i + 48)))) { i += L; continue; }   // a silent frame with the table of contents
+      if (t >= next) { pos.push(off + i); time.push(t); next = t + .5; }
+      t += mp3Time(b, i); i += L;
+    }
+    if (!i) break; off += i;
   }
-  return blob.slice(b0, b1, 'audio/mpeg');
+  return { pos, time, d: t };
+}
+// the sound from a to z seconds, 16 kHz: a little more is decoded, because the first frames of a piece lean on the ones before them
+async function mp3Pcm(blob, map, a, z) {
+  const { pos, time } = map; let i = 0; while (i + 1 < pos.length && time[i + 1] <= a - .2) i++;
+  let j = i; while (j < pos.length && time[j] < z + .2) j++;
+  const pcm = await decode16k(await blob.slice(pos[i], pos[j] ?? blob.size, 'audio/mpeg').arrayBuffer()), from = Math.max(0, Math.round((a - time[i]) * 16000));
+  return pcm.slice(from, from + Math.round((z - a) * 16000));
+}
+// the browser's own resampler hears more than an average of neighbours does
+async function decode16k(bytes) {
+  let ctx; try { ctx = new OfflineAudioContext(1, 1, 16000); } catch { ctx = new OfflineAudioContext(1, 1, 44100); }
+  return toMono16k(await ctx.decodeAudioData(bytes));
+}
+// the quietest fifth of a second, better near the middle: windows that meet there don't cut a word in two
+function quietest(pcm) {
+  const H = 160, W = 20, n = Math.floor(pcm.length / H) - W, mid = n / 2; let best = Infinity, at = Math.max(0, mid);
+  for (let i = 0; i < n; i++) { let e = 0; for (let k = i * H; k < (i + W) * H; k += 2) e += pcm[k] * pcm[k]; e *= 1 + .15 * Math.abs(i - mid) / mid; if (e < best) { best = e; at = i; } }
+  return (at + W / 2) * H / 16000;
 }
 function toMono16k(buf) {
   const n = buf.numberOfChannels, len = buf.length, mono = new Float32Array(len);
@@ -4466,20 +4510,19 @@ function wordsToCompact(words, d, partial, upTo) {
   return { d, s: segs, partial: !!partial, upTo };
 }
 let trJob = null;   // { bookId, part, done, total, speed, stop, queue: [part indexes], dl }
-const STEP = 28, WIN = 30;
+const STEP = 28, SLACK = .5, EDGE = 1;   // the model hears a second more on both sides, and two windows meet in a pause within half a second of every 28th second
 async function transcribePart(b, i) {
   const p = b.parts[i];
   const blob = await getFile(p.key);
   if (!blob) throw new Error('nofile');
   if (!(/mpeg|mp3/i.test(blob.type) || /\.mp3$/i.test(p.name))) { const h = new Uint8Array(await blob.slice(0, 3).arrayBuffer()); if (!(h[0] === 0x49 && h[1] === 0x44) && !(h[0] === 0xFF)) throw new Error('notmp3'); }
-  const dur = p.duration || await mp3Duration(blob);
+  const map = await mp3Map(blob), dur = map.d; if (!map.pos.length) throw new Error('notmp3');
   const N = Math.max(1, Math.ceil((dur - 0.5) / STEP));
-  const old = p.tr ? await getFile(p.tr) : null;
-  let words = old?.partial ? old.s.flatMap(sg => sg[2]) : [];
-  const done = new Set(old?.partial ? (old.done || Array.from({ length: Math.round((old.upTo || 0) / STEP) }, (_, k) => k)) : []);
-  trJob.total = dur;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  const ctx = new Ctx();
+  await fineAsked; const model = asrName(), old = p.tr ? await getFile(p.tr) : null, whole = !!old && !old.partial;   // whole: the text is all there and is being improved, window by window
+  let words = old ? heardOf(old).map(w => w.slice(0, 3)) : [];
+  const done = new Set(old && old.m === model && (old.partial || old.redo) ? old.done : []), cuts = new Map([[0, 0], [N, dur]]);
+  const cutAt = async k => { if (!cuts.has(k)) { const a = k * STEP - SLACK; cuts.set(k, +Math.min(dur, a + quietest(await mp3Pcm(blob, map, a, Math.min(dur, a + 2 * SLACK)))).toFixed(2)); } return cuts.get(k); };
+  trJob.total = dur; trJob.better = whole;
   // the chunk to do next: right where you're listening, otherwise the first gap
   const nextChunk = () => {
     if (cur?.id === b.id && cur.pos.part === i && audio.src) {
@@ -4489,23 +4532,19 @@ async function transcribePart(b, i) {
     for (let k = 0; k < N; k++) if (!done.has(k)) return k;
     return -1;
   };
-  try {
-    for (let k = nextChunk(); k >= 0 && !trJob.stop; k = nextChunk()) {
-      const t0 = performance.now(), t = k * STEP, last = k === N - 1;
-      trJob.done = done.size * STEP;
-      const slice = await mp3Slice(blob, t, Math.min(dur, t + WIN), dur);
-      let pcm;
-      try { pcm = toMono16k(await ctx.decodeAudioData(await slice.arrayBuffer())); } catch { done.add(k); continue; }
-      const chunks = await asrRun(pcm, m => { trJob.dl = trJob.dl || {}; trJob.dl[m.file] = [m.loaded, m.total]; renderTrStatus(); });
+  for (let k = nextChunk(); k >= 0 && !trJob.stop; k = nextChunk()) {
+      const t0 = performance.now(); trJob.done = done.size * STEP;
+      let a, z, pcm; const from = Math.max(0, k * STEP - EDGE);
+      try { a = await cutAt(k); z = await cutAt(k + 1); pcm = await mp3Pcm(blob, map, from, Math.min(dur, k * STEP + STEP + EDGE)); } catch { a ??= k * STEP; z ??= Math.min(dur, a + STEP); pcm = new Float32Array(0); }
+      const chunks = pcm.length < 4800 ? [] : await asrRun(pcm, m => { trJob.dl = trJob.dl || {}; trJob.dl[m.file] = [m.loaded, m.total]; renderTrStatus(); });
       trJob.dl = null; lsSet('et-asr-ready', '1');
+      const fresh = [];
       for (const c of chunks) {
-        const [a, z] = c.timestamp || [];
-        if (a == null) continue;
-        if (k > 0 && a < 1) continue;                    // the previous window owns it
-        if (!last && a >= STEP + 1) continue;            // the next window owns it
-        const txt = String(c.text || '').trim(); if (!txt) continue;
-        words.push([txt, +(t + a).toFixed(2), +(t + (z ?? a + 0.3)).toFixed(2)]);
+        const [s, e] = c.timestamp || [], txt = String(c.text || '').trim(); if (s == null || !txt) continue;
+        const end = from + (e ?? s + .3), mid = (from + s + end) / 2; if (mid < a || mid >= z) continue;   // the next window owns it
+        const at = clamp(from + s, a, z - .02); fresh.push([txt, +at.toFixed(2), +Math.max(at + .02, end).toFixed(2)]);
       }
+      if (fresh.length || !whole) words = words.filter(w => w[1] < a || w[1] >= z).concat(fresh);
       done.add(k);
       if (trJob.gone) return;                            // the book was deleted meanwhile
       const took = (performance.now() - t0) / 1000;
@@ -4513,15 +4552,14 @@ async function transcribePart(b, i) {
       trJob.done = Math.min(dur, done.size * STEP);
       trJob.ahead = aheadOf(done, N);
       words.sort((x, y) => x[1] - y[1]);
-      const c = await sharpen(b, p, wordsToCompact(words, dur, done.size < N, 0)); if (cur?.id === b.id && cur.pos.part === i && tr?.list) c.w = tr.list;
-      if (c.partial) c.done = [...done];
+      const left = done.size < N, by = asrLight() ? 'light' : asrName() === model ? model : 'quick', raw = { ...wordsToCompact(words, dur, left && !whole, 0), m: by }; if (left) { raw.done = [...done]; if (whole) raw.redo = true; }
+      const c = await sharpen(b, p, raw), list = cur?.id === b.id && cur.pos.part === i && tr?.list || old?.w; if (list) c.w = list;
       await putFile(p.key + ':tr', c);
       if (!p.tr) p.tr = p.key + ':tr';
-      p.trPartial = !!c.partial; p.words = words.length; await putBook(b);
+      p.trPartial = !!c.partial; p.redo = !!c.redo; if (!left) p.m = by; p.words = words.length; await putBook(b);
       if (cur?.id === b.id && cur.pos.part === i) liveTranscript(c);
       renderTrStatus();
-    }
-  } finally { try { ctx.close(); } catch {} }
+  }
 }
 // how many seconds of text are ready right after the playhead
 function aheadOf(done, N) {
@@ -4533,7 +4571,7 @@ function aheadOf(done, N) {
 let wakeLock = null;
 async function startTranscription(b, parts, quiet) {
   if (trJob) { toast('Расшифровка уже идёт'); return; }
-  trJob = { bookId: b.id, queue: parts.slice(), part: parts[0], done: 0, total: 0, speed: 0, stop: false };
+  trJob = { bookId: b.id, queue: parts.slice(), part: parts[0], done: 0, total: 0, speed: 0, stop: false, better: false };
   if (readerOpen() && cur === b && !tr) renderReader(true); else renderTrStatus();
   try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
   let failed = '';
@@ -4546,10 +4584,10 @@ async function startTranscription(b, parts, quiet) {
   } catch (e) {
     failed = e.message === 'notmp3' ? 'Расшифровка на телефоне пока работает только с MP3' : /fetch|network|Failed to load/i.test(e.message) ? 'Не получилось скачать модель распознавания. Проверьте интернет' : 'Расшифровка остановилась из-за ошибки. Попробуйте ещё раз';
   }
-  const stopped = trJob.stop, gone = trJob.gone;
+  const stopped = trJob.stop, gone = trJob.gone, better = trJob.better;
   trJob = null;
   try { await wakeLock?.release(); } catch {} wakeLock = null;
-  if (!gone && (failed || !quiet || !stopped)) toast(failed || (stopped ? 'Расшифровка на паузе. Можно продолжить с того же места' : 'Текст готов'), 4000);
+  if (!gone && (failed || !quiet || !stopped)) toast(failed || (stopped ? 'Расшифровка на паузе. Можно продолжить с того же места' : better ? 'Текст стал точнее' : 'Текст готов'), 4000);
   if (readerOpen()) { if (cur === b) lookUi ? renderTrStatus() : renderReader(true); } else if (curTab === 'books') render();
 }
 document.addEventListener('visibilitychange', async () => { if (trJob && document.visibilityState === 'visible' && !wakeLock) { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {} } });
@@ -4558,18 +4596,43 @@ let liveT = 0, trWait = null;
 function liveTranscript(c) {
   const now = Date.now(), first = !tr;
   if (!first && (lookUi || selRange || sheetL || recState)) { trWait = { c, key: cur.parts[cur.pos.part].key }; return; }
-  if (!first && c.partial && now - liveT < 20000) return;
+  if (!first && (c.partial || c.redo) && now - liveT < 20000) return;
   liveT = now; trWait = null;
   buildTranscript(c); activeW = activeSeg = -1;
   if (readerOpen()) renderReader(!first); else if (curTab === 'books' && heroShown === cur) drawHero();
 }
 function catchUp() { const w = trWait; trWait = null; if (w && cur?.parts[cur.pos.part]?.key === w.key) liveTranscript(w.c); }
+/* the text that an older model has left can be recognised again. It stays on the page and changes window by window;
+   the place, the saved words and the phrases are kept by time, so they stay where they were */
+const weakPart = p => !!p.tr && !p.trPartial && !p.exact && !p.mute && p.m !== 'fine' && (fineOk || !p.m || p.m === 'light' && lsGet('et-asr-cpu') !== 'light');   // without a mark: made when windows were still cut by bytes
+async function weakParts(b) {   // a transcript made elsewhere is left alone: only those made here say how far they have got
+  const out = []; if (b.libId) return out;
+  for (const [i, p] of b.parts.entries()) if (weakPart(p)) { const c = await getFile(p.tr).catch(() => null); if (c && !c.exact && 'upTo' in c) out.push(i); }
+  return out;
+}
+async function betterSheet(b, back) {
+  await fineAsked; const weak = await weakParts(b), here = cur === b && weak.includes(b.pos.part), have = lsGet('et-asr-model') === 'fine';
+  const less = fineOk || !gpuOk && lsGet('et-asr-cpu') !== 'light', load = fineOk ? !have && asrMB('fine') : asrLight() && less && 125;   // the light model's first half is the same file
+  const go = parts => { if (fineOk) lsSet('et-asr-model', 'fine'); else if (less) lsSet('et-asr-cpu', 'full'); closeSheet(); startTranscription(b, parts); };
+  openSheet('Улучшить текст', !weak.length ? '<div class="box"><b>Улучшать нечего</b><p>Текст этой книги уже распознан точной моделью, взят из файла или сверен с книгой.</p></div>' : `<div class="box"><b>${fineOk ? 'Распознать заново точной моделью' : 'Распознать заново'}</b><p>${less ? 'Ошибок в словах станет меньше.' : 'Приложение теперь аккуратнее режет запись: слова не пропадают на стыках и не отстают от голоса.'} Место в книге, сохранённые слова и фразы останутся, а слушать можно сразу: текст меняется по ходу. ${load ? `Один раз скачается модель, около ${load}\u00a0МБ, лучше по Wi-Fi. ` : ''}Приложение держите открытым.</p>${trJob ? '<p>Сейчас идёт другая расшифровка, дождитесь её конца.</p>' : `<button class="btn primary" id="bt-one">${here ? 'Улучшить эту часть' : weak.length > 1 ? `Улучшить все части, ${weak.length}` : 'Улучшить'}</button>`}</div>${!trJob && here && weak.length > 1 ? `<div class="acts"><button class="btn ghost wide" id="bt-all">Все части, ${weak.length}</button></div>` : ''}
+    <p class="cap">Если у вас есть эта книга файлом epub, fb2 или txt, «Точный текст» исправит почти всё, даже имена.</p>`, el => {
+    const on = (id, f) => { const x = el.querySelector(id); if (x) x.onclick = f; };
+    on('#bt-one', () => go(here ? [b.pos.part] : weak)); on('#bt-all', () => go([b.pos.part, ...weak.filter(i => i !== b.pos.part)]));
+  }, { back });
+}
+function modelSheet(back) {
+  const now = asrName(), opt = (k, title, sub) => `<button class="opt" data-m="${k}" aria-pressed="${now === k}"><span>${title}<small>${sub}</small></span>${now === k ? I.tick : ''}</button>`;
+  openSheet('Распознавание', `<p>Так телефон превращает голос в текст, если у книги его нет. Модель скачивается один раз, звук с телефона не уходит.</p>
+    ${opt('fine', 'Точное', `меньше ошибок в словах, около ${asrMB('fine')}\u00a0МБ`)}${opt('quick', 'Быстрое', `ошибок больше, зато легче для телефона, около ${asrMB('quick')}\u00a0МБ`)}`, el => {
+    el.querySelectorAll('[data-m]').forEach(x => x.onclick = () => { lsSet('et-asr-model', x.dataset.m); lsSet('et-asr-told', '1'); sheetL?.back(); });
+  }, { back });
+}
 const trSpeed = () => trJob?.speed > 1.2 ? `Расшифровка идёт в ${trJob.speed.toFixed(1).replace('.', ',')} раза быстрее звука.` : '';
 function trStatusText() {
   if (trJob.dl) { const v = Object.values(trJob.dl), pct = v.reduce((s, x) => s + x[0], 0) / Math.max(1, v.reduce((s, x) => s + x[1], 0)); return `Скачиваю модель распознавания, ${Math.round(pct * 100)}%`; }
   const n = trJob.queue.length, left = trJob.speed ? (trJob.total - trJob.done) / trJob.speed : 0;
   const pct = trJob.total ? Math.round(trJob.done / trJob.total * 100) : 0;
-  return `Расшифровываю${n > 1 ? ` часть ${trJob.queue.indexOf(trJob.part) + 1} из ${n}` : ''}, ${pct}%. ${!audio.paused && trJob.ahead > 40 ? `Текст готов на ${human(trJob.ahead)} вперёд` : left ? `Осталось около ${human(left)}` : 'Можно слушать'}`;
+  return `${trJob.better ? 'Улучшаю текст' : 'Расшифровываю'}${n > 1 ? ` часть ${trJob.queue.indexOf(trJob.part) + 1} из ${n}` : ''}, ${pct}%. ${!audio.paused && trJob.ahead > 40 ? `Текст готов на ${human(trJob.ahead)} вперёд` : left ? `Осталось около ${human(left)}` : 'Можно слушать'}`;
 }
 function renderTrStatus() {
   const el = $('#tr-status'); if (!el) return;
@@ -5001,7 +5064,7 @@ async function readBookText(file) {
 const heardOf = c => c.s.flatMap(sg => sg[2]);
 // a part that has just been transcribed takes the words from the book, if you gave it one
 async function sharpen(b, p, c) {
-  if (!b.txt || c.partial || c.exact) return c;
+  if (!b.txt || c.partial || c.redo || c.exact) return c;
   const blocks = await getFile(b.id + ':txt'), r = blocks && exactText(heardOf(c), bookWords(blocks)); if (!r || r.share < .55) return c;
   p.exact = true; return { ...exactCompact(r.words, c.d), ...(c.w && { w: c.w }) };
 }

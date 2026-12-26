@@ -2,9 +2,9 @@
 //   node tools/exact.mjs [magi wilde …] [--hear dir] [--book dir] [--write] [--log]
 // --hear: a second recognition of the same recordings, dir/<book>-NN.json as [[word, start, end], …]; --book: downloaded texts, dir/<book>.txt
 // The alignment itself is the one the app uses for your own books (src/tutor.html, "exact text").
-// Every part also gets its new words with translations, w: [[time, how many words, dictionary form, translation], …], from tools/words.txt
+// Every part also gets its new words with translations, w: [[time, how many words, dictionary form, translation, example], …], from tools/words.txt
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import texts from './texts.mjs';
-const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), VERSION = 2, args = process.argv.slice(2);
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), VERSION = 3, args = process.argv.slice(2);
 const opt = n => { const i = args.indexOf(n); return i < 0 ? '' : args.splice(i, 2)[1]; }, flag = n => { const i = args.indexOf(n); if (i >= 0) args.splice(i, 1); return i >= 0; };
 const hearDir = opt('--hear'), bookDir = opt('--book'), write = flag('--write'), verbose = flag('--log');
 const html = fs.readFileSync(path.join(ROOT, 'src/tutor.html'), 'utf8'), a = html.indexOf('const PROSE = 1'), z = html.indexOf('/* ---------- own books', a);
@@ -28,15 +28,15 @@ function join(one, two, book) {
   }
   return { heard: [...A, ...more].sort((p, q) => p[1] - q[1]), more: more.length };
 }
-// tools/words.txt: "in the text = dictionary form: translation" under "# book part"; every entry has to stand in the text of its part
+// tools/words.txt: "in the text = dictionary form: translation // example" under "# book part"; every entry has to stand in the text of its part
 const lists = {}; { let to; for (const l of fs.readFileSync(path.join(ROOT, 'tools/words.txt'), 'utf8').split('\n')) {
-  const h = l.match(/^# (\w+) (\d+)$/), m = !h && to && l.match(/^(?:\((.+?)\) )?(.+?)(?: = (.+?))?: (.+)$/); if (h) to = lists[h[1] + h[2]] = []; else if (m) to.push({ near: m[1] || '', as: m[2], lemma: m[3] || m[2].toLowerCase(), ru: m[4] }); } }
+  const h = l.match(/^# (\w+) (\d+)$/), m = !h && to && l.match(/^(?:\((.+?)\) )?(.+?)(?: = (.+?))?: (.+?)(?: \/\/ (.+))?$/); if (h) to = lists[h[1] + h[2]] = []; else if (m) to.push({ near: m[1] || '', as: m[2], lemma: m[3] || m[2].toLowerCase(), ru: m[4], ex: m[5] || '' }); } }
 function place(list, words, where) {
   const bits = t => t.split(/\s+/).filter(Boolean).map(x => x.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '')), text = words.map(x => bits(x[0]).join('')); let kind = 1;
   const body = words.map(x => (kind = (x[3] & 7) || kind) < 4);
   return list.map(x => {
     const q = [...bits(x.near), ...bits(x.as)], at = text.findIndex((_, i) => body[i] && q.every((y, j) => text[i + j] === y)); if (at < 0) throw new Error(`${where}: "${x.as}" is not in the text`);
-    return [words[at + bits(x.near).length][1], bits(x.as).length, x.lemma, x.ru];
+    return [words[at + bits(x.near).length][1], bits(x.as).length, x.lemma, x.ru, x.ex];
   }).sort((a, b) => a[0] - b[0]);
 }
 const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'library/library.json'), 'utf8'));

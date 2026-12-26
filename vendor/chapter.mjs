@@ -14,7 +14,7 @@ export function chapterOf(x) {
   const text = String(x?.text ?? '').replace(/[^\S\n]+/g, ' ').trim().slice(0, MAX_TEXT);
   if (!text) return null;
   return {
-    book: clean(x.book, 160), author: clean(x.author, 120), part: clean(x.part, 120), from: sec(x.from), to: sec(x.to), text,
+    book: clean(x.book, 160), author: clean(x.author, 120), part: clean(x.part, 120), key: clean(x.key, 120), from: sec(x.from), to: sec(x.to), text,
     words: (Array.isArray(x.words) ? x.words : []).map(w => ({ en: clean(w?.en, 80), ru: clean(w?.ru, 160), sentence: clean(w?.sentence, 400) })).filter(w => w.en).slice(0, MAX_WORDS),
   };
 }
@@ -41,4 +41,17 @@ export async function unpack(s) {
     const bytes = from64(s.slice(1));
     return chapterOf(JSON.parse(new TextDecoder().decode(s[0] === 'z' ? await through(bytes, new DecompressionStream('deflate-raw')) : bytes)));
   } catch { return null; }
+}
+
+/* где в записи звучит предложение. c: текст части, как его хранит читалка, { s: [[начало, конец, [[слово, начало, конец], …]], …] }.
+   ИИ чинит знаки, а расшифровка ошибается в словах, поэтому сравниваются только слова и каждое седьмое может не совпасть */
+const bits = x => String(x ?? '').toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+export const spoken = c => (c?.s || []).flatMap(p => (p[2] || []).flatMap(([w, s, e]) => bits(w).map(b => [b, s, e])));
+export function findLine(words, text, from = 0, to = words.length) {
+  const t = bits(text); let best = null, limit = Math.floor(t.length / 7) + 1;
+  if (t.length) for (let i = from; i + t.length <= to && limit; i++) {
+    let miss = 0; for (let k = 0; k < t.length && miss < limit; k++) if (words[i + k][0] !== t[k]) miss++;
+    if (miss < limit) { limit = miss; best = { i, n: t.length, s: words[i][1], e: words[i + t.length - 1][2] }; }
+  }
+  return best;
 }

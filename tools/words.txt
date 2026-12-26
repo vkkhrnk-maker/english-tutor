@@ -1,264 +1,265 @@
 Слова перед прослушиванием: по десятку на каждую часть библиотеки.
 Строка: как в тексте = словарная форма: перевод для этого места. Словарную форму можно не писать, если она такая же.
-Берётся первое такое место в части; слова в скобках только уточняют место. Проверить и записать: node tools/exact.mjs --write
+Берётся первое такое место в части; слова в скобках только уточняют место.
+После // пример из обычной жизни: его показывают до главы, поэтому в нём нет ничего из книги. Проверить и записать: node tools/exact.mjs --write
 
 # magi 1
-flop down: плюхнуться
-shabby: потёртый, обшарпанный
-sniffles: всхлипывания, шмыганье носом
-pier glass: узкое высокое зеркало между окнами
-ransacking = ransack: обшаривать, перерывать
-prudence: благоразумие, расчётливость
-fob chain: цепочка для карманных часов
-on the sly: украдкой, тайком
-truant: прогульщик
-craved = crave: страстно желать
-combs = comb: гребень
-singed = singe: опалить, подпалить
+flop down: плюхнуться // After work I just flop down on the sofa.
+shabby: потёртый, обшарпанный // He wore a shabby old coat with a missing button.
+sniffles: всхлипывания, шмыганье носом // Her loud crying turned into quiet sniffles.
+pier glass: узкое высокое зеркало между окнами // She looked at her new dress in the tall pier glass.
+ransacking = ransack: обшаривать, перерывать // I had to ransack the whole flat to find my keys.
+prudence: благоразумие, расчётливость // Saving a little every month is simple prudence.
+fob chain: цепочка для карманных часов // Grandad kept his watch on a silver fob chain.
+on the sly: украдкой, тайком // He eats chocolate on the sly when he is on a diet.
+truant: прогульщик // The truant spent the whole school day at the river.
+craved = crave: страстно желать // In winter I crave sunshine and fresh fruit.
+combs = comb: гребень // She keeps a small comb in her handbag.
+singed = singe: опалить, подпалить // Be careful, the candle can singe your hair.
 
 # wilde 1
-gilded = gild: покрывать позолотой
-weathercock: флюгер
-Swallow: ласточка
-Reed: тростник, тростинка
-beggars = beggar: нищий
-seamstress: швея
-embroidering = embroider: вышивать
-thimble: напёрсток
-Pluck out: вырвать, выдернуть
-garret: каморка под крышей
-gutter: сточная канава
-dust-heap: мусорная куча
+gilded = gild: покрывать позолотой // The craftsman used thin gold leaf to gild the frame.
+weathercock: флюгер // The weathercock on the barn says the wind is from the north.
+Swallow: ласточка // A swallow built its nest under our roof.
+Reed: тростник, тростинка // A frog was sitting on a reed by the lake.
+beggars = beggar: нищий // He gave the beggar a coin and a sandwich.
+seamstress: швея // The seamstress made the curtains in two days.
+embroidering = embroider: вышивать // My aunt can embroider flowers on anything.
+thimble: напёрсток // Put on a thimble so the needle doesn't hurt your finger.
+Pluck out: вырвать, выдернуть // She had to pluck out one grey hair.
+garret: каморка под крышей // The young artist rented a cold garret with one window.
+gutter: сточная канава // The rainwater ran along the gutter.
+dust-heap: мусорная куча // They threw the broken chair on the dust-heap.
 
 # wilde 2
-Nightingale: соловей
-for want of: из-за отсутствия, за неимением
-wretched: несчастный, жалкий
-heed: внимание
-buckles = buckle: пряжка
-thorn: шип
-(became) crimson: алый, багряный
-pang: острая боль
-ebbed = ebb: утекать, убывать
-plucked = pluck: сорвать
+Nightingale: соловей // We heard a nightingale singing in the park at night.
+for want of: из-за отсутствия, за неимением // The plant died for want of water.
+wretched: несчастный, жалкий // I had a wretched cold all week.
+heed: внимание // Pay heed to the signs on the road.
+buckles = buckle: пряжка // The buckle on my belt is broken.
+thorn: шип // A thorn from the bush stuck in his finger.
+(became) crimson: алый, багряный // She painted her nails crimson.
+pang: острая боль // I felt a pang of guilt when I saw his face.
+ebbed = ebb: утекать, убывать // My energy starts to ebb after lunch.
+plucked = pluck: сорвать // Please don't pluck the flowers in the garden.
 
 # wilde 3
-blossoms = blossom: цветок на дереве
-ogre: великан-людоед
-gruff: грубый, хриплый
-trespassers = trespasser: тот, кто зашёл без разрешения
-Hail: град
-slates = slate: плитка кровли, шифер
-linnet: коноплянка, певчая птичка
-casement: створка окна
-crept in = creep in: пробраться, прокрасться
-twittering = twitter: щебетать
-feeble: слабый, немощный
+blossoms = blossom: цветок на дереве // The cherry blossom lasts only a week.
+ogre: великан-людоед // In the fairy tale an ogre lives under the bridge.
+gruff: грубый, хриплый // The guard has a gruff voice but a kind smile.
+trespassers = trespasser: тот, кто зашёл без разрешения // The dog barked at the trespasser.
+Hail: град // The hail damaged our car.
+slates = slate: плитка кровли, шифер // A slate fell off the roof in the storm.
+linnet: коноплянка, певчая птичка // A linnet was singing in the hedge.
+casement: створка окна // She opened the casement to let in fresh air.
+crept in = creep in: пробраться, прокрасться // Leave the door open and the cat will creep in.
+twittering = twitter: щебетать // The birds start to twitter at five in the morning.
+feeble: слабый, немощный // He made a feeble joke and nobody laughed.
 
 # wilde 4
-devoted: преданный
-Miller: мельник
-nosegay: букетик
-wheelbarrow: тачка
-plank: доска
-sack: мешок
-barn: амбар
-mend: чинить, латать
-lantern: фонарь
-Idleness: безделье, праздность
-moor: вересковая пустошь
-mourner: тот, кто пришёл на похороны
+devoted: преданный // She is devoted to her job.
+Miller: мельник // The miller sold flour to the whole village.
+nosegay: букетик // She carried a nosegay of violets.
+wheelbarrow: тачка // He moved the bricks in a wheelbarrow.
+plank: доска // They used a plank as a bridge over the stream.
+sack: мешок // There is a sack of potatoes in the kitchen.
+barn: амбар // The tractor is in the barn.
+mend: чинить, латать // Can you mend this shirt for me?
+lantern: фонарь // We took a lantern to the campsite.
+Idleness: безделье, праздность // After a week of idleness he was bored.
+moor: вересковая пустошь // It is easy to get lost on the moor in the fog.
+mourner: тот, кто пришёл на похороны // Each mourner brought a white flower.
 
 # wilde 5
-let off: запустить (фейерверк)
-Squib: шутиха, петарда
-supercilious: высокомерный, надменный
-gunpowder: порох
-damp: сырой, отсыревший
-ill-bred: невоспитанный
-misfortune: несчастье, беда
-burst into: разразиться (слезами, смехом)
-ditch: канава
-sensation: сенсация, фурор
+let off: запустить (фейерверк) // They let off fireworks on New Year's Eve.
+Squib: шутиха, петарда // The squib made a small bang and went out.
+supercilious: высокомерный, надменный // The waiter gave us a supercilious look.
+gunpowder: порох // Gunpowder was invented in China.
+damp: сырой, отсыревший // Don't sit there, the grass is damp.
+ill-bred: невоспитанный // It is ill-bred to talk with your mouth full.
+misfortune: несчастье, беда // He had the misfortune to lose his passport on day one.
+burst into: разразиться (слезами, смехом) // She read the letter and burst into tears.
+ditch: канава // The car slid into a ditch.
+sensation: сенсация, фурор // The new singer caused a sensation.
 
 # alice 1
-peeped into = peep into: заглянуть украдкой
-daisy-chain: венок из маргариток
-burning with curiosity = burn with curiosity: сгорать от любопытства
-hedge: живая изгородь
-waistcoat-pocket: жилетный карман
-cupboards = cupboard: шкафчик, буфет
-curtsey: делать реверанс
-dozing off = doze off: задремать
-thump: глухой удар, «бух»
-poker: кочерга
-shutting up = shut up: складываться (о подзорной трубе)
+peeped into = peep into: заглянуть украдкой // He couldn't help but peep into the open box.
+daisy-chain: венок из маргариток // The girls made a daisy-chain in the park.
+burning with curiosity = burn with curiosity: сгорать от любопытства // I burn with curiosity every time a parcel arrives.
+hedge: живая изгородь // Our neighbour cuts his hedge every spring.
+waistcoat-pocket: жилетный карман // He kept his glasses in his waistcoat-pocket.
+cupboards = cupboard: шкафчик, буфет // The cups are in the cupboard above the sink.
+curtsey: делать реверанс // The dancers curtsey at the end of the show.
+dozing off = doze off: задремать // I often doze off in front of the TV.
+thump: глухой удар, «бух» // The book fell to the floor with a thump.
+poker: кочерга // She moved the burning wood with a poker.
+shutting up = shut up: складываться (о подзорной трубе) // This umbrella can shut up to the size of a banana.
 
 # alice 2
-Curiouser: «чудесатее»; по правилам more curious
-Hearthrug: коврик у камина
-trotting = trot: бежать рысцой, семенить
-kid gloves: лайковые перчатки
-skurried = scurry: удирать, поспешно убегать
-pattering = patter: топотать, быстро и легко
-hoarse: хриплый
-shrinking = shrink: уменьшаться, съёживаться
-narrow escape: чудесное спасение, «еле-еле спаслась»
-offended = offend: обидеть
-bristling = bristle: ощетиниться
+Curiouser: «чудесатее»; по правилам more curious // The more I learn, the curiouser it gets. (A joke: the right form is “more curious”.)
+Hearthrug: коврик у камина // The dog sleeps on the hearthrug by the fire.
+trotting = trot: бежать рысцой, семенить // The pony began to trot along the road.
+kid gloves: лайковые перчатки // She wore white kid gloves to the opera.
+skurried = scurry: удирать, поспешно убегать // Mice scurry away when you turn on the light.
+pattering = patter: топотать, быстро и легко // I like the patter of rain on the roof.
+hoarse: хриплый // I was hoarse after the concert.
+shrinking = shrink: уменьшаться, съёживаться // Wool can shrink in hot water.
+narrow escape: чудесное спасение, «еле-еле спаслась» // The driver had a narrow escape when the tree fell.
+offended = offend: обидеть // I didn't mean to offend you.
+bristling = bristle: ощетиниться // Cats bristle when they see a strange dog.
 
 # alice 3
-draggled: замызганный, намокший
-dripping wet: насквозь мокрый
-sulky: надутый, обиженный
-driest = dry: сухой; а ещё «скучный» (игра слов)
-solemnly: торжественно, с серьёзным видом
-thimble: напёрсток
-comfits = comfit: драже, засахаренный орех
-tale: рассказ; звучит как tail, «хвост»
-knot: узел; звучит как not
-melancholy: печальный
-adjourn: прервать собрание, разойтись
+draggled: замызганный, намокший // The draggled puppy came in from the rain.
+dripping wet: насквозь мокрый // I forgot my umbrella and came home dripping wet.
+sulky: надутый, обиженный // He gets sulky when he loses a game.
+driest = dry: сухой; а ещё «скучный» (игра слов) // The lecture was so dry that I nearly fell asleep.
+solemnly: торжественно, с серьёзным видом // They solemnly promised to keep the secret.
+thimble: напёрсток // Grandma never sews without her thimble.
+comfits = comfit: драже, засахаренный орех // He offered each guest a comfit from a little tin.
+tale: рассказ; звучит как tail, «хвост» // She told us a tale about a brave fisherman.
+knot: узел; звучит как not // I can't undo this knot in my shoelace.
+melancholy: печальный // Autumn puts me in a melancholy mood.
+adjourn: прервать собрание, разойтись // Let's adjourn the meeting until Monday.
 
 # alice 4
-fetch: сходить и принести
-housemaid: горничная
-ferrets = ferret: хорёк
-cucumber-frame: парник для огурцов
-ladder: приставная лестница
-chimney: дымоход, труба
-barrowful: полная тачка
-pebbles = pebble: камешек, галька
-coaxing = coax: уговаривать лаской
-thistle: чертополох
-head over heels: кубарем
+fetch: сходить и принести // Could you fetch my bag from the car?
+housemaid: горничная // The housemaid cleaned the rooms every morning.
+ferrets = ferret: хорёк // Our neighbour keeps a ferret as a pet.
+cucumber-frame: парник для огурцов // Dad grows salad in an old cucumber-frame.
+ladder: приставная лестница // You need a ladder to change that light bulb.
+chimney: дымоход, труба // Smoke was coming out of the chimney.
+barrowful: полная тачка // He brought a barrowful of leaves from the garden.
+pebbles = pebble: камешек, галька // She picked up a smooth pebble on the beach.
+coaxing = coax: уговаривать лаской // It took an hour to coax the cat out of the tree.
+thistle: чертополох // The thistle is a symbol of Scotland.
+head over heels: кубарем // He slipped on the ice and went head over heels.
 
 # alice 5
-Caterpillar: гусеница
-hookah: кальян
-languid: томный, вялый
-Keep your temper = keep one’s temper: держать себя в руках
-chrysalis: куколка бабочки
-contemptuously: презрительно
-nibbled = nibble: откусывать понемножку
-morsel: кусочек
-Serpent: змея
-hatching = hatch: высиживать
-wriggling = wriggle: извиваться
+Caterpillar: гусеница // A caterpillar has eaten my cabbage.
+hookah: кальян // An old hookah stood in the corner of the café.
+languid: томный, вялый // It was a hot, languid afternoon.
+Keep your temper = keep one’s temper: держать себя в руках // It is hard to keep one's temper in a traffic jam.
+chrysalis: куколка бабочки // The butterfly came out of its chrysalis.
+contemptuously: презрительно // She laughed contemptuously at his excuse.
+nibbled = nibble: откусывать понемножку // Rabbits love to nibble carrots.
+morsel: кусочек // There wasn't a morsel of cake left.
+Serpent: змея // There was a serpent on the old coat of arms.
+hatching = hatch: высиживать // Hens hatch their eggs in about three weeks.
+wriggling = wriggle: извиваться // Children wriggle in their seats when they are bored.
 
 # alice 6
-Footman: лакей
-livery: ливрея, форма слуг
-sneezing = sneeze: чихать
-cauldron: котёл
-grinned = grin: ухмыляться, улыбаться до ушей
-saucepans = saucepan: кастрюля
-lullaby: колыбельная
-howling = howl: выть, вопить
-grunted = grunt: хрюкать
-snout: рыльце, пятачок
-raving mad: буйно помешанный
-vanished = vanish: исчезнуть
+Footman: лакей // A footman opened the door of the carriage.
+livery: ливрея, форма слуг // The hotel staff wear a dark green livery.
+sneezing = sneeze: чихать // Pepper makes me sneeze.
+cauldron: котёл // Soup was boiling in a huge cauldron.
+grinned = grin: ухмыляться, улыбаться до ушей // What are you doing with that silly grin on your face?
+saucepans = saucepan: кастрюля // Boil the eggs in a small saucepan.
+lullaby: колыбельная // She sang a lullaby and the baby fell asleep.
+howling = howl: выть, вопить // At night you can hear the wolves howl.
+grunted = grunt: хрюкать // He answered with a grunt and went back to his phone.
+snout: рыльце, пятачок // The pig pushed its snout into the bucket.
+raving mad: буйно помешанный // You must be raving mad to swim in January.
+vanished = vanish: исчезнуть // My socks always vanish in the washing machine.
 
 # alice 7
-Hatter: шляпник
-Dormouse: соня, маленький зверёк
-riddles = riddle: загадка
-crumbs = crumb: крошка
-beat time: отбивать такт; здесь ещё и «бить Время»
-tea-tray: чайный поднос
-pinched = pinch: щипать
-treacle: патока
-much of a muchness: почти одно и то же
-rudeness: грубость
+Hatter: шляпник // He bought this cap from an old hatter in London.
+Dormouse: соня, маленький зверёк // A dormouse sleeps for more than half the year.
+riddles = riddle: загадка // Here is a riddle: what has hands but can't clap?
+crumbs = crumb: крошка // Brush that crumb off your shirt.
+beat time: отбивать такт; здесь ещё и «бить Время» // The drummer uses his foot to beat time.
+tea-tray: чайный поднос // She brought in the tea-tray with cups and biscuits.
+pinched = pinch: щипать // Pinch me, I must be dreaming!
+treacle: патока // This pudding is made with treacle.
+much of a muchness: почти одно и то же // The two phones are much of a muchness, so take the cheaper one.
+rudeness: грубость // I won't accept such rudeness.
 
 # alice 8
-tulip-roots = tulip root: луковица тюльпана
-courtiers = courtier: придворный
-fury: ярость
-Off with her head: голову ей с плеч!
-hedgehogs = hedgehog: ёж
-mallets = mallet: молоток для крокета
-furrows = furrow: борозда
-tucked away = tuck away: спрятать, пристроить
-executioner: палач
-beheaded = behead: обезглавить
+tulip-roots = tulip root: луковица тюльпана // Plant each tulip root in October.
+courtiers = courtier: придворный // The courtier bowed to the king.
+fury: ярость // He slammed the door in a fury.
+Off with her head: голову ей с плеч! // “Off with her head!” is what an angry queen shouts in a play.
+hedgehogs = hedgehog: ёж // A hedgehog visits our garden every evening.
+mallets = mallet: молоток для крокета // He hit the wooden post with a mallet.
+furrows = furrow: борозда // The plough left a deep furrow in the field.
+tucked away = tuck away: спрятать, пристроить // I tuck away a little money every month.
+executioner: палач // The executioner wore a black mask in the film.
+beheaded = behead: обезглавить // In the old days a king could behead his enemies.
 
 # alice 9
-temper: нрав, настроение
-vinegar: уксус
-camomile: ромашка
-mustard: горчица
-Mock Turtle: «Как бы черепаха»: mock turtle soup варят из телятины
-ledge: уступ, выступ скалы
-sobbing = sob: рыдать, всхлипывать
-Tortoise: черепаха; звучит как taught us, «учил нас»
-Reeling and Writhing: «шатание и корчи» вместо reading and writing
-lessen: уменьшаться; звучит как lesson
+temper: нрав, настроение // He has a terrible temper in the mornings.
+vinegar: уксус // Add a little oil and vinegar to the salad.
+camomile: ромашка // Camomile tea helps me sleep.
+mustard: горчица // Would you like mustard on your hot dog?
+Mock Turtle: «Как бы черепаха»: mock turtle soup варят из телятины // Mock turtle soup has no turtle in it at all.
+ledge: уступ, выступ скалы // A pigeon sat on the window ledge.
+sobbing = sob: рыдать, всхлипывать // I heard someone sob in the next room.
+Tortoise: черепаха; звучит как taught us, «учил нас» // A tortoise can live for over a hundred years.
+Reeling and Writhing: «шатание и корчи» вместо reading and writing // “Reeling and Writhing” is a joke on “reading and writing”.
+lessen: уменьшаться; звучит как lesson // This medicine will lessen the pain.
 
 # alice 10
-lobsters = lobster: омар
-shingle: галечный берег
-somersault: кувырок, сальто
-capering = caper: скакать, прыгать
-whiting: мерланг, рыба вроде трески
-snail: улитка
-porpoise: морская свинья; звучит похоже на purpose, «цель»
-treading on = tread on: наступать на
-eels = eel: угорь
-sluggard: лентяй
-tureen: супница
+lobsters = lobster: омар // We ate lobster by the sea.
+shingle: галечный берег // It is hard to walk barefoot on shingle.
+somersault: кувырок, сальто // The gymnast did a perfect somersault.
+capering = caper: скакать, прыгать // Lambs caper in the field in spring.
+whiting: мерланг, рыба вроде трески // They had fried whiting and chips for dinner.
+snail: улитка // A snail moves very slowly.
+porpoise: морская свинья; звучит похоже на purpose, «цель» // We saw a porpoise swimming next to the boat.
+treading on = tread on: наступать на // Sorry, I didn't mean to tread on your foot.
+eels = eel: угорь // An eel looks like a snake but it is a fish.
+sluggard: лентяй // Get up, you sluggard, it is almost noon!
+tureen: супница // She served the soup from a china tureen.
 
 # alice 11
-trial: суд, судебный процесс
-tarts = tart: пирожное, тарталетка
-jurors = juror: присяжный
-slates = slate: грифельная доска
-squeaked = squeak: скрипеть, пищать
-herald: глашатай
-scroll: свиток
-witness: свидетель
-fidgeted = fidget: ёрзать
-suppressed = suppress: подавить, усмирить
-stand down: сойти с места свидетеля; Шляпник понял буквально, «стать ниже»
+trial: суд, судебный процесс // The trial lasted three weeks.
+tarts = tart: пирожное, тарталетка // I'd like a strawberry tart, please.
+jurors = juror: присяжный // Every juror must listen to both sides.
+slates = slate: грифельная доска // A hundred years ago children wrote on a slate at school.
+squeaked = squeak: скрипеть, пищать // The door squeaks, and the mice squeak too.
+herald: глашатай // A herald read the king's message to the crowd.
+scroll: свиток // The museum has a scroll that is 2,000 years old.
+witness: свидетель // The police are looking for a witness to the accident.
+fidgeted = fidget: ёрзать // Don't fidget during the interview.
+suppressed = suppress: подавить, усмирить // She tried to suppress a yawn.
+stand down: сойти с места свидетеля; Шляпник понял буквально, «стать ниже» // The judge told the man to stand down.
 
 # alice 12
-evidence: показания в суде, доказательства
-tipped over = tip over: опрокинуть
-sprawling = sprawl: растянуться, раскинув руки и ноги
-flurry: суматоха
-dismay: смятение, испуг
-handwriting: почерк
-fit: приступ; а ещё «подходить» (игра слов)
-cardboard: картон
-pack of cards: колода карт
-brushing away = brush away: смахнуть
-rustled = rustle: шелестеть
+evidence: показания в суде, доказательства // There is no evidence that he was there.
+tipped over = tip over: опрокинуть // Don't lean on the vase or it will tip over.
+sprawling = sprawl: растянуться, раскинув руки и ноги // He likes to sprawl on the sofa with a book.
+flurry: суматоха // There was a flurry of activity before the guests arrived.
+dismay: смятение, испуг // To our dismay, the shop was closed.
+handwriting: почерк // Doctors are famous for bad handwriting.
+fit: приступ; а ещё «подходить» (игра слов) // He had a coughing fit in the middle of the film.
+cardboard: картон // The box is made of cardboard.
+pack of cards: колода карт // Take a pack of cards for the train journey.
+brushing away = brush away: смахнуть // She stopped to brush away the snow from the bench.
+rustled = rustle: шелестеть // I heard leaves rustle behind me.
 
 # holmes 1
-eclipses = eclipse: затмевать
-loathed = loathe: ненавидеть, не выносить
-drifted us away = drift away: отдалиться друг от друга
-pacing = pace: расхаживать
-deduce: выводить, делать вывод
-clumsy: неуклюжий
-brougham: двухместная карета
-blackmailing = blackmail: шантажировать
-adventuress: авантюристка
-compromised = compromise: скомпрометировать
-waylaid = waylay: подстеречь
-carte blanche: полная свобода действий
+eclipses = eclipse: затмевать // Her new film will eclipse all the others.
+loathed = loathe: ненавидеть, не выносить // I loathe getting up early.
+drifted us away = drift away: отдалиться друг от друга // Old school friends often drift away over the years.
+pacing = pace: расхаживать // He began to pace up and down the corridor.
+deduce: выводить, делать вывод // From your tan I deduce that you've been on holiday.
+clumsy: неуклюжий // I'm so clumsy, I've dropped my phone again.
+brougham: двухместная карета // A brougham pulled by two horses stopped at the door.
+blackmailing = blackmail: шантажировать // It is a crime to blackmail people.
+adventuress: авантюристка // In old novels an adventuress looks for a rich husband.
+compromised = compromise: скомпрометировать // One careless photo can compromise a politician.
+waylaid = waylay: подстеречь // Reporters often waylay actors outside the theatre.
+carte blanche: полная свобода действий // The designer had carte blanche to change everything.
 
 # holmes 2
-groom: конюх
-ill-kempt: неопрятный, нечёсаный
-ostlers = ostler: конюх на постоялом дворе
-mews: конюшни в переулке
-altar: алтарь
-clergyman: священник
-smoke-rocket: дымовая шашка
-broke out = break out: вспыхнуть, начаться
-bell-pull: шнур звонка
-sliding panel: сдвижная панель
-make merry over: посмеиваться над
-wit: ум, находчивость
+groom: конюх // The groom brushed the horses every morning.
+ill-kempt: неопрятный, нечёсаный // The garden was ill-kempt and full of weeds.
+ostlers = ostler: конюх на постоялом дворе // The ostler took the traveller's tired horse.
+mews: конюшни в переулке // They live in a pretty mews behind the main street.
+altar: алтарь // There were fresh flowers on the altar.
+clergyman: священник // The clergyman knew every family in the village.
+smoke-rocket: дымовая шашка // The plumber used a smoke-rocket to find the leak.
+broke out = break out: вспыхнуть, начаться // A fire can break out in minutes.
+bell-pull: шнур звонка // She pulled the bell-pull to call the servant.
+sliding panel: сдвижная панель // The TV is hidden behind a sliding panel.
+make merry over: посмеиваться над // Friends still make merry over my first pancake.
+wit: ум, находчивость // Everyone loves her for her quick wit.

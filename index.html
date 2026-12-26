@@ -357,6 +357,10 @@ button.row:active{opacity:.55}
 .row .track{margin-top:var(--gap-near);max-width:60%}
 .cov.add{display:grid;place-items:center;background:var(--fill);color:var(--ink)}
 .cov.add::after{display:none}
+.les{display:flex;align-items:center;gap:var(--gap-item);width:100%;margin-top:var(--gap-block);padding:var(--s3) var(--x-in);border-radius:var(--r-cell);background:var(--pane);text-align:left;line-height:var(--l-row);transition:opacity var(--m-tap)}
+.les:active{opacity:.6}.les>span{flex:1;min-width:0}.les b{display:block;font-weight:600}
+.les small{display:block;margin-top:var(--gap-pair);font-size:var(--f-sub);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.les>svg{flex:none;color:var(--ink-2)}
 .warn{margin-top:var(--gap-block);padding:var(--s4) var(--x-in);border-radius:var(--r-cell);background:var(--pane);font-size:var(--f-sub);line-height:var(--l-text)}
 .shelf~.col{margin-top:var(--gap-block)}
 .warn-b{display:flex;gap:var(--s5);margin:0 0 calc(-1*var(--s3))}
@@ -1057,6 +1061,7 @@ const I = {
   load: ic('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'), trash: ic('<path d="M4 7h16M9.5 7V4h5v3M6 7l1 13h10l1-13"/>'),
   edit: ic('<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8.5 19z"/>'), image: ic('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 3.5 3.5L16 13l4.5 4.5"/>'),
   moon: ic('<path d="M19.6 14.4A8.1 8.1 0 1 1 9.6 4.4a6.6 6.6 0 0 0 10 10z"/>', 2),
+  user: ic('<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.9-3.6 3.8-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/>', 2),
   box: ic('<path d="M4 9v9.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V9M3 5h18v4H3zM9.5 13h5"/>', 3),
   lines: ic('<path d="M5 7h14M5 12h9M5 17h12"/>'), ru: ic('<path d="M3 6h10M8 4v2c0 5-2.2 8-5 9.5M5.5 10c1 2.5 3 4.5 5.5 5.5"/><path d="M12.5 20l4.2-10 4.3 10M14 16.7h5.5"/>'),
   here: solid('<path d="M4 6.2v11.6a1 1 0 0 0 1.5.86l9-5.8a1 1 0 0 0 0-1.72l-9-5.8A1 1 0 0 0 4 6.2z"/><rect x="17.5" y="5" width="2.6" height="14" rx="1.3"/>', 2),
@@ -1094,6 +1099,7 @@ const getFile = k => op('files', 'readonly', (s, m) => s ? s.get(k) : m.get(k));
 const delFile = k => { textMoved(k); return op('files', 'readwrite', (s, m) => s ? s.delete(k) : void m.delete(k)); };
 const putMeta = (k, v) => op('meta', 'readwrite', (s, m) => s ? s.put(v, k) : void m.set(k, v));
 const getMeta = k => op('meta', 'readonly', (s, m) => s ? s.get(k) : m.get(k));
+const lsJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
@@ -1928,14 +1934,14 @@ function renderBooks() {
   if (iOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
     warn += '<div class="warn"><b>Сначала установите приложение.</b> В Safari откройте меню, нажмите «Поделиться», затем «На экран „Домой“», и дальше открывайте с иконки. У Safari и приложения разные полки.</div>';
   const row = (id, icon, name, note) => `<button class="row" id="${id}"><span class="cov add">${icon}</span><span class="tx1"><b>${name}</b><small>${note}</small></span></button>`;
-  const own = hero ? '' : `<div class="col">${row('e-add', I.plus, 'Своя книга', 'MP3 с телефона, текст расшифруется на месте')}${vocab.length ? '' : row('e-copy', I.box, 'Восстановить из копии', 'если приложение уже было на другом телефоне')}</div>`;
+  const own = hero ? '' : `<div class="col">${row('e-add', I.plus, 'Своя книга', 'MP3 с телефона, текст расшифруется на месте')}${wordsCfg().code ? '' : row('e-in', I.user, 'Войти', 'слова и уроки по главам с другого устройства')}${vocab.length ? '' : row('e-copy', I.box, 'Восстановить из копии', 'если приложение уже было на другом телефоне')}</div>`;
   m.innerHTML = (hero ? heroHTML(hero) : `<section class="hero demo" style="${toneCSS(firstTone())}"><i class="glow"></i><div class="hero-in tone">${LIVE}<button class="hero-q lyr" id="demo" aria-label="${DEMO.join(' ')} Показать ещё раз"></button><div class="demo-c">Книга звучит, и слова загораются вслед за голосом. Тап по любому слову даёт перевод, сохранённые слова приходят в карточках.</div></div></section>`) +
-    `<div class="col">${warn || nudgeHTML()}</div>${list.length || !catalogOver ? shelfHTML(list, hero) : ''}${own}`;
+    `<div class="col">${lessonsRow()}${warn || nudgeHTML()}</div>${list.length || !catalogOver ? shelfHTML(list, hero) : ''}${own}`;
   shelfNow = list; fitShelf(list.length); const L = $('.sf-l'), H = $('.hero'), sh = $('.shelf');
   m.style.setProperty('--nh', hero && sh ? sh.offsetTop - H.offsetTop - H.offsetHeight + 'px' : '0px');   // a reminder between the card and the shelf takes its height from the card
   if (L && was === list[0]?.id) L.scrollLeft = x;
   m.querySelectorAll('.bk').forEach((el, i) => el.onclick = () => list[i].tap?.());
-  $('#e-add')?.addEventListener('click', addSheet); $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge();
+  $('#e-add')?.addEventListener('click', addSheet); $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge(); $('#b-les')?.addEventListener('click', lessonsSheet); $('#e-in')?.addEventListener('click', () => homeSheet());
   paintShelf(); paintWash(hero ? toneOf(hero) : firstTone());
   if (hero) bindHero(hero); else { heroShown = null; $('#demo').onclick = demoHero; demoHero(); }
 }
@@ -3317,7 +3323,7 @@ function moreSheet() {
     ${swHTML('m-blind', 'На слух без текста', 'слова скрыты, после каждого куска проверяете себя', blind)}
     ${optHTML('dict', '', 'Диктант', { sub: 'слушаете фразу и записываете её' })}
     ${optHTML('quiz', '', 'Вопросы по содержанию', { sub: !ask ? 'появятся, когда прослушаете хотя бы пару минут' : aiKey() ? `три ответа на выбор, по ${spanText(b, ask)}` : 'три ответа на выбор. Составляет Gemini, ключ бесплатный', off: !ask })}
-    ${optHTML('lesson', '', 'Урок по главе', { sub: ask ? 'ваши слова, упражнения и пересказ, откроется в Homewords' : 'появится, когда прослушаете хотя бы пару минут', off: !ask })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
+    ${optHTML('lesson', '', 'Урок по главе', { sub: lessonsOf(b, b.pos.part).length ? 'уже собран, можно открыть' : ask ? 'ваши слова, упражнения и пересказ, откроется в Homewords' : 'появится, когда прослушаете хотя бы пару минут', off: !ask && !lessonsOf(b, b.pos.part).length })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
     <div class="sub">Книга</div>
     ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))}\u00a0МБ` : '', end: true }) : ''}${b.libId ? '' : `${b.parts.some(weakPart) ? optHTML('better', 'lines', 'Улучшить текст') : ''}${optHTML('exact', 'book', 'Точный текст', { val: b.txt ? 'сверен с книгой' : '' })}`}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
     const on = (a, f) => { const x = el.querySelector(a); if (x) x.onclick = f; };
@@ -3852,13 +3858,15 @@ async function lessonChapter(b, span) {
   return { ch, cut: lines.length < all.length, href: `${HOMEWORDS}#chapter=${await C.pack(ch)}` };
 }
 function lessonSheet(back) {
-  const b = cur, span = b && quizSpan(b); if (!span) return;
+  const b = cur, span = b && quizSpan(b), done = b ? lessonsOf(b, b.pos.part) : []; if (!span && !done.length) return;
   audio.pause();
-  openSheet('Урок по главе', `<p>Короткий урок по ${spanText(b, span)}: слова, упражнения на предложениях из книги, вопросы и пересказ вслух. Откроется в Homewords и соберётся примерно за минуту.</p>
+  const ready = done.length ? `<div class="sub">${done.length > 1 ? 'Уже собраны' : 'Уже собран'}</div>${done.map(x => lessonOpt(x)).join('')}` : '';
+  if (!span) return openSheet('Урок по главе', ready, el => bindLessons(el, done), { back });
+  openSheet('Урок по главе', `${ready}${ready ? '<div class="sub">Новый урок</div>' : ''}<p>Короткий урок по ${spanText(b, span)}: слова, упражнения на предложениях из книги, вопросы и пересказ вслух. Откроется в Homewords и соберётся примерно за минуту. Потом его можно открыть отсюда и с экрана «Книги».</p>
     <div class="box" id="ls-w"><p>Готовлю текст</p></div>
     <div class="acts"><button class="btn primary" data-a="ok" disabled>Собрать урок</button></div>
     <p class="cap k-cap" id="ls-cap"></p>`, async el => {
-    const box = el.querySelector('#ls-w'), ok = el.querySelector('[data-a=ok]');
+    const box = el.querySelector('#ls-w'), ok = el.querySelector('[data-a=ok]'); bindLessons(el, done);
     try {
       const { ch, cut, href } = await lessonChapter(b, span); if (!ok.isConnected) return;
       const n = ch.words.length, len = ch.text.split(' ').length;
@@ -4370,7 +4378,7 @@ function settingsSheet() {
     ${optHTML('ai', '', 'Разбор слов', { val: aiLabel() })}${optHTML('lvl', '', 'Подчёркивать редкие слова', { val: levelText[level] })}
     ${swHTML('s-auto', 'Расшифровывать на ходу', 'в книгах без текста он появляется чуть впереди того места, где вы слушаете', lsGet('et-asr-auto') !== '0')}${fineOk ? optHTML('asr', '', 'Распознавание', { val: asrName() === 'fine' ? 'точное' : 'быстрое' }) : ''}
     <div class="sub">Данные</div>
-    ${optHTML('words', '', 'Общий словарь с Homewords', { val: wordsCfg().code ? 'включён' : 'выключен' })}${optHTML('copy', '', 'Резервная копия', { val: lastCopy() ? dayName(lastCopy()) : 'ещё не делали' })}`, el => {
+    ${optHTML('words', '', 'Один вход с Homewords', { val: wordsCfg().code ? 'вы вошли' : 'войти' })}${optHTML('copy', '', 'Резервная копия', { val: lastCopy() ? dayName(lastCopy()) : 'ещё не делали' })}`, el => {
     const on = (a, f) => { el.querySelector(`[data-a=${a}]`).onclick = f; };
     el.querySelector('#s-auto').onclick = e => { const v = lsGet('et-asr-auto') === '0'; lsSet('et-asr-auto', v ? '1' : '0'); setSw(e.currentTarget, v); };
     bindTheme(el); if (fineOk) on('asr', () => modelSheet(me));
@@ -5314,7 +5322,41 @@ addEventListener('keydown', e => {
 /* ---------- one vocabulary with Homewords: words travel through its server, books and their sound stay here ----------
    The account is the same: an email and a code from the letter. What a word looks like on the way is in vendor/words.mjs */
 const WORDS_KEY = 'et-words', WORDS_URL = 'https://homework-sync-vika.fly.dev';
-const wordsCfg = () => { try { return JSON.parse(lsGet(WORDS_KEY)) || {}; } catch { return {}; } };
+const wordsCfg = () => lsJSON(WORDS_KEY, {});
+// both apps live on one site, so signing in to either is enough: Homewords does the same with our record
+function homeLogin() {
+  const h = lsJSON('et-sync-v1', {}), email = lsGet('hw-account-email');
+  if (!wordsCfg().code && h.code && email && (h.url || WORDS_URL).replace(/\/+$/, '') === WORDS_URL) lsSet(WORDS_KEY, JSON.stringify({ code: h.code, email }));
+}
+function signOut() {
+  const { code } = wordsCfg();
+  try { localStorage.removeItem(WORDS_KEY); if (lsJSON('et-sync-v1', {}).code === code) { localStorage.removeItem('et-sync-v1'); localStorage.removeItem('hw-account-email'); } } catch {}
+}
+/* lessons on chapters are kept by Homewords. In the same browser we read its shelf directly; from other devices they come with the words */
+let farLessons = [], farGone = {};   // farGone: deleted on another device while our Homewords still keeps a copy
+const homeLessons = () => { const l = lsJSON('homework-english-lessons-v1', []); return Array.isArray(l) ? l.filter(r => r?.id && r.lesson) : []; };
+const lessonCard = r => { const b = r.lesson.__book; return b?.title ? { id: r.id, at: r.createdAt || 0, up: r.updatedAt || r.createdAt || 0, title: String(r.lesson.title || 'Урок'), book: String(b.title), part: String(b.part || ''), key: String(b.key || '') } : null; };
+function lessonShelf() {
+  const gone = lsJSON('et-vocab-del-v1', {}), all = new Map([...farLessons, ...homeLessons().map(lessonCard)].filter(Boolean).map(x => [x.id, x]));
+  return [...all.values()].filter(x => !gone[x.id] && !(farGone[x.id] >= x.up)).sort((a, b) => b.at - a.at);
+}
+// the same chapter may be on two devices as two different files: then the title and the part tell
+const lessonsOf = (b, k) => lessonShelf().filter(x => x.key === b.parts[k].key || x.book === b.title && x.part === partIn(b, k));
+const openLesson = x => openLink(`${HOMEWORDS}#open=${encodeURIComponent(x.id)}`);
+const lessonOpt = (x, where) => `<button class="opt" data-les="${esc(x.id)}"><span>${esc(x.title)}<small>${esc([where && x.book, where && x.part, dayName(x.at)].filter(Boolean).join(', '))}</small></span><span class="cv">${I.chev}</span></button>`;
+const bindLessons = (el, list) => el.querySelectorAll('[data-les]').forEach(n => n.onclick = () => { closeSheet(); openLesson(list.find(x => x.id === n.dataset.les)); });
+let lessonsDrawn = '';
+const lessonsRow = () => { const l = lessonShelf(); lessonsDrawn = l.map(x => x.id).join(); return l.length ? `<button class="les" id="b-les"><span><b>Уроки по главам</b><small>${esc(l[0].title)}${l.length > 1 ? ` и ещё ${l.length - 1}` : ''}</small></span>${I.chev}</button>` : ''; };
+function lessonsCame() { if (curTab === 'books' && !readerOpen() && !opening && lessonShelf().map(x => x.id).join() !== lessonsDrawn) render(); }
+function lessonsSheet() {
+  const list = lessonShelf();
+  openSheet('Уроки по главам', `<p>Уроки открываются в Homewords, на том месте, где вы остановились.</p>${list.map(x => lessonOpt(x, true)).join('')}
+    <div class="sub">Homewords</div>${wordsCfg().code ? '' : optHTML('in', '', 'Войти', { sub: 'чтобы уроки и слова были и на других устройствах' })}${optHTML('home', '', 'Все уроки в Homewords')}`, el => {
+    bindLessons(el, list);
+    const go = el.querySelector('[data-a=in]'); if (go) go.onclick = () => homeSheet(lessonsSheet);
+    el.querySelector('[data-a=home]').onclick = () => { closeSheet(); openLink(`${HOMEWORDS}#cabinet`); };
+  });
+}
 const wordsURL = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && lsGet('et-words-url') || WORDS_URL;   // another server only for a page opened on the computer itself
 let vocabRead = false, wordsBusy = null, wordsT, wordsAt = 0;
 const shareSoon = (wait = 2500) => { if (!vocabRead || !wordsCfg().code) return; clearTimeout(wordsT); wordsT = setTimeout(() => shareWords().catch(() => {}), wait); };
@@ -5333,8 +5375,10 @@ async function shareRun() {
   for (let turn = 0; turn < 3; turn++) {
     let was = await getMeta('words'); if (was?.code !== code) was = { code, seen: {}, gone: {} };
     const { send, gone } = W.outgoing(vocab, was.seen, was.gone, Date.now());
+    // Homewords sends its lessons itself, but only while it is open: what the server hasn't seen yet goes from here
+    const had = new Set(was.lessons || []), lessons = turn ? [] : homeLessons().filter(r => !had.has(r.id)).map(r => ({ id: r.id, createdAt: r.createdAt, updatedAt: r.updatedAt || r.createdAt, lesson: r.lesson }));
     if (turn && !send.length && Object.keys(gone).every(id => was.gone[id])) break;
-    const then = new Map(vocab.map(v => [v.id, look1(v)])), m = await wordsAsk('/api/state', { vocab: send, deleted: gone }, code);
+    const then = new Map(vocab.map(v => [v.id, look1(v)])), m = await wordsAsk('/api/state', { vocab: send, deleted: gone, ...(lessons.length ? { lessons } : {}) }, code);
     if (!m.ok || !Array.isArray(m.vocab)) throw { code: m.status === 401 ? 'code' : 'offline' };
     if (wordsCfg().code !== code) return 0;   // signed out while the answer was on its way
     const seen = {}, { words, drop } = W.unite(m.vocab), here = new Map(vocab.map(v => [v.id, v])), dead = m.deleted || {};
@@ -5349,9 +5393,11 @@ async function shareRun() {
     }
     const n = vocab.length; vocab = vocab.filter(v => got.has(v.id) || moved(v.id) || !drop.includes(v.id) && !dead[v.id]); news += n - vocab.length;
     if (news > n0) { vocab.sort((a, b) => (b.added || 0) - (a.added || 0)); rebuildVocabSet(); await putMeta('vocab', vocab); }
-    await putMeta('words', { code, seen, gone });
+    const far = (Array.isArray(m.lessons) ? m.lessons : []).filter(r => r?.id && r.lesson);
+    farLessons = far.map(lessonCard).filter(Boolean); farGone = Object.fromEntries(homeLessons().filter(r => dead[r.id]).map(r => [r.id, dead[r.id]])); await putMeta('lessons', { list: farLessons, gone: farGone });
+    await putMeta('words', { code, seen, gone, lessons: far.map(r => r.id) });
   }
-  wordsAt = Date.now();
+  wordsAt = Date.now(); lessonsCame();
   if (news) wordsCame();
   return news;
 }
@@ -5365,30 +5411,30 @@ async function lessonWords() {
   for (const o of list.reverse()) if (o?.id && o.word && !vocab.some(v => v.id === o.id || key(v).includes(W.wordKey(o.word)))) { vocab.unshift(W.fromShared(o, hasPart)); setKnown(o.word, false); }
   const n = vocab.length - was; if (n) { await saveVocab(); wordsCame(); toast(`${n} ${plural(n, 'слово', 'слова', 'слов')} из урока в словаре`, 3000); }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) lessonWords().catch(() => {}); if (document.hidden) { if (wordsT) { clearTimeout(wordsT); wordsT = 0; shareSoon(0); } } else if (Date.now() - wordsAt > 6e4) shareSoon(300); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { homeLogin(); lessonsCame(); lessonWords().catch(() => {}); } if (document.hidden) { if (wordsT) { clearTimeout(wordsT); wordsT = 0; shareSoon(0); } } else if (Date.now() - wordsAt > 6e4) shareSoon(300); });
 addEventListener('online', () => shareSoon(300));
 
 const WORDS_SAY = { bad_email: 'Проверьте почту: нужны @ и домен', offline: 'Нет связи с сервером. Проверьте интернет', mail: 'Письмо не ушло. Попробуйте через минуту', expired: 'Код устарел. Отправьте новый' };
 function homeSheet(back, email = '') {
   const cfg = wordsCfg();
-  if (cfg.code) return openSheet('Общий словарь', `<p>Слова из книг и из Homewords лежат вместе и повторяются по одному расписанию. Книги и их звук остаются только на этом телефоне.</p>
+  if (cfg.code) return openSheet('Один вход с Homewords', `<p>Слова из книг и из Homewords лежат вместе, а уроки по главам видны на всех ваших устройствах. Книги и их звук остаются только на этом.</p>
     <div class="box"><b>${esc(cfg.email)}</b><p id="ws-n">${nWords(vocab.length)} в словаре</p><button class="btn primary" data-a="go">Обновить сейчас</button></div>
-    <p class="cap">Обычно слова обновляются сами, когда приложение открыто и есть интернет.</p>
-    ${optHTML('out', '', 'Отключить на этом телефоне', { sub: 'слова останутся и здесь, и в Homewords', dz: true })}`, el => {
+    <p class="cap">Обычно слова и уроки обновляются сами, когда приложение открыто и есть интернет.</p>
+    ${optHTML('out', '', 'Выйти на этом устройстве', { sub: 'и здесь, и в Homewords. Слова и уроки останутся', dz: true })}`, el => {
     const go = el.querySelector('[data-a=go]'), n = el.querySelector('#ws-n');
     go.onclick = async () => {
       go.disabled = true; go.textContent = 'Обновляю';
-      try { await shareWords(); n.textContent = `${nWords(vocab.length)} в словаре`; toast('Словарь обновлён'); }
-      catch (e) { toast(e?.code === 'code' ? 'Сервер не узнал вход. Отключите словарь и войдите ещё раз' : WORDS_SAY.offline, 4000); }
+      try { await shareWords(); n.textContent = `${nWords(vocab.length)} в словаре`; toast('Слова и уроки обновлены'); }
+      catch (e) { toast(e?.code === 'code' ? 'Сервер не узнал вход. Выйдите и войдите ещё раз' : WORDS_SAY.offline, 4000); }
       go.disabled = false; go.textContent = 'Обновить сейчас';
     };
-    el.querySelector('[data-a=out]').onclick = () => { try { localStorage.removeItem(WORDS_KEY); } catch {} toast('Общий словарь отключён'); if (back) back(); else closeSheet(); };
+    el.querySelector('[data-a=out]').onclick = () => { signOut(); toast('Вы вышли'); if (back) back(); else closeSheet(); };
   }, { back });
-  openSheet('Общий словарь', `<p>Слова из книг появятся в Homewords, а слова из уроков здесь. Войдите по той же почте, что и в Homewords. Пароль не нужен: придёт код.</p>
+  openSheet('Один вход с Homewords', `<p>Слова и уроки по главам будут на всех ваших устройствах. Почта та же, что в Homewords. Пароль не нужен: придёт код.</p>
     <div class="field"><label for="ws-in">Почта</label><input class="inp" id="ws-in" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(email)}"></div>
     <div class="k-st" role="status"></div>
     <div class="acts"><button class="btn primary" data-a="ok">Получить код</button></div>
-    <p class="cap k-cap">На сервер Homewords уйдут слова, переводы и фразы, в которых они встретились. Книги и их звук никуда не отправляются.</p>`, el => {
+    <p class="cap k-cap">На сервер Homewords уйдут слова, переводы, фразы, в которых они встретились, и уроки по главам. Книги и их звук никуда не отправляются.</p>`, el => {
     const inp = el.querySelector('#ws-in'), ok = el.querySelector('[data-a=ok]'), say = t => { el.querySelector('.k-st').innerHTML = t ? `<p>${t}</p>` : ''; };
     inp.oninput = () => say(); inp.onkeydown = e => { if (e.key === 'Enter') ok.click(); };
     ok.onclick = async () => {
@@ -5414,7 +5460,7 @@ function wordsCode(back, email) {
       const r = await wordsAsk('/api/auth/verify', { email, code: inp.value }); if (!ok.isConnected) return;
       if (!r.ok || !r.code) { ok.disabled = false; ok.textContent = 'Войти'; inp.value = ''; say(r.error === 'bad_code' ? `Код не подходит.${r.left ? ` Осталось попыток: ${r.left}` : ''}` : WORDS_SAY[r.error] || WORDS_SAY.offline); return; }
       lsSet(WORDS_KEY, JSON.stringify({ code: r.code, email }));
-      try { await shareWords(); toast('Словарь теперь общий'); } catch { toast('Вы вошли. Слова появятся, когда будет связь', 4000); }
+      try { await shareWords(); toast('Слова и уроки теперь общие'); } catch { toast('Вы вошли. Слова появятся, когда будет связь', 4000); }
       if (ok.isConnected) homeSheet(back);
     };
   }, { back: () => homeSheet(back, email) });
@@ -5429,7 +5475,8 @@ async function warmUp() {
 }
 (async () => {
   try { books = await allBooks() || []; } catch { books = []; }
-  try { vocab = (await getMeta('vocab')) || []; marks = (await getMeta('marks')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; vocabRead = true; } catch {}
+  try { vocab = (await getMeta('vocab')) || []; marks = (await getMeta('marks')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; { const far = await getMeta('lessons'); farLessons = far?.list || []; farGone = far?.gone || {}; } vocabRead = true; } catch {}
+  homeLogin();
   rebuildVocabSet(); render(); warmUp();
   loadFrequency().then(() => { paint(); if (readerOpen() && drill === 'play') drawDrill(); });
   await loadCatalog(); if (curTab === 'books' && !readerOpen()) render(); else if (mute()) drawDrill();

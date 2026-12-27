@@ -1,5 +1,5 @@
 // Офлайн-кэш оболочки приложения. Сами книги лежат в IndexedDB и через этот файл не проходят.
-const VERSION = 'b26f689809';
+const VERSION = 'b9df68a506';
 const CACHE = `entutor-${VERSION}`;
 const HOME = ['regular.ttf', 'italic.ttf', 'alice.jpg', 'alice.mp3', 'dream.jpg', 'holmes.jpg', 'taxi.jpg',
   'iconbook.svg', 'iconbox.svg', 'iconchev.svg', 'iconfiles.svg', 'iconspeaker.svg'];

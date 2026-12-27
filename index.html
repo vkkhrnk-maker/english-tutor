@@ -102,7 +102,7 @@
 }
 /* слова песни: ждут, на очереди, рядом с выбранным. На карточке фон глубже, поэтому они светлее */
 .lyr{--wait:rgba(255,255,255,.8);--next:rgba(255,255,255,.87)}
-.song .tx-in,.song .fly-w{--wait:rgba(255,255,255,.64);--next:rgba(255,255,255,.7);--near:rgba(255,255,255,.56);--dim:.55}
+.song .tx-in{--wait:rgba(255,255,255,.64);--next:rgba(255,255,255,.7);--near:rgba(255,255,255,.56);--dim:.55}
 .free .tx-in{--wait:rgba(255,255,255,.9)}
 .reading .tx-in{--wait:var(--ink);--near:color-mix(in srgb,var(--ink) 58%,transparent)}
 /* Главная. Цвет обложки остаётся в самой книге. */
@@ -110,7 +110,7 @@
   --sun:#ffdf61;--sun-light:#fff2b8;--sun-ink:#1a1919;--sun-note:#64511b;
   --tab-tint:#f8eab1;--tab-ink:var(--sun-ink);--sw-on:var(--sun);--sw-knob:var(--sun-ink);--sun-glass:rgba(255,255,255,.56);
   /* верх главной: днём жёлтый, ночью чёрный, жёлтым остаются слово и полоска */
-  --top-bg:var(--sun);--top-paint:var(--sun);--top-ink:var(--sun-ink);--top-note:var(--sun-note);--top-key:var(--sun-ink);--top-on-key:var(--white);
+  --top-bg:var(--sun);--top-paint:var(--sun);--top-sky:none;--top-ink:var(--sun-ink);--top-note:var(--sun-note);--top-key:var(--sun-ink);--top-on-key:var(--white);
   --top-glass:var(--sun-glass);--top-solid:var(--sun-light);--top-mark:var(--sun-light);--top-mark-ink:var(--sun-ink);--top-line:var(--sun-light);--top-line-on:var(--sun-note);
   --display:"Instrument Serif",var(--book);--display-size:clamp(34px,10.67vw,44px);
   --display-leading:1.1;--display-track:-.01em;--sheet-word:50px;
@@ -129,12 +129,12 @@
   --excerpt-mask:linear-gradient(to bottom,transparent .04lh,#000 .14lh,#000 2.8lh,rgba(0,0,0,.96) 3lh,rgba(0,0,0,.87) 3.2lh,rgba(0,0,0,.73) 3.4lh,rgba(0,0,0,.56) 3.6lh,rgba(0,0,0,.38) 3.8lh,rgba(0,0,0,.2) 3.98lh,transparent 4.12lh);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
+  --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-sky:block;--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
   --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
   --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }}
 :root[data-theme="dark"]{
-  --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
+  --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-sky:block;--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
   --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
   --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }
@@ -171,17 +171,6 @@ time,output,.c-prog,.bars{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 
 /* ---------- голос: слова загораются, как строка песни ---------- */
-.live{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(var(--t1),var(--t2))}
-.live i{position:absolute;width:125%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:drift calc(var(--m-drift)/4) ease-in-out infinite alternate paused}
-.live i:nth-child(1){--c:var(--t3);left:-48%;top:-22%;opacity:.85}
-.live i:nth-child(2){--c:var(--t1);right:-58%;top:26%;opacity:.8;animation-name:drift-2;animation-duration:calc(var(--m-drift)/5)}
-.live i:nth-child(3){--c:var(--t2);left:-34%;bottom:-46%;opacity:.9;animation-name:drift-3;animation-duration:calc(var(--m-drift)*.3)}
-/* wherever the lights drift, the words stay on a calm ground */
-.live::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,color-mix(in srgb,var(--t2) 26%,transparent) 55%,color-mix(in srgb,var(--t2) 74%,transparent))}
-.sound .live i{animation-play-state:running}
-@keyframes drift{50%{transform:translate(34%,22%) scale(1.12)}to{transform:translate(58%,-6%) scale(.92)}}
-@keyframes drift-2{50%{transform:translate(-40%,-16%) scale(.9)}to{transform:translate(-62%,18%) scale(1.15)}}
-@keyframes drift-3{50%{transform:translate(26%,-18%) scale(1.1)}to{transform:translate(48%,-34%) scale(.94)}}
 /* the colours of the word being said are named to the browser: only then they can flow from the card into the book */
 @property --lift{syntax:'<length>';inherits:true;initial-value:0px}
 @property --next{syntax:"<color>";inherits:true;initial-value:#fff}
@@ -315,15 +304,12 @@ main.fit+.foot::before{display:none}
 .mini-in b{font-size:var(--f-sub);font-weight:600;line-height:var(--l-row)}
 .mini-in small{font-size:var(--f-note);line-height:var(--l-row);color:var(--ink-2)}
 .mini-in .play{width:var(--h-tap);height:var(--h-tap);background:none;color:var(--ink)}
-.mini-in .pp{width:var(--i-4)}
-.mini-in .ib svg{width:var(--i-4);height:var(--i-4)}
 
 /* ---------- главная: карточка книги, которая сейчас в руках. Вместе с полкой занимает ровно экран, поэтому картинка на ней растёт и сжимается (--vh даёт fitShelf) ---------- */
 .hero{position:relative;width:100%;margin:0 auto;background:var(--top-paint)}
-.glow{--g:.42;position:absolute;inset:36% var(--h-play) var(--s4);border-radius:var(--pill);box-shadow:var(--sh-glow) var(--t2);opacity:var(--g)}
-/* the book is in the hands: its place on the shelf stays empty until it is back, there are never two cards of one book */
-.away .hero::before{content:'';position:absolute;inset:0 var(--x-side);border-radius:var(--r-big);background:var(--fill)}
-.away .hero-in,.away .glow{opacity:0}
+/* the book is in the hands: its card is empty until it is back, there are never two texts of one book */
+/* a card made for the flight is not hidden */
+.away main .hero-in{opacity:0}
 .hero-in{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0)}
 .hero-pic{display:block}
 .hero-pic .cov{aspect-ratio:auto}
@@ -430,7 +416,6 @@ button.row:active{opacity:.55}
 .mk-t.by-x,.lk-h.by-x{padding-right:calc(var(--h-tap) + var(--s2))}
 @media (min-width:600px){.sheet-wrap{align-items:center}.sheet{border-radius:var(--r-big)}.sheet-wrap.tall .sheet{height:min(calc(var(--w-win)*1.4),100%);background:var(--mat-full)}}
 /* пока открыто окно, огни за ним стоят: размывать подвижное дорого */
-body:has(#sheet,#look) .live i{animation-play-state:paused}
 .box{padding:var(--s4) var(--x-in) var(--x-in);border-radius:var(--r-cell);background:var(--cell)}
 .box b{display:block;font-size:var(--f-t3);line-height:var(--l-title);letter-spacing:var(--ls-title);font-weight:700;text-wrap:balance}
 .sh-view .box p{text-wrap:pretty;padding:0;margin:var(--gap-near) 0 var(--gap-block)}
@@ -519,13 +504,13 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .reader.open,.reader.closing{visibility:visible}
 /* сзади сама обложка: две крошечные размытые картинки растянуты на весь экран и медленно кружат навстречу друг другу. Вторая ярче, она проступает, когда звучит голос */
 .rd-bg{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:0;background:linear-gradient(var(--t1),var(--t2));transition:opacity var(--m-big)}
-.rd-bg canvas{--z:142vmax;position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);opacity:0;transition:opacity var(--m-slow);animation:turn var(--m-drift) linear infinite paused}
-.rd-bg canvas+canvas{--z:96vmax;left:62%;top:62%;animation:turn calc(var(--m-drift)*.7) linear infinite reverse paused;transition:opacity var(--m-long)}
-.rd-bg.on canvas{opacity:1}
-.rd-bg.on canvas+canvas{opacity:.3}
+:is(.rd-bg,.hero-sky) canvas{--z:142vmax;position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);opacity:0;transition:opacity var(--m-slow);animation:turn var(--m-drift) linear infinite paused}
+:is(.rd-bg,.hero-sky) canvas+canvas{--z:96vmax;left:62%;top:62%;animation:turn calc(var(--m-drift)*.7) linear infinite reverse paused;transition:opacity var(--m-long)}
+:is(.rd-bg,.hero-sky).on canvas{opacity:1}
+:is(.rd-bg,.hero-sky).on canvas+canvas{opacity:.3}
 .sound .rd-bg.on canvas+canvas{opacity:1}
 .sound .rd-bg canvas{animation-play-state:running}
-@supports (width:hypot(1vw,1vh)){.rd-bg canvas:first-child{--z:hypot(102vw,102vh)}}
+@supports (width:hypot(1vw,1vh)){:is(.rd-bg,.hero-sky) canvas:first-child{--z:hypot(102vw,102vh)}}
 @keyframes turn{to{transform:rotate(1turn)}}
 .rd-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--dusk)),var(--shade)}
 .song .rd-bg{opacity:1}
@@ -612,10 +597,9 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .dk-t .tl{display:flex;align-items:center;gap:0}
 .dk-t .tl small{min-width:0}
 .dk-t .tl svg{flex:none;width:var(--i-1);height:var(--i-1);color:var(--ink-2)}
-.dk-i{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:var(--s1);height:var(--h-chip);min-width:var(--h-chip);padding:0 var(--s2);border-radius:var(--pill);background:var(--fill);font-size:var(--f-sub);white-space:nowrap;transition:background var(--m-tap),transform var(--m-tap) var(--out)}
-.dk-i::after{content:"";position:absolute;inset:calc(-1*var(--s2)) calc(-1*var(--s1))}
+.dk-i{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:var(--s1);height:var(--h-tap);min-width:var(--h-tap);padding:0 var(--s2);border-radius:var(--pill);background:var(--fill);font-size:var(--f-sub);white-space:nowrap;transition:background var(--m-tap),transform var(--m-tap) var(--out)}
 .dk-i:active{transform:scale(.94)}
-.dk-i svg{flex:none}
+.dk-i svg{flex:none;width:var(--i-3);height:var(--i-3)}
 .dk-i b{font-weight:600}
 .dk-i b:empty{display:none}
 .dk-i.on svg{fill:currentColor}
@@ -624,7 +608,6 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 @media(max-width:427px){.dk-i i{display:none}}
 @media(max-width:350px){#r-sleep.on{padding:0}#r-sleep.on svg{display:none}}
 .read :is(#r-sleep,#r-mark){display:none}
-#r-mark svg{width:var(--i-2);height:var(--i-2)}
 /* a saved phrase: a line in the margin while you listen, a marker over the words while you read */
 .song .sg.mk{position:relative}
 .song .sg.mk::before{content:"";position:absolute;left:calc(-1*var(--x-in));top:.22em;bottom:.2em;width:var(--s1);border-radius:var(--pill);background:var(--t4);transform-origin:50% 0;animation:pen var(--m-big) var(--out)}
@@ -680,7 +663,11 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .ctl .ib{width:var(--h-ctl);height:var(--h-ctl)}
 .ctl .play{width:var(--h-big);height:var(--h-big);background:none;color:var(--ink)}
 .ctl .play:active{background:var(--fill)}
-.ctl .pp{width:64%}
+/* пуск, пауза и перемотка одной высоты: в рисунках знак занимает .7 и .5 поля */
+.ctl .pp,.mini-in .pp{width:calc(var(--mark)/.7)}
+.ctl :is(#r-prev,#r-next) svg,.mini-in .ib svg{width:calc(var(--mark)/.5);height:calc(var(--mark)/.5)}
+.ctl{--mark:var(--i-3)}
+.mini-in{--mark:var(--i-2)}
 .ctl #r-again{position:relative;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:background var(--m-move),color var(--m-tap),transform var(--m-tap) var(--out)}
 .ctl #r-again svg{width:var(--i-3);height:var(--i-3);transition:width var(--m-move) var(--out),height var(--m-move) var(--out)}
 .ctl #r-again b{position:absolute;inset:0;display:grid;place-items:center;font-size:var(--f-note);font-weight:700;letter-spacing:var(--ls-title);pointer-events:none}
@@ -1002,14 +989,17 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .fly{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .fly-b{z-index:0}
 .fly-f{z-index:2}
-.fly>*,.fly-w .w{position:absolute;margin:0;transform-origin:0 0}
-.fly-w{inset:0}
-.fly-w .w{display:block;white-space:pre;border-radius:0;transition:none}
-.fly .live{inset:auto}
-.fly .hero-pic{max-width:none}
-.fly .hl .sg{margin-bottom:.62em;transform:none;transition:none}
-.fly .play{background:none}
+.fly>*{position:absolute;margin:0;transform-origin:0 0}
+.fly>.play{background:none}
 .fly-p{inset:0;background:var(--cell)}
+.fly-c{inset:0;background:var(--top-bg)}
+.fly .hero{position:absolute;margin:0}
+.fly .hero-sky{transition:none}
+.fly .hero-sky>span{clip-path:inset(var(--s0) 0 0)}
+.fly .hero-sky canvas{transition:none}
+.fly-b .hero::after{display:none}
+.fly-f .hero{background:none}
+.fly-f .hero-pic{visibility:hidden}
 .fly-o{border-radius:50%}
 .reader.closing{pointer-events:none}
 
@@ -1020,7 +1010,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 @media (display-mode:standalone){:root:not([data-theme="dark"]) body::before{display:block}}
 @media (display-mode:standalone) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{display:none!important}}
 @media (prefers-reduced-transparency:reduce){:root,.on-song{--glass:var(--sheet)!important;--mat:var(--sheet)!important;--mat-full:var(--sheet)!important}}
-@media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important}.wbars,.live i{animation:none!important}.rd-bg canvas{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important}.wbars{animation:none!important}.rd-bg canvas{animation:none!important}}
 /* Кнопки у краёв, заголовок или цель посередине. */
 .at-books .top{justify-content:center;color:var(--top-ink);padding-inline:max(var(--x-side),var(--sl),var(--sr),50% - var(--w-page)/2)}
 .at-books .top .caps{display:contents}
@@ -1040,9 +1030,13 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .tabbar button[aria-current="page"]{color:var(--tab-ink)}
 .tb-mk{background:var(--tab-tint)}
 /* Сейчас */
-.hero .glow{--g:0}
 .hero .hero-in{display:flex;flex-direction:column;padding:calc(var(--home-top) + var(--s2)) var(--home-side) var(--s5);border-radius:0;background:none;color:var(--top-ink);--ink:var(--top-ink);--ink-2:var(--top-note);--key:var(--top-key);--on-key:var(--top-on-key)}
-.hero .live{visibility:hidden}
+/* ночью верх того же цвета, что плеер: та же размытая обложка на том же месте экрана. Под часами и у полки он уходит в чёрный */
+.hero-sky{display:var(--top-sky);position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity var(--m-slow)}
+.hero-sky.on{opacity:1}
+.hero-sky.now,.hero-sky.now canvas{transition:none}
+.hero-sky>span{position:absolute;inset:0 0 auto;height:100vh}
+.hero-sky::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--top-bg) calc(var(--st)*.55),color-mix(in srgb,var(--top-bg) 72%,transparent) calc(var(--st) + var(--s1)),color-mix(in srgb,var(--top-bg) 30%,transparent) calc(var(--top) - var(--s1)),transparent calc(var(--top) + var(--s10))),linear-gradient(transparent 34%,color-mix(in srgb,var(--top-bg) 18%,transparent) 52%,color-mix(in srgb,var(--top-bg) 50%,transparent) 70%,color-mix(in srgb,var(--top-bg) 82%,transparent) 86%,var(--top-bg)),var(--shade)}
 .hero .hero-q{font:400 var(--display-size)/var(--display-leading) var(--display);letter-spacing:var(--display-track);min-height:var(--excerpt-height);overflow-wrap:anywhere}
 .hero .hero-q.lyr{width:calc(100% - var(--s2));height:var(--excerpt-height);-webkit-mask-image:var(--excerpt-mask);mask-image:var(--excerpt-mask)}
 .hero .preview{display:flex;align-items:flex-start}
@@ -1364,6 +1358,11 @@ async function haze(b) {
   };
   const two = [draw(.26, .5, .05, .4), draw(.32, .56, .09, .7, true)]; hazes.set(key, two); return two;
 }
+// a picture that is ready is drawn at once, so the card and the book never blink
+function drawHaze(el, b, ok = () => true) {
+  const put = two => { el.querySelectorAll('canvas').forEach((c, k) => c.getContext('2d').putImageData(two[k], 0, 0)); el.classList.add('on'); }, ready = hazes.get(b.cover ? b.id : b.title);
+  el.classList.toggle('now', !!ready); if (ready) put(ready); else haze(b).then(two => { if (el.isConnected && ok()) put(two); }).catch(() => {});
+}
 const toneCSS = t => t.map((c, k) => `--t${k + 1}:${c}`).join(';'), toning = new Set();
 function toneOf(b) {
   if (b.tone) return b.tone; if (!b.cover) return plainTone(b.title);
@@ -1372,7 +1371,6 @@ function toneOf(b) {
 }
 const dropCover = b => { if (coverUrls.has(b.id)) { URL.revokeObjectURL(coverUrls.get(b.id)); coverUrls.delete(b.id); } toning.delete(b.id); hazes.delete(b.id); };
 const toneAttr = b => `data-tone="${b.id}" style="${toneCSS(toneOf(b))}"`;
-const LIVE = '<div class="live" aria-hidden="true"><i></i><i></i><i></i></div>';   // three soft lights that drift while the voice sounds
 function openLink(href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 
 /* ---------- sizes: they all live in the styles, the scripts only read them ---------- */
@@ -1939,7 +1937,7 @@ function counters() {
   dueShown = d;
 }
 // the storage has not answered: the reason, a way to try again and the build, so that a screenshot tells everything
-const BUILD = '1d1c2b7';
+const BUILD = 'a8ca299';
 let bootLate = false;
 function drawBoot() {
   if (!bootLate) return;
@@ -1991,12 +1989,13 @@ function bookNote(b, now) {
 const heroNote = b => importing?.id === b.id ? `<small id="imp-more">Докачиваю: ${impText()}</small>` : `<small>${bookNote(b, true)}</small>`;
 let heroSeen = true, heroShown = null, heroC = null;
 const heroIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { heroSeen = es[es.length - 1].isIntersecting; renderMini(); }, { root: $('#main'), rootMargin: `-${px('--top')}px 0px -${px('--foot')}px` }) : null;
+const SKY = `<div class="hero-sky" aria-hidden="true"><span><canvas width="${HAZE}" height="${HAZE}"></canvas><canvas width="${HAZE}" height="${HAZE}"></canvas></span></div>`;
 function heroHTML(b) {
   const fresh = unplayed(b), first = fresh && libOf(b)?.first;
   const text = !fresh && b === cur && !finished(b) && (tr || loading && b.parts[b.pos.part]?.tr);
   const preview = fresh && (first || b.parts[0]?.tr);
   const title = !text && !preview;
-  return `<section class="hero" ${toneAttr(b)} aria-label="${fresh ? 'Начать' : 'Продолжить'}"><i class="glow"></i><div class="hero-in${title ? ' by-title' : ''}">${LIVE}<button class="hero-pic" id="h-pic" tabindex="-1" aria-hidden="true"><span class="cov">${coverHTML(b)}</span></button>${text
+  return `<section class="hero" ${toneAttr(b)} aria-label="${fresh ? 'Начать' : 'Продолжить'}">${SKY}<div class="hero-in${title ? ' by-title' : ''}"><button class="hero-pic" id="h-pic" tabindex="-1" aria-hidden="true"><span class="cov">${coverHTML(b)}</span></button>${text
     ? `<button class="hero-q lyr" id="hero-q" lang="en">${tr ? '' : '<i class="wbars" style="width:94%"></i><i class="wbars" style="width:86%"></i><i class="wbars" style="width:58%"></i>'}</button>`
     : preview ? `<button class="hero-q lyr preview" id="hero-t" lang="en"><span>${esc(first || '')}</span></button>`
     : `<button class="hero-q name" id="hero-t"><span>${esc(b.title)}</span></button>`}
@@ -2188,7 +2187,7 @@ async function previewOpening(b, node) {
   node.textContent = b.title; $('#h-open b').textContent = authorOf(b) || 'Аудио';
 }
 function bindHero(b) {
-  heroShown = b; heroC = null;
+  heroShown = b; heroC = null; drawHaze($('.hero-sky'), b);
   const preview = $('#hero-t.preview span');
   if (preview) previewOpening(b, preview);
   $('.hero').style.setProperty('--home-progress', pct(b.pos.t / (b.parts[b.pos.part]?.duration || Infinity)) + '%');
@@ -2201,7 +2200,7 @@ function drawHero() {
   swap?.end();
   const el = $('.hero'), b = heroBook(), named = !!$('#hero-t.name'); if (!el || !b) return;
   const t = document.createElement('template'); t.innerHTML = heroHTML(b);
-  const old = el.querySelector('.cov'), fresh = t.content.firstElementChild; fresh.querySelector('.cov').replaceWith(old); fresh.querySelector('.live').replaceWith(el.querySelector('.live')); el.replaceWith(fresh); bindHero(b);
+  const old = el.querySelector('.cov'), fresh = t.content.firstElementChild; fresh.querySelector('.cov').replaceWith(old); el.replaceWith(fresh); bindHero(b);
   if (named !== !!$('#hero-t.name')) anim(fresh.querySelector('.hero-q'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], MS.move);
 }
 // "11 minutes left" counts down while the book plays
@@ -2227,17 +2226,17 @@ async function take(b) {
   await Promise.race([Promise.all([setBook(b, false), ...(b.cover ? [load(), load()] : [])]), new Promise(r => setTimeout(r, 500))]); opening = false;
   if (cur !== b || readerOpen() || curTab !== 'books' || !el.isConnected) return;
   const at = e => e.getBoundingClientRect(), still = calm.matches || document.hidden || innerWidth >= 700, from = at(el), box = card && at(card), y = m.scrollTop, places = new Map($$('.sf-l .bk').map(e => [e.dataset.id, at(e).left])); el.classList.remove('up');
-  m.scrollTop = 0; render(); if (byTab) $('#h-open').focus({ preventScroll: true });
+  const sky = $('.hero-sky'); m.scrollTop = 0; render(); if (byTab) $('#h-open').focus({ preventScroll: true });
   if (still) return anim($('#view'), [{ opacity: .4 }, { opacity: 1 }], MS.near, 'linear');
   const T = MS.slow, list = [], junk = [], next = $('.hero .hero-in'), hero = $('.hero'), to = at(next), whole = { transform: 'none', clipPath: `inset(0px 0px 0px 0px round ${px('--r-big')}px)` };
-  const go = (e, p, q, f = 0, t = 1, ease = SPRING) => e && list.push(e.animate([p, q], { delay: T * f, duration: T * (t - f), easing: ease, fill: 'both' })), fade = (e, p, q, f, t) => go(e, { opacity: p }, { opacity: q }, f, t, 'linear');
+  const go = (e, p, q, f = 0, t = 1, ease = SPRING) => e && list.push(e.animate([{ ...p, easing: ease }, q], { delay: T * f, duration: T * (t - f), fill: 'both' })), fade = (e, p, q, f, t) => go(e, { opacity: p }, { opacity: q }, f, t, 'linear');
   // on the card the picture melts into the colour, on the shelf it does not: a clean copy of the cover hides the difference
   const plain = (host, img, b, w) => {
     const e = document.createElement(img ? 'span' : 'div'); e.className = img ? 'hero-pl' : 'hero-pl bk'; if (img) e.append(img); else { e.innerHTML = `<span class="cov"><span class="ph">${coverInitial(b.title)}</span></span>`; e.style.cssText = `transform-origin:0 0;transform:scale(${w / SHELF.w})`; }
     host.querySelector('.hero-pic').after(e); junk.push(e); return e;
   };
   const [big, clean] = pics; if (big) next.querySelector('.hero-pic img').replaceWith(big);
-  go(next, asCover(to, big, from, b.x), whole); fade(plain(next, clean, b, to.width), 1, 0, .1, .5); fade(hero.querySelector('.glow'), 0, getComputedStyle(hero.querySelector('.glow')).getPropertyValue('--g'), .5, 1);
+  go(next, asCover(to, big, from, b.x), whole); fade(plain(next, clean, b, to.width), 1, 0, .1, .5); fade(hero.querySelector('.hero-sky'), 0, 1, 0, .8); if (sky) { hero.prepend(sky); junk.push(sky); }   // the colour of the new book comes up over the colour of the old one
   next.querySelectorAll('.hero-q,.hero-b').forEach((e, i) => { fade(e, 0, 1, .26 + .08 * i, .68 + .08 * i); go(e, { transform: 'translateY(30px)' }, { transform: 'none' }, .1, 1); });
   const home = a && $(`.bk[data-id="${a.id}"]`), spot = home && at(home);
   if (box) {
@@ -2690,7 +2689,7 @@ function drawReader(R) {
 function paintTone() {
   const R = $('#reader'), b = cur;
   quiet(toneOf(b)).forEach((c, k) => R.style.setProperty(`--t${k + 1}`, c));
-  haze(b).then(two => { if (cur !== b || !readerOpen()) return; $('.rd-bg').classList.add('on'); $$('.rd-bg canvas').forEach((c, k) => c.getContext('2d').putImageData(two[k], 0, 0)); });
+  drawHaze($('.rd-bg'), b, () => cur === b);
   $('#r-nav .cov').innerHTML = coverHTML(cur); const big = $('#tx-in .cov'); if (big) big.innerHTML = coverHTML(cur);
 }
 function bindReader(R) {
@@ -2741,7 +2740,7 @@ function bindReader(R) {
   }, { passive: true });
   let lift = false;
   swipeDown($('.rd-top'), () => null, dy => {
-    if (!lift) { lift = true; render(); slot(nest()?.live); R.style.borderRadius = 'var(--r-big) var(--r-big) 0 0'; }
+    if (!lift) { lift = true; render(); slot(nest()?.hero); R.style.borderRadius = 'var(--r-big) var(--r-big) 0 0'; }
     R.style.transform = `translateY(${dy}px)`;
   }, (dy, v) => {
     lift = false;
@@ -2758,7 +2757,7 @@ function closeReader(dy, v = 0) {
   const clear = () => { R.classList.remove('closing'); R.style.transform = R.style.borderRadius = ''; if (!readerOpen()) R.innerHTML = ''; };
   if (calm.matches || document.hidden) { flight?.end(); slot(false); return clear(); }
   if (early) return flight.back(clear);   // changed your mind on the way: the same road back
-  const A = nest(); slot(A?.live); if (A) { fly('out', A, dy || 0).then = clear; return; }
+  const A = nest(); slot(A?.hero); if (A) { fly('out', A, dy || 0).then = clear; return; }
   const ms = clamp((innerHeight - (dy || 0)) / Math.max(v, 1.9), MS.tap, MS.move), a = anim(R, [{ transform: `translateY(${dy || 0}px)` }, { transform: 'translateY(102%)' }], ms, dy ? 'ease-out' : AWAY, { fill: 'both' });
   setTimeout(() => { a?.cancel(); clear(); }, ms);
 }
@@ -2767,7 +2766,7 @@ const partName = () => cur.parts.length > 1 ? cur.parts[cur.pos.part].name : cur
 const bars = ws => `<div class="lines" aria-hidden="true">${ws.map(w => `<i class="wbars" style="width:${w}%"></i>`).join('')}</div>`;
 // keep: the same text has grown, the page stays where it is
 function renderReader(keep) {
-  if (!readerOpen() || !cur) return; if (flight?.words) flight.end();
+  if (!readerOpen() || !cur) return;
   const top = $('#tx').scrollTop, held = follow;
   const p = cur.parts[cur.pos.part], box = $('#tx-in'), was = box.dataset.s, busy = trJob && trJob.bookId === cur.id && trJob.part === cur.pos.part;
   const state = loading ? 'load' : tr ? 'text' : 'none';
@@ -2860,7 +2859,7 @@ function markWord(was, i, jump) {
     sg.el.classList.add('on'); drawMark();
   }
   sing(sg.el.children, i - sg.wi0, tr.words[i]);
-  if (flight) old && old !== sg.el && flight.dir === 'in' ? flight.end() : flight.words && sing(flight.words, i - sg.wi0, tr.words[i]);
+  if (flight?.dir === 'in' && old && old !== sg.el) flight.end();
   litTrl(sg.el, i);
   if (follow && cur.mode !== 'read' && !selRange && (old !== sg.el || jump)) followLine(sg.el, jump && !old);
 }
@@ -2938,30 +2937,22 @@ function updateDock(force) {
   drawTime(t); s.value = d ? t / d * 1000 : 0; s.setAttribute('aria-valuetext', `${fmt(t)} из ${fmt(d)}`);
 }
 /* ---------- shelf ↔ book ----------
-   The card is a window. It grows into the whole screen like the lyrics card in Spotify, and the phrase is one and the same all the way: its words fly to their places in the text.
-   The lines around it come up a moment later one after another, like in Apple Music. The picture melts into the background, the title and the play button go down with the edge.
+   The card is a window. It grows into the whole screen, and the colour behind it is one and the same all the way.
+   The letters of the card and of the book are different, so they never lie on top of each other: one text goes out, and only then the other comes up. The cover flies between its two places.
    On the way back it all folds into the card, or into the small player when the card is out of sight */
 let flight = null;
 const FLY = { in: MS.slow, out: MS.slow * .8 };
 const boxOf = (el, dy = 0) => { const r = el?.getBoundingClientRect(); return r?.width ? { x: r.left, y: r.top - dy, w: r.width, h: r.height } : null; };
-const wordsIn = sg => sg ? [...sg.children].filter(x => x.classList.contains('w')) : [];
 const sizeOf = el => parseFloat(getComputedStyle(el).fontSize);
 // how much of a line is seen through the soft edges of its window: from a to b it comes up, from c to d it goes out
 const veil = (r, box, a, b, c, d) => { const y = r.y + r.h / 2 - box.y; return clamp(Math.min((y - a) / (b - a || 1), (d - y) / (d - c || 1)), 0, 1); };
 
-// how deep the letters stand in the box of a word. It is rounded differently at every size, and without it the phrase would give a tiny jump at the end of the way
-const footOf = w => { const i = document.createElement('i'); i.style.cssText = 'display:inline-block;width:0;height:0'; w.after(i); const d = i.getBoundingClientRect().bottom - w.getBoundingClientRect().top; i.remove(); return d; };
-// the number of the line every word stands in
-const rowsOf = rs => { let y = null, n = -1; return rs.map(r => { if (y === null || Math.abs(r.y - y) > r.h * .5) { y = r.y; n++; } return n; }); };
-
-// the book is out, and its place on the shelf is empty
 const slot = on => document.body.classList.toggle('away', !!on);
 // where the book lives on the shelf at this moment
 function nest(from) {
   const hero = curTab === 'books' && heroShown === cur && $('.hero-in'), p = hero && boxOf($('#h-play')), near = p && p.y + p.h > px('--top') && p.y < innerHeight - px('--foot');
   if (near && !(from && !hero.contains(from))) {
-    const q = $('#hero-q'), b = boxOf(q), w = wordsIn(q?.querySelector('.sg.on'))[0];
-    return { box: boxOf(hero), r: px('--r-big'), live: hero.querySelector('.live'), pic: hero.querySelector('.hero-pic'), text: q || $('#hero-t'), line: q?.querySelector('.sg.on'), foot: w ? footOf(w) : 0, see: r => veil(r, b, 0, b.h * .05, b.h * .71, b.h * .97), title: $('#h-open b'), note: $('#h-open small'), play: $('#h-play') };
+    const card = $('.hero'); return { box: boxOf(card), r: 0, hero: card, cov: hero.querySelector('.hero-pic .cov'), line: $('#hero-q .sg.on') };
   }
   if (curTab === 'books' && heroSeen && !readerOpen()) { heroSeen = false; renderMini(); }
   const el = $('#mini'), m = el.classList.contains('on') && el.querySelector('.mini-in'); if (!m) return null;
@@ -2978,18 +2969,20 @@ function stage(dy) {
 // every pair of states below is "on the shelf, in the book". On the way back they are walked from the end
 function fly(dir, A, dy = 0) {
   const R = $('#reader'); R.getAnimations({ subtree: true }).forEach(a => { if (a.transitionProperty) a.finish(); });   // everything is measured at rest
-  const B = stage(dy), W = innerWidth, H = innerHeight, into = dir === 'in', T = FLY[dir], list = [], hidden = [], pins = [], jobs = [], twins = [];
+  const B = stage(dy), W = innerWidth, H = innerHeight, into = dir === 'in', T = FLY[dir], list = [], hidden = [], pins = [], jobs = [];
   // first everything is measured, then everything is changed at once: the screen is laid out a single time, and the first frame comes sooner
-  const go = (el, a, b, from = 0, till = 1, ease = SPRING, mid) => el && jobs.push(() => list.push(el.animate((into ? [a, mid, b] : [b, mid && { ...mid, offset: 1 - mid.offset }, a]).filter(Boolean), { delay: T * from, duration: T * (till - from), easing: ease, fill: 'both' })));
+  const go = (el, a, b, from = 0, till = 1, ease = SPRING, mid) => el && jobs.push(() => {
+    // Safari moves layers apart from the page and there forgets the curve of a whole animation, but keeps the curve of a keyframe
+    const way = (into ? [a, mid, b] : [b, mid && { ...mid, offset: 1 - mid.offset }, a]).filter(Boolean); list.push(el.animate(mid ? way : way.map(k => ({ ...k, easing: ease })), { delay: T * from, duration: T * (till - from), easing: mid ? ease : 'linear', fill: 'both' }));
+  });
   const fade = (el, a, b, from, till) => go(el, { opacity: a }, { opacity: b }, from, till, 'linear');
   const layer = cls => { const e = document.createElement('div'); e.className = 'fly ' + cls; e.setAttribute('aria-hidden', 'true'); return e; };
-  const back = layer('fly-b'), front = layer('fly-f'); back.style.cssText = toneCSS(toneOf(cur));
+  const back = layer('fly-b'), front = layer('fly-f');
   // a copy lies exactly over its original
   const copy = (host, el, r, font) => {
     const e = el.cloneNode(true), s = font && getComputedStyle(el); e.removeAttribute('id'); e.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
     if (s) Object.assign(e.style, { font: s.font, letterSpacing: s.letterSpacing, color: s.color });
-    Object.assign(e.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); host.append(e);
-    if (el.matches('.live, .lyr, .active')) twins.push([el, e]); return e;
+    Object.assign(e.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); host.append(e); return e;
   };
   // parts of the book itself fly too: they are moved by the corner, like the copies
   const pin = (el, o = '0 0') => { pins.push(el); jobs.push(() => { el.style.transformOrigin = o; }); }, hide = el => { hidden.push(el); jobs.push(() => { el.style.visibility = 'hidden'; }); };
@@ -3000,71 +2993,46 @@ function fly(dir, A, dy = 0) {
   // it stays round until it has almost reached the edges of the screen, and goes beyond them, the further it has come from: otherwise the shelf shines through the last hair's breadth
   const ox = Math.max(10, .06 * Math.max(c.x, W - c.x - c.w)), oy = Math.max(16, .07 * Math.max(c.y, H - c.y - c.h)), full = { x: -ox, y: -oy, w: W + 2 * ox, h: H + 2 * oy }; go(R, cut(c, A.r), cut(full, dy ? px('--r-big') : 0), 0, 1, SPRING, { ...cut({ x: part(c.x, full.x, .8), y: part(c.y, full.y, .8), w: part(c.w, full.w, .8), h: part(c.h, full.h, .8) }, px('--r-big')), offset: .8 });
   if (dy) go(R, STAY, { transform: `translateY(${dy}px)` });
-  const page = !B.song, [l0, l1] = page ? into ? [0, .44] : [.06, .52] : A.pad ? into ? [0, .24] : [.3, .7] : into ? [.1, .62] : [.15, .7];
-  if (A.live) { const e = copy(back, A.live, c); go(e, STAY, move(full, c, full.w / c.w, full.h / c.h)); fade(e, 1, 0, l0, l1); }
+  if (dy && A.hero) { go(R, { backgroundColor: getComputedStyle(A.hero).getPropertyValue('--top-bg') }, { backgroundColor: getComputedStyle(R).backgroundColor }, .2, .5, 'linear'); fade($('.rd-bg'), 0, getComputedStyle($('.rd-bg')).opacity, .42, .5); }   // no hair of the old colour along the moving edge
+  const page = !B.song, [l0, l1] = page ? into ? [0, .44] : [.06, .52] : A.pad ? into ? [0, .24] : [.3, .7] : into ? [.04, .34] : [.12, .42];
+  if (A.hero) {
+    // the same card twice: its ground behind the text of the book, its words in front
+    const card = (host, skip) => { const e = A.hero.cloneNode(true); e.querySelector(skip)?.remove(); e.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); Object.assign(e.style, { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', height: c.h + 'px' }); host.append(e); return e; };
+    const ground = document.createElement('i'); ground.className = 'fly-c'; back.append(ground); const sky = card(ground, '.hero-in'), from = A.hero.querySelectorAll('canvas');
+    sky.querySelectorAll('canvas').forEach((e, k) => e.getContext('2d').drawImage(from[k], 0, 0)); fade(ground, 1, 0, l0, l1);
+    const face = card(front, '.hero-sky'); fade(face, 1, 0, into ? 0 : .4, into ? .2 : .86);
+    face.querySelectorAll('.hero-q,.hero-b').forEach((e, i) => go(e, STAY, { transform: `translateY(${i ? 18 : -18}px)` }));
+  }
   if (A.pad) { const e = document.createElement('i'); e.className = 'fly-p'; back.append(e); fade(e, 1, 0, l0, l1); }
-  if (A.pic) { const r = boxOf(A.pic), e = copy(back, A.pic, r); go(e, { ...STAY, filter: 'blur(0px)' }, { ...move(full, r, full.w / r.w), filter: 'blur(16px)' }); fade(e, 1, 0, into ? l0 * .5 : .25, into ? l1 * .9 : .85); }
 
-  // the phrase, word by word: the size of the text and the breaks of the lines may differ, it stays one phrase
-  const wa = wordsIn(A.line), wb = wordsIn(B.line), same = !page && wa.length > 0 && wa.length === wb.length && wa.every((w, i) => w.textContent === wb[i].textContent);
-  let lift = into ? 60 : 36, words = null;
-  if (same) {
-    const ra = wa.map(w => boxOf(w)), rb = wb.map(w => boxOf(w, dy)), k = sizeOf(wa[0]) / sizeOf(wb[0]), la = rowsOf(ra), lb = rowsOf(rb), d = A.foot - footOf(wb[0]) * k, up = (r, d) => ({ x: r.x, y: r.y + d });
-    lift = ra[0].y - rb[0].y; const like = (r, from, to, k) => ({ x: to[0].x + (r.x - from[0].x) * k, y: to[0].y + (r.y - from[0].y) * k });
-    const g = document.createElement('div'); g.className = 'fly-w'; g.innerHTML = '<div class="on"></div>'; front.append(g);
-    words = wb.map((w, i) => {
-      const e = copy(g.firstChild, w, rb[i], true), p = A.see(ra[i]), q = B.see(rb[i]), a = getComputedStyle(wa[i]).color, b = getComputedStyle(w).color; Object.assign(e.style, { lineHeight: rb[i].h + 'px', width: '', color: '' });
-      if (a !== b) go(e, { color: a }, { color: b }, 0, .6, 'linear');
-      if (w.classList.contains('active')) for (const v of ['--next', '--sung']) go(e, { [v]: getComputedStyle(wa[i]).getPropertyValue(v) }, { [v]: getComputedStyle(w).getPropertyValue(v) }, 0, .6, 'linear');
-      if (la[i] === lb[i] && Math.abs(like(rb[i], rb, ra, k).x - ra[i].x) < 12) { go(e, move(up(ra[i], d), rb[i], k), STAY); if (p < 1 || q < 1) fade(e, p, q); return e; }
-      // the word stands elsewhere there: it goes out in the old place and comes up in the new one, not across the phrase
-      go(e, move(up(like(rb[i], rb, ra, k), d), rb[i], k), STAY); fade(e, 0, q, into ? .16 : 0, into ? .56 : .26);
-      const o = copy(g.firstChild, wa[i], ra[i], true); Object.assign(o.style, { lineHeight: ra[i].h + 'px', width: '' });
-      go(o, STAY, move(up(like(ra[i], ra, rb, 1 / k), -d / k), ra[i], 1 / k)); fade(o, p, 0, into ? 0 : .4, into ? .24 : .86); return e;
-    });
-    const tl = B.line.querySelector('.trl'); if (tl) { const e = copy(front, tl, boxOf(tl, dy), true); go(e, { transform: `translateY(${lift + 8}px)` }, STAY); fade(e, 0, 1, into ? .4 : 0, into ? .85 : .25); }
-    hide(B.line);
-  } else if (page && A.line && B.line) lift = boxOf(A.line).y - boxOf(B.line, dy).y;   // the letters of a page are its own: the phrase melts on the way to its place there
-  // the lines around: the further from the phrase, the later. The next one had already begun on the card, so it sets off from there together with the phrase
-  const n = same || page && B.line ? Math.max(0, B.lines.findIndex(e => e.contains(B.line))) : -1, next = same && B.lines[n + 1], from = next && boxOf(A.line.nextElementSibling);
-  let trail = null;
-  if (from) {   // both copies of that line keep to one road, so it never looks double
-    const to = boxOf(next, dy), h = next.offsetHeight, k = sizeOf(A.line) / sizeOf(next), z = to.h / h, t = to.y - (1 - z) * h / 2;
-    trail = { a: `translate(${from.x - to.x}px,${from.y - t - (1 - k) * h / 2}px) scale(${k})`, b: `translate(0px,0px) scale(${z})`, x: to.x - from.x, y: to.y - from.y, k: z / k };
-  }
-  if (A.text) {
-    const r = boxOf(A.text), e = copy(front, A.text, r, true); if (same) e.querySelectorAll('.on,.was').forEach(x => { x.style.visibility = 'hidden'; });
-    if (trail) e.style.transformOrigin = `${from.x - r.x}px ${from.y - r.y}px`;
-    go(e, STAY, { transform: trail ? `translate(${trail.x}px,${trail.y}px) scale(${trail.k})` : `translateY(${-lift}px)` }); fade(e, 1, 0, into ? 0 : page ? .24 : .5, into ? same ? .36 : .21 : page ? .68 : 1);
-  }
+  // the text of the book sets off from the phrase on the card, melting on the way: the further a line is from it, the later it comes
+  const lift = A.line && B.line ? boxOf(A.line).y - boxOf(B.line, dy).y : into ? 60 : 36, n = Math.max(0, B.lines.findIndex(e => e.contains(B.line)));
   // a line that ends up under the top bar has nothing to show on the way either
-  const gone = e => { const q = boxOf(e, dy), h = Math.min(q.h, sizeOf(e) * 1.3); return e !== B.line && q.y < H / 2 && B.see({ y: q.y + q.h - h, h }) < .08; };
+  const gone = e => { const q = boxOf(e, dy), h = Math.min(q.h, sizeOf(e) * 1.3); return !e.contains(B.line) && q.y < H / 2 && B.see({ y: q.y + q.h - h, h }) < .08; };
   B.lines.forEach((e, i) => {
-    if (same && e === B.line || e.classList.contains('lines')) return; if (gone(e)) return fade(e, 0, 0); const s = getComputedStyle(e), below = Math.min(6, Math.max(0, i - n - 1)), far = Math.min(6, Math.abs(i - n)), rest = s.transform === 'none' ? '' : ' ' + s.transform;
-    if (trail && e === next) go(e, { transform: trail.a }, { transform: trail.b });
-    else go(e, { transform: `translateY(${into ? lift + below * 22 : lift * .7}px)${rest}` }, { transform: `translateY(0px)${rest}` }, into ? .06 * below : 0, into ? 1 + .06 * below : 1);
-    // what stands in place of the phrase comes up only when the phrase has gone. On the way back the lines clear the road for the title and the button
-    if (!same) fade(e, 0, s.opacity, into ? .2 + .04 * far : 0, into ? .6 + .04 * far : .28); else fade(e, 0, s.opacity, into ? .06 + .05 * far : 0, into ? .56 + .06 * far : i > n ? Math.max(.1, .22 - .05 * below) : .34);
+    if (e.classList.contains('lines')) return; if (gone(e)) return fade(e, 0, 0); const s = getComputedStyle(e), below = Math.min(6, Math.max(0, i - n - 1)), far = Math.min(6, Math.abs(i - n)), rest = s.transform === 'none' ? '' : ' ' + s.transform;
+    go(e, { transform: `translateY(${into ? lift + below * 22 : lift * .7}px)${rest}` }, { transform: `translateY(0px)${rest}` }, into ? .06 * below : 0, into ? 1 + .06 * below : 1);
+    const low = i > n;   // the cover flies over the lower lines: they are gone before it and come after it
+    fade(e, 0, s.opacity, into ? (low ? .3 : .2) + .04 * far : 0, into ? (low ? .66 : .6) + .04 * far : low ? .1 : .22);
   });
 
-  // the title and the play button go down with the edge, the rest of the panel gathers around them. Where the middle of the screen is taken by other text, they change places instead of flying over it
-  const rides = same || !!A.pad;
+  // the title and the play button of the small player go down with the edge, the rest of the panel gathers around them. The card keeps its own, they only change places
   const [f0, f1] = into ? [.24, .86] : [0, .32], near = (el, till = f1) => fade(el, 0, 1, f0, till), shift = (el, t) => { go(el, { transform: t }, STAY, into ? f0 : 0, 1, into ? OUT : SPRING); near(el); };
   const name = $('#r-nav b'), sub = $('#r-nav small'), cov = $('#r-nav .cov'), key = $('#r-play'), tint = (el, a, b) => { a = getComputedStyle(a).color; b = getComputedStyle(b).color; if (a !== b) go(el, { color: a }, { color: b }, l0, l1, 'linear'); };
   if (A.title) {
-    const a = boxOf(A.title), b = boxOf(name, dy), k = sizeOf(A.title) / sizeOf(name), one = rides && A.title.textContent === name.textContent && a.h < sizeOf(A.title) * 1.7, down = { transform: 'translateY(14px)' };
-    if (rides) { pin(name); go(name, move(a, b, k), STAY); go(sub, { transform: `translate(${a.x - b.x}px,${a.y - b.y}px)` }, STAY); }
+    const a = boxOf(A.title), b = boxOf(name, dy), k = sizeOf(A.title) / sizeOf(name), one = A.title.textContent === name.textContent && a.h < sizeOf(A.title) * 1.7;
+    pin(name); go(name, move(a, b, k), STAY); go(sub, { transform: `translate(${a.x - b.x}px,${a.y - b.y}px)` }, STAY);
     if (one) tint(name, A.title, name);
-    if (!one) { fade(name, 0, 1, into ? .22 : 0, into ? .58 : .24); const e = copy(front, A.title, a, true); go(e, STAY, rides ? move(b, a, 1 / k) : down); fade(e, 1, 0, into ? 0 : .5, into ? .22 : 1); }
-    const r = boxOf(A.note), e = r && copy(front, A.note, r, true); if (e) { go(e, STAY, rides ? { transform: `translate(${b.x - a.x}px,${b.y - a.y}px)` } : down); fade(e, 1, 0, into ? 0 : .55, into ? .13 : 1); }
+    if (!one) { fade(name, 0, 1, into ? .22 : 0, into ? .58 : .24); const e = copy(front, A.title, a, true); go(e, STAY, move(b, a, 1 / k)); fade(e, 1, 0, into ? 0 : .5, into ? .22 : 1); }
+    const r = boxOf(A.note), e = r && copy(front, A.note, r, true); if (e) { go(e, STAY, { transform: `translate(${b.x - a.x}px,${b.y - a.y}px)` }); fade(e, 1, 0, into ? 0 : .55, into ? .13 : 1); }
   } else near(name);
   near(sub, into ? .7 : .16);
-  if (A.cov) { const a = boxOf(A.cov), b = boxOf(cov, dy); pin(cov); go(cov, move(a, b, a.w / b.w), STAY); } else shift(cov, 'scale(.6)');
+  if (A.cov) { const a = boxOf(A.cov), b = boxOf(cov, dy); k = a.w / b.w, q = e => parseFloat(getComputedStyle(e).borderRadius) || 0; pin(cov); go(cov, move(a, b, k), STAY); if (Math.abs(q(cov) * k - q(A.cov)) > 2) go(cov, { borderRadius: q(A.cov) / k + 'px' }, { borderRadius: q(cov) + 'px' }); } else shift(cov, 'scale(.6)');
   const pa = A.play && boxOf(A.play.querySelector('.pp')), pb = B.song && boxOf(key.querySelector('.pp'), dy), mid = pb ? pb.x + pb.w / 2 : W / 2;
-  if (pa && pb && rides) {
+  if (pa && pb) {
     const disc = boxOf(A.play), own = boxOf(key, dy), k = pa.w / pb.w, e = copy(front, key, own, false), o = document.createElement('i'), d = copy(front, o, disc); e.firstElementChild.style.width = pb.w + 'px'; d.className = 'fly-o'; d.style.background = getComputedStyle(A.play).backgroundColor; front.insertBefore(d, e);
     go(d, STAY, move(own, disc, own.w / disc.w)); fade(d, 1, 0, into ? .04 : .35, into ? .42 : .85);
-    go(e, move({ x: pa.x - (pb.x - own.x) * k, y: pa.y - (pb.y - own.y) * k }, own, k), STAY); go(e, { color: getComputedStyle(A.play).color }, { color: getComputedStyle(key).color }, A.pad ? l0 : into ? .05 : .4, A.pad ? l1 : into ? .45 : .85, 'linear');
+    go(e, move({ x: pa.x - (pb.x - own.x) * k, y: pa.y - (pb.y - own.y) * k }, own, k), STAY); go(e, { color: getComputedStyle(A.play).color }, { color: getComputedStyle(key).color }, l0, l1, 'linear');
     hide(key);
   } else {
     if (pa) { const e = copy(front, A.play, boxOf(A.play)), s = getComputedStyle(A.play); Object.assign(e.style, { transformOrigin: '50% 50%', background: s.backgroundColor, color: s.color }); go(e, STAY, { transform: 'translateY(14px) scale(.8)' }); fade(e, 1, 0, into ? 0 : .55, into ? .2 : 1); }
@@ -3077,16 +3045,15 @@ function fly(dir, A, dy = 0) {
   R.querySelectorAll('.tl svg,.dk-t time,.dk-i,.drill').forEach(e => near(e)); if (page) fade($('.rd-top .edge'), 0, 1, into ? .16 : .14, into ? .44 : .36);
 
   // the shelf steps back behind the window
-  const shelf = dy ? [] : ['#main', '#foot', '#top'].map(s => $(s));
+  const shelf = dy ? [] : ['#main', '#foot', !A.hero && '#top'].filter(Boolean).map(s => $(s));
   shelf.forEach(e => { const r = boxOf(e); pin(e, `${W / 2 - r.x}px ${c.y + c.h / 2 - r.y}px`); go(e, { ...STAY, opacity: 1 }, { transform: 'scale(.94)', opacity: .3 }); });
 
-  if (A.live) { const e = $('.hero .glow'); fade(e, getComputedStyle(e).getPropertyValue('--g'), 0); jobs.push(() => slot(true)); }
+  // the buttons over the card belong to it: they stand above the window and wait until the bar of the book has gone
+  const top = $('#top'); if (A.hero) { jobs.push(() => { slot(true); top.style.zIndex = 31; }); fade(top, 1, clamp(dy / px('--top'), 0, 1), into ? 0 : .5, into ? .2 : .9); }
 
   $('.rd-bg').after(back); $('.rd-dock').after(front); jobs.forEach(f => f());
-  // the lights and the word being said go on in the copies from where they are
-  twins.map(p => p.map(e => e.getAnimations({ subtree: true }))).forEach(([was, now]) => now.forEach((a, i) => { if (was[i]) a.currentTime = was[i].currentTime; }));
-  const me = flight = { dir, words, back(then) { me.then = then; me.dir = 'out'; list.forEach(a => a.reverse()); clearTimeout(me.t); me.t = setTimeout(me.end, Math.max(...list.map(a => +a.currentTime || 0)) + 30); },
-    end() { if (flight !== me) return; flight = null; clearTimeout(me.t); list.forEach(a => a.cancel()); back.remove(); front.remove(); slot(false); hidden.forEach(e => { e.style.visibility = ''; }); pins.forEach(e => { e.style.transformOrigin = ''; }); me.then?.(); } };
+  const me = flight = { dir, back(then) { me.then = then; me.dir = 'out'; list.forEach(a => a.reverse()); clearTimeout(me.t); me.t = setTimeout(me.end, Math.max(...list.map(a => +a.currentTime || 0)) + 30); },
+    end() { if (flight !== me) return; flight = null; clearTimeout(me.t); list.forEach(a => a.cancel()); back.remove(); front.remove(); slot(false); top.style.zIndex = ''; hidden.forEach(e => { e.style.visibility = ''; }); pins.forEach(e => { e.style.transformOrigin = ''; }); me.then?.(); } };
   me.t = setTimeout(me.end, Math.max(...list.map(a => a.effect.getComputedTiming().endTime)) + 30);
   return me;
 }

@@ -1,5 +1,5 @@
 // Офлайн-кэш оболочки приложения. Сами книги лежат в IndexedDB и через этот файл не проходят.
-const VERSION = '513a5b2dfb';
+const VERSION = '567bdc3589';
 const CACHE = `entutor-${VERSION}`;
 const HOME = ['regular.ttf', 'italic.ttf', 'alice.jpg', 'alice.mp3', 'dream.jpg', 'holmes.jpg', 'taxi.jpg',
   'iconbook.svg', 'iconbox.svg', 'iconchev.svg', 'iconfiles.svg', 'iconspeaker.svg'];
@@ -31,12 +31,17 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // страница: сначала сеть, чтобы обновления приходили сразу; без сети — из кэша
+  // сеть молчит дольше 4 секунд или сайт ответил ошибкой — тоже из кэша, иначе вместо приложения белый экран
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req, { cache: 'no-cache' })   // мимо HTTP-кэша: GitHub Pages разрешает держать страницу 10 минут
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return isolate(res); })
-        .catch(() => caches.match('index.html').then(r => r && isolate(r)))
-    );
+    const kept = () => caches.match('index.html').then(r => r && isolate(r));
+    const net = fetch(req, { cache: 'no-cache' })   // мимо HTTP-кэша: GitHub Pages разрешает держать страницу 10 минут
+      .then(async res => {
+        if (!res.ok) return (await kept()) || isolate(res);
+        const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put('index.html', copy)).catch(() => {}));
+        return isolate(res);
+      });
+    const slow = new Promise(r => setTimeout(r, 4000)).then(kept).then(r => r || net);
+    e.respondWith(Promise.race([net.catch(kept), slow]).then(r => r || Response.error()));
     return;
   }
 

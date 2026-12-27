@@ -2261,7 +2261,19 @@ function toggle() {
   stopAt = null;
   if (finished(cur)) loadPart(0, 0, true); else play();
 }
-async function save() { if (!cur || loading) return; if (audio.src && resumeAt == null) cur.pos.t = audio.currentTime || cur.pos.t; try { await putBook(cur); } catch {} }
+const markPos = () => { if (!cur || loading) return false; if (audio.src && resumeAt == null) cur.pos.t = audio.currentTime || cur.pos.t; return true; };
+async function save() { if (!markPos()) return; try { await putBook(cur); } catch {} }
+// Leaving the page never starts a database write: Safari freezes the old page with the write open, and the next page waits for the database forever.
+// The place and the minutes go to localStorage at once, the database gets them when the page is still here a moment later, or on the next start.
+const LEFT = 'et-left';
+function leaving() { if (!vocabRead) return; const here = markPos(); lsSet(LEFT, JSON.stringify({ days, id: here ? cur.id : '', pos: here ? cur.pos : null })); }
+async function settle() { const was = lsGet(LEFT); if (!was || !vocabRead) return; await Promise.all([save(), putMeta('days', days)]); if (lsGet(LEFT) === was) localStorage.removeItem(LEFT); }
+function comeBack() {
+  const was = lsGet(LEFT), l = lsJSON(LEFT, null); if (!l) return;
+  for (const [k, n] of Object.entries(l.days || {})) if (n > (days[k] || 0)) days[k] = n;
+  const b = books.find(x => x.id === l.id); if (b && l.pos && b.parts[l.pos.part]) b.pos = l.pos;
+  Promise.all([b && putBook(b), putMeta('days', days)]).then(() => { if (lsGet(LEFT) === was) localStorage.removeItem(LEFT); }).catch(() => {});
+}
 audio.addEventListener('loadedmetadata', () => {
   const p = cur?.parts[cur.pos.part]; if (!p) return;
   audio.playbackRate = cur.speed || 1;
@@ -2311,8 +2323,10 @@ function autoTranscribe() {
   if (lsGet('et-asr-auto') === '0' || lsGet('et-asr-ready') !== '1') return;
   if (p && (!p.tr || p.trPartial || p.redo)) { startTranscription(cur, [cur.pos.part], true); toast(p.redo ? 'Продолжаю улучшать текст' : 'Расшифровываю на опережение: текст появится там, где вы слушаете', 3500); }
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { wake(); tick(); } });
-addEventListener('pagehide', () => { save(); putMeta('days', days); });
+let leftT = 0, gone = false;   // Safari says pagehide first and visibilitychange after it
+document.addEventListener('visibilitychange', () => { if (document.hidden) { leaving(); if (!gone) leftT = setTimeout(() => settle().catch(() => {}), 300); } else { wake(); tick(); } });
+addEventListener('pagehide', () => { gone = true; clearTimeout(leftT); leaving(); });
+addEventListener('pageshow', e => { gone = false; if (e.persisted) settle().catch(() => {}); });
 function setPS(s) { try { navigator.mediaSession.playbackState = s; } catch {} }
 function mediaMeta() {
   if (!('mediaSession' in navigator) || !cur) return;
@@ -5673,8 +5687,11 @@ async function warmUp() {
   for (const x of onShelf().slice(0, 8)) { await new Promise(r => setTimeout(r, 250)); if (!flight) await haze(x).catch(() => {}); }
 }
 (async () => {
+  // the database can stay busy after an older version of the app: say what helps instead of an empty screen
+  const busy = setTimeout(() => { $('#view').innerHTML = '<div class="pg"><div class="warn"><b>Книги пока не открываются.</b> Закройте приложение совсем и откройте снова. Книги и слова на месте.</div></div>'; }, 5000);
   try { books = await allBooks() || []; } catch { books = []; }
   try { vocab = (await getMeta('vocab')) || []; marks = (await getMeta('marks')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; { const far = await getMeta('lessons'); farLessons = far?.list || []; farGone = far?.gone || {}; } vocabRead = true; } catch {}
+  clearTimeout(busy); if (vocabRead) comeBack();
   homeLogin();
   rebuildVocabSet(); render(); warmUp();
   loadFrequency().then(() => { paint(); if (readerOpen() && drill === 'play') drawDrill(); });

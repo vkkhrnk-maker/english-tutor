@@ -1,7 +1,7 @@
 // Офлайн-кэш оболочки приложения. Сами книги лежат в IndexedDB и через этот файл не проходят.
-const VERSION = 'b9df68a506';
+const VERSION = '561395bf88';
 const CACHE = `entutor-${VERSION}`;
-const HOME = ['regular.ttf', 'italic.ttf', 'alice.jpg', 'alice.mp3', 'dream.jpg', 'holmes.jpg', 'taxi.jpg',
+const HOME = ['regular.ttf', 'italic.ttf', 'alice.jpg', 'owl.jpg', 'alice.mp3', 'dream.jpg', 'holmes.jpg', 'taxi.jpg',
   'iconbook.svg', 'iconbox.svg', 'iconchev.svg', 'iconfiles.svg', 'iconspeaker.svg'];
 const SHELL = [...HOME.map(name => 'assets/home/' + name), 'library/library.json', './', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'en-frequency.txt', 'vendor/ts-fsrs.mjs', 'vendor/words.mjs', 'vendor/cards.mjs', 'vendor/chapter.mjs'];
 

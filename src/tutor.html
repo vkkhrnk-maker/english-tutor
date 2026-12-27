@@ -23,6 +23,8 @@
   --w-bar:420px; --w-win:520px; --w-page:680px;
   /* скругления. Углы окна концентричны крестику сверху и главной кнопке снизу */
   --r-mark:3px; --r-s:8px; --r-cov:12px; --r-art:20px; --r-cell:26px; --pill:99px; --r-big:calc(var(--h-tap)/2 + var(--x-side)); --r-low:calc(var(--h-ctl)/2 + var(--x-side));
+  /* волна: высота вместе с точками слов, место под точки, столбик и просвет между ними, точка */
+  --wv-h:50px; --wv-top:10px; --wv-bar:3px; --wv-gap:2px; --wv-dot:4px;
   /* линии */
   --hair:.5px; --stroke:1.5px; --stroke-b:2.5px;
   /* вырезы телефона, верхняя и нижняя панели */
@@ -106,22 +108,24 @@
   --catalog-art:clamp(88px,25vw,112px);--catalog-type:clamp(26px,7vw,32px);
   --fan-image:var(--h-big);--fan-gap:var(--s4);
   --sheet-defocus:blur(var(--s2));--sheet-dim:color-mix(in srgb,var(--scrim) 55%,transparent);
-  --home-mark:var(--top-mark);--home-progress:0%;
+  --home-mark:var(--top-mark);--home-progress:0%;--top-now:var(--white);--top-dot:var(--sun-ink);
+  /* цвета рисунка, который стоит вместо буквы у «Гарри Поттера» */
+  --owl:#2AA091 #0D5C6E #3099C0 #B2ECE1;
   /* В долях строки, чтобы при смене кегля граница не пересекала буквы */
   --home-cover:clamp(88px,28vw,128px);--excerpt-height:4.12lh;
   --excerpt-mask:linear-gradient(to bottom,transparent .04lh,#000 .14lh,#000 2.8lh,rgba(0,0,0,.96) 3lh,rgba(0,0,0,.87) 3.2lh,rgba(0,0,0,.73) 3.4lh,rgba(0,0,0,.56) 3.6lh,rgba(0,0,0,.38) 3.8lh,rgba(0,0,0,.2) 3.98lh,transparent 4.12lh);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-sky:block;--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
-  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
+  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);--top-now:var(--sun);--top-dot:var(--sun);
   --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }}
 :root[data-theme="dark"]{
   --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-sky:block;--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
-  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
+  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);--top-now:var(--sun);--top-dot:var(--sun);
   --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }
-@media(max-height:640px){:root{--shelf-cover-ratio:1}}
+@media(max-height:640px){:root{--shelf-cover-ratio:1;--wv-h:38px;--wv-top:8px}}
 @media(min-height:850px) and (min-width:365px){
   :root{--fan-w:84px;--fan-image:var(--fan-h);--fan-shift:60px;--fan-gap:var(--s6)}
 }
@@ -630,12 +634,15 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .dk-b{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--m-move) var(--glide),opacity var(--m-tap)}
 .dk-b>div{min-height:0;overflow:hidden;margin:0 calc(-1*var(--s3));padding:0 var(--s3)}
 .read .dk-b{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--m-move) var(--glide),opacity var(--m-tap),visibility 0s var(--m-move)}
-.seek{position:relative;height:var(--s7);display:flex;align-items:center}
-.seek>i{width:100%;height:var(--s2);border-radius:var(--pill);background:linear-gradient(90deg,var(--ink) var(--p),var(--fill-2) var(--p));transition:height var(--m-near) var(--out)}
-.seek.on>i{height:var(--s4)}
-.seek:has(input:focus-visible)>i{outline:var(--stroke-b) solid var(--acc);outline-offset:var(--s0)}
-.seek input{position:absolute;inset:calc((var(--s7) - var(--h-tap))/2) 0;width:100%;height:var(--h-tap);margin:0;opacity:0;cursor:pointer}
-.seek-t{display:flex;justify-content:space-between;margin-top:calc(-1*var(--s1));font-size:var(--f-note);font-weight:600;letter-spacing:0;color:var(--ink-2);transition:color var(--m-tap)}
+/* волна части: высота столбика показывает длину фраз, цвет: что пройдено, что из этого сегодня и сколько осталось до цели на день. Точки над ней стоят там, где вы сохранили слова */
+.wave{--wv-on:var(--ink);--wv-now:var(--sun);--wv-next:color-mix(in srgb,var(--wv-now) 42%,transparent);--wv-off:color-mix(in srgb,var(--ink) 24%,transparent);--wv-word:var(--sun);position:relative;display:block;width:100%;height:var(--wv-h);transform-origin:50% 100%;transition:transform var(--m-near) var(--out)}
+.wave>i{position:absolute;inset:var(--wv-top) 0 0;-webkit-mask:var(--bars) 0 0/100% 100% no-repeat;mask:var(--bars) 0 0/100% 100% no-repeat;background:var(--told),var(--went)}
+.wave>span>b{position:absolute;top:0;width:var(--wv-dot);height:var(--wv-dot);margin-left:calc(var(--wv-dot)/-2);border-radius:50%;background:var(--wv-word)}
+.seek{position:relative}
+.seek.on .wave{transform:scaleY(1.14)}
+.seek:has(input:focus-visible) .wave{outline:var(--stroke-b) solid var(--acc);outline-offset:var(--s0)}
+.seek input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seek-t{display:flex;justify-content:space-between;margin-top:var(--s1);font-size:var(--f-note);font-weight:600;letter-spacing:0;color:var(--ink-2);transition:color var(--m-tap)}
 .seek.on+.seek-t{color:var(--ink)}
 .tip{position:absolute;left:var(--x-side);right:var(--x-side);bottom:var(--s4);z-index:4;pointer-events:none;display:flex;justify-content:center;opacity:0;transform:translateY(var(--s1));transition:opacity var(--m-tap),transform var(--m-tap) var(--out)}
 .tip.on{opacity:1;transform:none}
@@ -1043,7 +1050,15 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .hero-t small{font-size:var(--home-note);text-wrap:balance}
 @media(max-width:350px){#sample-info small span{display:none}}
 .hero-b .play{width:var(--home-art);height:var(--home-art);box-shadow:var(--home-shadow)}
-.hero::after{content:'';position:absolute;inset:auto 0 0;height:var(--s1);background:linear-gradient(to right,var(--top-line-on) var(--home-progress),var(--top-line) var(--home-progress))}
+.hero-w{grid-column:1/-1;display:block;width:100%;text-align:left}
+.hero:not(.demo) .hero-in{--hero-gap:var(--s4);padding-bottom:var(--s4)}
+.hero .hero-in:not(.by-title){row-gap:var(--s4)}
+.hero-in:not(.by-title)>.hero-b,.hero-in:not(.by-title)>.hero-pic{margin-top:var(--s2)}
+.hero .by-title>.hero-w{margin-top:var(--s4)}
+.hero-w .wave{--wv-now:var(--top-now);--wv-word:var(--top-dot)}
+.hero-n{display:flex;justify-content:space-between;margin-top:var(--s2);font-size:var(--f-note);line-height:var(--l-row);font-variant-numeric:tabular-nums;color:var(--top-note)}
+.hero-n time:first-child{font-weight:600;color:var(--top-ink)}
+.hero.demo::after{content:'';position:absolute;inset:auto 0 0;height:var(--s1);background:linear-gradient(to right,var(--top-line-on) var(--home-progress),var(--top-line) var(--home-progress))}
 .demo-word{display:inline;padding:0;line-height:1;vertical-align:baseline}
 .demo-word em{font-style:normal}
 .demo-word.active em{font-style:italic}
@@ -1249,10 +1264,14 @@ const pct = p => (clamp(p || 0, 0, 1) * 100).toFixed(1);
 const bar = p => `<i class="track" style="--p:${pct(p)}%" aria-hidden="true"><i></i></i>`;
 // a circle of this radius is exactly 100 long, so the dash is the per cent
 const ring = (p, inner = '') => `<span class="ring${p >= 1 ? ' full' : ''}" style="--p:${pct(p)}" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9155"/><circle cx="18" cy="18" r="15.9155"/></svg>${inner}</span>`;
-const coverUrl = b => { if (!coverUrls.has(b.id)) coverUrls.set(b.id, URL.createObjectURL(b.cover)); return coverUrls.get(b.id); };
+const coverUrl = b => { const own = drawnOf(b); if (own) return own.src; if (!coverUrls.has(b.id)) coverUrls.set(b.id, URL.createObjectURL(b.cover)); return coverUrls.get(b.id); };
+// a book of your own without a cover can have a picture drawn for it. It is only shown: nothing is written into the book, and your own cover always wins
+const DRAWN = [{ of: /harry\s*potter.*(philosopher|sorcerer)/i, src: 'assets/home/owl.jpg', get tone() { return css('--owl').split(' '); } }];
+const drawnOf = b => b.cover || b.libId ? null : DRAWN.find(x => x.of.test(b.title));
+const hasCover = b => !!(b.cover || drawnOf(b));
 const coverInitial = title => esc((String(title).match(/[\p{L}\d]/u) || ['•'])[0].toUpperCase());
 function coverHTML(b) {
-  if (b.cover) return `<img src="${coverUrl(b)}" alt="">`;
+  if (hasCover(b)) return `<img src="${coverUrl(b)}" alt="">`;
   return `<span class="ph" ${toneAttr(b)}>${coverInitial(b.title)}</span>`;
 }
 
@@ -1322,9 +1341,10 @@ const spots = (t, n) => {
   return Array.from({ length: n * n }, (_, i) => { const x = i % n / n, y = (i / n | 0) / n, w = [near(x, y, .2, .15, .42), near(x, y, .75, .8, .45), near(x, y, .85, .25, .34), .5 * near(x, y, .2, .75, .26)], s = w[0] + w[1] + w[2] + w[3]; return [1, .6, .6].map((q, j) => q * (a[j] * w[0] + b[j] * w[1] + c[j] * w[2] + d[j] * w[3]) / s); });
 };
 // two pictures: the calm one always lies there, the livelier one, a round patch melting at the edge, comes up with the voice
+const hazeKey = b => hasCover(b) ? b.id : b.title;
 async function haze(b) {
-  const key = b.cover ? b.id : b.title; if (hazes.has(key)) return hazes.get(key);
-  const n = HAZE, px = b.cover && await coverPixels(b.cover, n).catch(() => null) || spots(toneOf(b), n);
+  const key = hazeKey(b); if (hazes.has(key)) return hazes.get(key);
+  const n = HAZE, own = drawnOf(b), px = hasCover(b) && await (own ? fetchBlob(own.src) : Promise.resolve(b.cover)).then(x => coverPixels(x, n)).catch(() => null) || spots(toneOf(b), n);
   let ch = [0, 1, 2].map(j => Float32Array.from(px, p => p[j]));
   // four box blurs, each along one side of the picture and turning it over
   for (let pass = 0; pass < 4; pass++) ch = ch.map(src => {
@@ -1342,11 +1362,12 @@ async function haze(b) {
 }
 // a picture that is ready is drawn at once, so the card and the book never blink
 function drawHaze(el, b, ok = () => true) {
-  const put = two => { el.querySelectorAll('canvas').forEach((c, k) => c.getContext('2d').putImageData(two[k], 0, 0)); el.classList.add('on'); }, ready = hazes.get(b.cover ? b.id : b.title);
+  const put = two => { el.querySelectorAll('canvas').forEach((c, k) => c.getContext('2d').putImageData(two[k], 0, 0)); el.classList.add('on'); }, ready = hazes.get(hazeKey(b));
   el.classList.toggle('now', !!ready); if (ready) put(ready); else haze(b).then(two => { if (el.isConnected && ok()) put(two); }).catch(() => {});
 }
 const toneCSS = t => t.map((c, k) => `--t${k + 1}:${c}`).join(';'), toning = new Set();
 function toneOf(b) {
+  const own = drawnOf(b); if (own) return own.tone;
   if (b.tone) return b.tone; if (!b.cover) return plainTone(b.title);
   if (!toning.has(b.id)) { toning.add(b.id); coverTone(b.cover).then(t => { b.tone = t; putBook(b); $$(`[data-tone="${b.id}"]`).forEach(el => t.forEach((c, k) => el.style.setProperty(`--t${k + 1}`, c))); if (cur === b && readerOpen()) paintTone(); }); }
   return GREY;
@@ -1563,7 +1584,7 @@ function rebuildVocabSet() {
   }
 }
 const findVocab = w => { const k = String(w).toLowerCase(); return vocab.find(v => v.word.toLowerCase() === k); };
-async function saveVocab() { rebuildVocabSet(); await putMeta('vocab', vocab); counters(); shareSoon(); }
+async function saveVocab() { rebuildVocabSet(); waveAgain(); await putMeta('vocab', vocab); counters(); shareSoon(); }
 async function saveKnown() { await putMeta('known', [...known]); }
 /* ---------- the forms of a word: "went" and "goes" belong to "go" ----------
    Irregular ones come from the list, regular ones are built by the rules and checked against the list of frequent words */
@@ -1971,6 +1992,7 @@ function bookNote(b, now) {
 const heroNote = b => importing?.id === b.id ? `<small id="imp-more">Докачиваю: ${impText()}</small>` : `<small>${bookNote(b, true)}</small>`;
 let heroSeen = true, heroShown = null, heroC = null;
 const heroIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { heroSeen = es[es.length - 1].isIntersecting; renderMini(); }, { root: $('#main'), rootMargin: `-${px('--top')}px 0px -${px('--foot')}px` }) : null;
+const WAVE = '<span class="wave" aria-hidden="true"><i></i><span></span></span>';
 const SKY = `<div class="hero-sky" aria-hidden="true"><span><canvas width="${HAZE}" height="${HAZE}"></canvas><canvas width="${HAZE}" height="${HAZE}"></canvas></span></div>`;
 function heroHTML(b) {
   const fresh = unplayed(b), first = fresh && libOf(b)?.first;
@@ -1981,7 +2003,8 @@ function heroHTML(b) {
     ? `<button class="hero-q lyr" id="hero-q" lang="en">${tr ? '' : '<i class="wbars" style="width:94%"></i><i class="wbars" style="width:86%"></i><i class="wbars" style="width:58%"></i>'}</button>`
     : preview ? `<button class="hero-q lyr preview" id="hero-t" lang="en"><span>${esc(first || '')}</span></button>`
     : `<button class="hero-q name" id="hero-t"><span>${esc(b.title)}</span></button>`}
-    <div class="hero-b"><button class="hero-t" id="h-open"><b>${esc(title ? authorOf(b) || 'Аудио' : b.title)}</b>${heroNote(b)}</button><button class="play${audio.paused ? '' : ' on'}" id="h-play" aria-label="${audio.paused ? 'Слушать' : 'Пауза'}">${PP}</button></div></div></section>`;
+    <div class="hero-b"><button class="hero-t" id="h-open"><b>${esc(title ? authorOf(b) || 'Аудио' : b.title)}</b>${heroNote(b)}</button><button class="play${audio.paused ? '' : ' on'}" id="h-play" aria-label="${audio.paused ? 'Слушать' : 'Пауза'}">${PP}</button></div>
+    <button class="hero-w" id="h-wave" tabindex="-1" aria-hidden="true">${WAVE}<span class="hero-n"><time></time><span>${b.parts.length > 1 ? `Часть ${b.pos.part + 1} из ${b.parts.length}` : ''}</span><time></time></span></button></div></section>`;
 }
 // the card shows the phrase being said and the next one; when a phrase is over the lines glide up
 const lineHTML = (si, cls) => { const g = tr.segs[si]; return g ? `<span class="sg${cls}"${cls === ' was' ? ' aria-hidden="true"' : ''}>${tr.words.slice(g.wi0, g.wi1).map((w, k) => `${k ? gapOf(tr.words[g.wi0 + k - 1].w, w.w) : ''}<span class="w">${esc(w.w)}</span>`).join('')}</span>` : ''; };
@@ -2107,7 +2130,7 @@ const coverFit = (nw, nh, x = .5) => { const { w, h } = SHELF, k = Math.max(w / 
 // what stands there: a book on its way, the ones you are in, the library, and at the end the finished ones
 function shelfList(hero) {
   const mine = onShelf().filter(b => b !== hero), busy = importing?.at !== 'more' && importing;
-  const of = b => ({ id: b.id, title: b.title, src: b.cover && coverUrl(b), ver: b.cover?.size, x: b.x, tone: toneOf(b), mark: importing?.id === b.id ? 'busy' : finished(b) ? 'done' : b.parts.every(p => p.mute) ? 'load' : '', say: bookNote(b), tap: () => take(b) });
+  const of = b => ({ id: b.id, title: b.title, src: hasCover(b) && coverUrl(b), ver: b.cover?.size, x: b.x, tone: toneOf(b), mark: importing?.id === b.id ? 'busy' : finished(b) ? 'done' : b.parts.every(p => p.mute) ? 'load' : '', say: bookNote(b), tap: () => take(b) });
   return [
     ...(busy?.at === 'own' ? [{ id: busy.id, title: busy.title, tone: plainTone(busy.title), mark: 'busy', say: 'добавляется' }] : []),
     ...mine.filter(b => !finished(b)).map(of),
@@ -2172,8 +2195,8 @@ function bindHero(b) {
   heroShown = b; heroC = null; drawHaze($('.hero-sky'), b);
   const preview = $('#hero-t.preview span');
   if (preview) previewOpening(b, preview);
-  $('.hero').style.setProperty('--home-progress', pct(b.pos.t / (b.parts[b.pos.part]?.duration || Infinity)) + '%');
-  for (const id of ['#hero-q', '#hero-t', '#h-open', '#h-pic']) $(id)?.addEventListener('click', () => openBook(b));
+  heroWave(b);
+  for (const id of ['#hero-q', '#hero-t', '#h-open', '#h-pic', '#h-wave']) $(id)?.addEventListener('click', () => openBook(b));
   $('#h-play').onclick = () => playBook(b);
   syncHero(true); heroIO?.disconnect(); heroIO?.observe($('#h-play'));
 }
@@ -2205,7 +2228,7 @@ async function take(b) {
   const m = $('#main'), card = $('.hero .hero-in'), a = heroShown, el = $(`.bk[data-id="${b.id}"]`); if (opening || !el || b === a) return;
   opening = true; el.classList.add('up');   // the page stays as it was until the sentence of the book is here
   const pics = [], load = async () => { const i = new Image(); i.src = coverUrl(b); await i.decode().then(() => pics.push(i), () => {}); };
-  await Promise.race([Promise.all([setBook(b, false), ...(b.cover ? [load(), load()] : [])]), new Promise(r => setTimeout(r, 500))]); opening = false;
+  await Promise.race([Promise.all([setBook(b, false), ...(hasCover(b) ? [load(), load()] : [])]), new Promise(r => setTimeout(r, 500))]); opening = false;
   if (cur !== b || readerOpen() || curTab !== 'books' || !el.isConnected) return;
   const at = e => e.getBoundingClientRect(), still = calm.matches || document.hidden || innerWidth >= 700, from = at(el), box = card && at(card), y = m.scrollTop, places = new Map($$('.sf-l .bk').map(e => [e.dataset.id, at(e).left])); el.classList.remove('up');
   const sky = $('.hero-sky'); m.scrollTop = 0; render(); if (byTab) $('#h-open').focus({ preventScroll: true });
@@ -2219,12 +2242,12 @@ async function take(b) {
   };
   const [big, clean] = pics; if (big) next.querySelector('.hero-pic img').replaceWith(big);
   go(next, asCover(to, big, from, b.x), whole); fade(plain(next, clean, b, to.width), 1, 0, .1, .5); fade(hero.querySelector('.hero-sky'), 0, 1, 0, .8); if (sky) { hero.prepend(sky); junk.push(sky); }   // the colour of the new book comes up over the colour of the old one
-  next.querySelectorAll('.hero-q,.hero-b').forEach((e, i) => { fade(e, 0, 1, .26 + .08 * i, .68 + .08 * i); go(e, { transform: 'translateY(30px)' }, { transform: 'none' }, .1, 1); });
+  next.querySelectorAll('.hero-q,.hero-b,.hero-w').forEach((e, i) => { fade(e, 0, 1, .26 + .08 * i, .68 + .08 * i); go(e, { transform: 'translateY(30px)' }, { transform: 'none' }, .1, 1); });
   const home = a && $(`.bk[data-id="${a.id}"]`), spot = home && at(home);
   if (box) {
     const img = card.querySelector('.hero-pic img'), h = at(hero); card.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); card.inert = true;
     card.style.cssText = toneCSS(toneOf(a)); Object.assign(card.style, { position: 'absolute', left: box.left - h.left + 'px', top: box.top - h.top + 'px', width: box.width + 'px', height: box.height + 'px' }); hero.prepend(card); junk.push(card);
-    if (spot && spot.left < innerWidth - 40) { go(card, whole, asCover(box, img, spot, a.x)); fade(plain(card, img?.cloneNode(), a, box.width), 0, 1, .2, .6); card.querySelectorAll('.hero-q,.hero-b').forEach(e => fade(e, 1, 0, 0, .3)); fade(card, 1, 0, .86, 1); fade(home, 0, 1, .66, .94); }
+    if (spot && spot.left < innerWidth - 40) { go(card, whole, asCover(box, img, spot, a.x)); fade(plain(card, img?.cloneNode(), a, box.width), 0, 1, .2, .6); card.querySelectorAll('.hero-q,.hero-b,.hero-w').forEach(e => fade(e, 1, 0, 0, .3)); fade(card, 1, 0, .86, 1); fade(home, 0, 1, .66, .94); }
     else go(card, { transform: 'none', opacity: 1 }, { transform: 'translate(4%,4%) scale(.92)', opacity: 0 }, 0, .5);   // its place is far along the shelf, out of sight
   }
   $$('.sf-l .bk').forEach(e => { if (e === home) return; const d = (places.get(e.dataset.id) ?? at(e).left + 60) - at(e).left; if (Math.abs(d) > 1) go(e, { transform: `translateX(${d}px)` }, { transform: 'none' }); });
@@ -2232,6 +2255,54 @@ async function take(b) {
   document.body.classList.add('swap');
   const me = swap = { end() { if (swap !== me) return; swap = null; clearTimeout(me.t); list.forEach(x => x.cancel()); junk.forEach(e => e.remove()); document.body.classList.remove('swap'); const p = $('#h-play'); heroSeen = true; if (p) { heroIO?.unobserve(p); heroIO?.observe(p); } renderMini(); } };
   me.t = setTimeout(me.end, T + 40);
+}
+
+/* ---------- the wave of a part ----------
+   It stands on the card and in the open book, where a finger moves along it. A bar is as high as the phrases there are long: dialogue is low, description is high.
+   A mask cuts the bars out, so only the colours behind it change while the book plays */
+// what was heard today, in seconds of the part. It lives outside the database: a day later nobody needs it
+let trail = lsJSON('et-trail', null);
+const today = () => trail?.day === dayKey() ? trail : trail = { day: dayKey(), parts: {} };
+const keepTrail = () => { if (trail) lsSet('et-trail', JSON.stringify(trail)); };
+const joined = list => [...list].sort((a, b) => a[0] - b[0]).reduce((all, [a, b]) => { const z = all[all.length - 1]; if (z && a <= z[1] + 3) z[1] = Math.max(z[1], b); else all.push([a, b]); return all; }, []);
+function walked(key, t) {
+  const p = today().parts, r = p[key] ||= [], z = r[r.length - 1];
+  if (z && t >= z[1] - 1 && t <= z[1] + 6) { z[1] = Math.max(z[1], t); return; }
+  if (r.length > 40) p[key] = joined(r);
+  p[key].push([t, t]);
+}
+// heights from 0 to 1. The last ones are remembered, so the card has them before the text of the book is read
+function waveShape(p, n) {
+  if (tr && !loading && cur?.parts[cur.pos.part] === p) {
+    if (tr.wave?.length === n) return tr.wave;
+    const d = p.duration || partDur() || tr.segs[tr.segs.length - 1].e, sum = Array(n).fill(0), len = Array(n).fill(0), slot = d / n;
+    for (const g of tr.segs) for (let i = clamp(Math.floor(g.s / slot), 0, n - 1); i <= clamp(Math.floor(g.e / slot), 0, n - 1); i++) { const s = Math.min(g.e, (i + 1) * slot) - Math.max(g.s, i * slot); if (s > 0) { sum[i] += s * (g.wi1 - g.wi0); len[i] += s; } }
+    const mean = sum.map((s, i) => len[i] ? s / len[i] : 0), order = mean.filter(Boolean).sort((a, b) => a - b), lo = order[Math.floor(order.length * .04)], hi = order[Math.floor(order.length * .96)];
+    tr.wave = mean.map(x => x ? +(.2 + .8 * (hi > lo ? clamp((x - lo) / (hi - lo), 0, 1) ** .8 : .4)).toFixed(3) : .1);
+    lsSet(`et-wave-${n}`, JSON.stringify({ key: p.key, v: tr.wave })); return tr.wave;
+  }
+  const was = lsJSON(`et-wave-${n}`, null); return was?.key === p.key ? was.v : null;
+}
+const waves = new WeakMap(), waveAgain = () => { $$('.wave').forEach(e => waves.delete(e)); if (cur && readerOpen()) updateDock(true); if (heroShown && $('#h-wave')) heroWave(heroShown); };
+function drawWave(el, b, t) {
+  const p = b.parts[b.pos.part], [ground, dots] = el.children, d = (b === cur && partDur()) || p.duration || 0;
+  let w = waves.get(el); if (!w) { const W = el.clientWidth; if (!W) return; waves.set(el, w = { W, H: ground.clientHeight, n: Math.max(12, Math.round((W + px('--wv-gap')) / (px('--wv-bar') + px('--wv-gap')))) }); }
+  const v = waveShape(p, w.n), of = v || 'flat', bar = px('--wv-bar');
+  if (w.of !== of || w.key !== p.key) {
+    const step = (w.W - bar) / (w.n - 1), late = w.of === 'flat' && w.key === p.key; w.of = of; w.key = p.key;
+    const rows = Array.from({ length: w.n }, (_, i) => { const h = Math.max(bar, (v ? v[i] : .4) * w.H); return `<rect x="${(i * step).toFixed(2)}" y="${(w.H - h).toFixed(2)}" width="${bar}" height="${h.toFixed(2)}" rx="${bar / 2}"/>`; });
+    ground.style.setProperty('--bars', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.W} ${w.H}" preserveAspectRatio="none">${rows.join('')}</svg>`)}")`);
+    if (late) anim(ground, [{ opacity: .3 }, { opacity: 1 }], MS.move);
+    const at = new Set(vocab.filter(x => x.partKey === p.key && x.wordStart >= 0 && d).map(x => clamp(Math.floor(x.wordStart / d * w.n), 0, w.n - 1)));
+    dots.innerHTML = [...at].map(i => `<b style="left:${((i * step + bar / 2) / w.W * 100).toFixed(2)}%"></b>`).join('');
+  }
+  const x = s => (d ? clamp(s / d, 0, 1) * 100 : 0).toFixed(2) + '%', left = Math.max(0, goalMin() * 60 - todaySec()) * (b.speed || 1), here = x(t), till = x(t + left);
+  ground.style.setProperty('--went', `linear-gradient(90deg,var(--wv-on) ${here},var(--wv-next) ${here} ${till},var(--wv-off) ${till})`);
+  ground.style.setProperty('--told', `linear-gradient(90deg,transparent 0%${joined(today().parts[p.key] || []).map(([a, b]) => `,transparent ${x(a)},var(--wv-now) ${x(a)} ${x(b)},transparent ${x(b)}`).join('')},transparent 100%)`);
+}
+function heroWave(b) {
+  const el = $('#h-wave'); if (!el) return; const d = (b === cur && partDur()) || b.parts[b.pos.part]?.duration || 0, t = Math.min(b === cur ? at() : b.pos.t || 0, d || Infinity), [a, z] = el.querySelectorAll('time');
+  drawWave(el.firstElementChild, b, t); a.textContent = fmt(t); z.textContent = d ? '−' + fmt(d - t) : '';
 }
 
 /* ---------- playback ---------- */
@@ -2295,11 +2366,11 @@ function toggle() {
   if (finished(cur)) loadPart(0, 0, true); else play();
 }
 const markPos = () => { if (!cur || loading) return false; if (audio.src && resumeAt == null) cur.pos.t = audio.currentTime || cur.pos.t; return true; };
-async function save() { if (!markPos()) return; try { await putBook(cur); } catch {} }
+async function save() { if (!markPos()) return; keepTrail(); try { await putBook(cur); } catch {} }
 // Leaving the page never starts a database write: Safari freezes the old page with the write open, and the next page waits for the database forever.
 // The place and the minutes go to localStorage at once, the database gets them when the page is still here a moment later, or on the next start.
 const LEFT = 'et-left';
-function leaving() { if (!vocabRead) return; const here = markPos(); lsSet(LEFT, JSON.stringify({ days, id: here ? cur.id : '', pos: here ? cur.pos : null })); }
+function leaving() { if (!vocabRead) return; keepTrail(); const here = markPos(); lsSet(LEFT, JSON.stringify({ days, id: here ? cur.id : '', pos: here ? cur.pos : null })); }
 async function settle() { const was = lsGet(LEFT); if (!was || !vocabRead) return; await Promise.all([save(), putMeta('days', days)]); if (lsGet(LEFT) === was) localStorage.removeItem(LEFT); }
 function comeBack() {
   const was = lsGet(LEFT), l = lsJSON(LEFT, null); if (!l) return;
@@ -2333,8 +2404,8 @@ audio.addEventListener('timeupdate', () => {
   const now = Date.now();
   if (!audio.paused) { if (lastTick) addPractice(Math.min(now - lastTick, 5000) / 1000); lastTick = now; cur.last = now; }
   cur.pos.t = audio.currentTime;
-  if (heroShown === cur && !readerOpen() && curTab === 'books')
-    $('.hero')?.style.setProperty('--home-progress', pct(cur.pos.t / (partDur() || Infinity)) + '%');
+  if (!audio.paused) walked(cur.parts[cur.pos.part].key, cur.pos.t);
+  if (heroShown === cur && !readerOpen() && curTab === 'books') heroWave(cur);
   if (now - lastSave > 4000) { lastSave = now; save(); }
   if (!raf || document.hidden) tick();
 });
@@ -2364,8 +2435,7 @@ function setPS(s) { try { navigator.mediaSession.playbackState = s; } catch {} }
 function mediaMeta() {
   if (!('mediaSession' in navigator) || !cur) return;
   try {
-    if (cur.cover && !coverUrls.has(cur.id)) coverUrls.set(cur.id, URL.createObjectURL(cur.cover));
-    navigator.mediaSession.metadata = new MediaMetadata({ title: cur.parts[cur.pos.part].name, artist: authorOf(cur), album: cur.title, artwork: cur.cover ? [{ src: coverUrls.get(cur.id), sizes: '512x512', type: cur.cover.type }] : [] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: cur.parts[cur.pos.part].name, artist: authorOf(cur), album: cur.title, artwork: hasCover(cur) ? [{ src: new URL(coverUrl(cur), location.href).href, sizes: '512x512', type: cur.cover?.type || 'image/jpeg' }] : [] });
     const h = { play, pause: () => audio.pause(), seekbackward: () => sentenceStep(-1), seekforward: () => sentenceStep(1), previoustrack: () => sentenceStep(-1), nexttrack: () => sentenceStep(1) };
     for (const k in h) try { navigator.mediaSession.setActionHandler(k, h[k]); } catch {}
   } catch {}
@@ -2634,6 +2704,7 @@ function textStyle() {
 textStyle(); addEventListener('resize', () => {
   textStyle(); const word = $('#demo .active'); if (word) showSampleWord(word);
   if ($('#hero-q')) { heroC = null; syncHero(true); }
+  waveAgain();
 });
 let dockAt = 0, seeking = false, readMoved = false, partStats = null;
 function openReader(from) {
@@ -2660,7 +2731,7 @@ function drawReader(R) {
     <div class="rd-dock" id="r-bottom"><div class="drill" id="r-drill"><div></div></div>
       <div class="dk-h"><button class="dk-t" id="r-nav"><span class="cov"></span><span class="tx1"><b></b><span class="tl"><small></small>${I.chevD}</span></span><time id="r-rem"></time></button><button class="dk-i" id="r-sleep" aria-label="Таймер сна">${I.moon}<b></b></button><button class="dk-i" id="r-mark" aria-pressed="false">${I.mark}</button></div>
       <div class="dk-b"><div>
-        <div class="seek" id="r-line"><i></i><input type="range" id="r-seek" min="0" max="1000" value="0" aria-label="Место в части"></div>
+        <div class="seek" id="r-line">${WAVE}<input type="range" id="r-seek" min="0" max="1000" value="0" aria-label="Место в части"></div>
         <div class="seek-t"><time id="r-at"></time><time id="r-left"></time></div>
         <div class="ctl"><button class="ib spd" id="r-speed"></button><button class="ib" id="r-prev" aria-label="Предыдущая фраза">${I.prev}</button><button class="play" id="r-play">${PP}</button><button class="ib" id="r-next" aria-label="Следующая фраза">${I.next}</button><button class="ib" id="r-again" aria-label="Повторить фразу">${I.again}<svg class="hr" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/></svg><b></b></button></div>
       </div></div></div>`;
@@ -2907,7 +2978,7 @@ function setMode(m) {
 }
 /* ---------- the dock ---------- */
 function drawTime(t) {
-  const d = partDur(); $('#r-line').style.setProperty('--p', pct(t / (d || 1)) + '%');
+  const d = partDur(); drawWave($('#r-line .wave'), cur, t);
   $('#r-at').textContent = fmt(t); $('#r-left').textContent = d ? '−' + fmt(d - t) : '';
 }
 function updateDock(force) {
@@ -2983,7 +3054,7 @@ function fly(dir, A, dy = 0) {
     const ground = document.createElement('i'); ground.className = 'fly-c'; back.append(ground); const sky = card(ground, '.hero-in'), from = A.hero.querySelectorAll('canvas');
     sky.querySelectorAll('canvas').forEach((e, k) => e.getContext('2d').drawImage(from[k], 0, 0)); fade(ground, 1, 0, l0, l1);
     const face = card(front, '.hero-sky'); fade(face, 1, 0, into ? 0 : .4, into ? .2 : .86);
-    face.querySelectorAll('.hero-q,.hero-b').forEach((e, i) => go(e, STAY, { transform: `translateY(${i ? 18 : -18}px)` }));
+    face.querySelectorAll('.hero-q,.hero-b,.hero-w').forEach((e, i) => go(e, STAY, { transform: `translateY(${i ? 18 : -18}px)` }));
   }
   if (A.pad) { const e = document.createElement('i'); e.className = 'fly-p'; back.append(e); fade(e, 1, 0, l0, l1); }
 
@@ -5496,7 +5567,7 @@ function goalSheet(back) {
     <p class="then">Считаются слушание, чтение и карточки. ${streak() ? `Сейчас ${streakText(streak())}.` : 'Серия растёт за каждый день, когда цель выполнена.'}</p>`, el => {
     const sel = () => el.querySelectorAll('[data-g]').forEach(b => { const on = +b.dataset.g === goalMin(); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); sel();
     el.querySelectorAll('.pl i').forEach((x, i) => anim(x, [{ transform: 'scaleY(0)' }, { transform: 'none' }], MS.big, OUT, { delay: calm.matches ? 0 : MS.beat + i * MS.step }));
-    el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { lsSet('et-goal', b.dataset.g); el.querySelector('#g-c').innerHTML = chart(); sel(); drawGoal(); if (!readerOpen() && curTab === 'books') noteTick(true); });
+    el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { lsSet('et-goal', b.dataset.g); waveAgain(); el.querySelector('#g-c').innerHTML = chart(); sel(); drawGoal(); if (!readerOpen() && curTab === 'books') noteTick(true); });
   }, { back });
 }
 

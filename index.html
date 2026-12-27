@@ -17,6 +17,8 @@
 </style>
 <title>English Tutor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" as="font" type="font/ttf" href="assets/home/regular.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="assets/home/italic.ttf" crossorigin>
 <style>
 /* ---------- токены ----------
    Всё, что измеряется или красится, названо здесь. Ниже метки «конец токенов» голых пикселей, кеглей, скруглений и цветов нет: build.py их не пропустит. Правила в DESIGN.md */
@@ -35,7 +37,7 @@
   /* высоты кнопок, полей и строк; значки; обложки; ширины */
   --h-chip:36px; --h-tap:44px; --h-ctl:52px; --h-play:56px; --h-bar:60px; --h-row:64px; --h-big:72px; --h-look:112px;
   --i-1:16px; --i-2:20px; --i-3:24px; --i-4:28px; --i-5:40px; --c-1:40px; --c-2:48px; --c-3:56px; --c-max:260px; --bk-min:64px; --bk-max:112px;
-  --w-bar:420px; --w-win:520px; --w-page:680px; --w-pic:280px; --card-min:300px; --card-max:500px; --shelf:calc(var(--s6) + 2*var(--s3) + var(--bh,0px));
+  --w-bar:420px; --w-win:520px; --w-page:680px;
   /* скругления. Углы окна концентричны крестику сверху и главной кнопке снизу */
   --r-mark:3px; --r-s:8px; --r-cov:12px; --r-art:20px; --r-cell:26px; --pill:99px; --r-big:calc(var(--h-tap)/2 + var(--x-side)); --r-low:calc(var(--h-ctl)/2 + var(--x-side));
   /* линии */
@@ -58,33 +60,30 @@
   --ink:#000000; --ink-2:#636366; --ink-3:#6E6E73; --line:rgba(60,60,67,.18); --key:#000000; --on-key:#FFFFFF;
   --acc:#1556D6; --acc-g:#1F66F0; --on-acc:#FFFFFF; --acc-soft:rgba(31,102,240,.13); --red:#C9000F; --on-red:#FFFFFF;
   --glass:rgba(255,255,255,.66); --glass-on:rgba(118,118,128,.16); --rim:inset 0 0 0 .5px rgba(255,255,255,.8),inset 0 1px 1px #fff,0 0 0 .5px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.12);
-  --wb:#F6F5F8; --pane:rgba(255,255,255,.62); --pb:#5B9BFF; --pe:#1A5FE6; --ph1:#BFD9FF; --ph2:#86B7FF; --edge:rgba(255,255,255,.75); --cast:rgba(20,16,60,.34); --pc:#70AAFF; --pd:#061070; --ps:rgba(8,30,110,.42);
+  --pane:rgba(255,255,255,.62);
   --seg-on:#FFFFFF; --scrim:rgba(0,0,0,.2); --shadow:0 14px 44px rgba(0,0,0,.2); --shade:transparent;
   --mat:rgba(247,247,250,.8); --mat-full:rgba(242,242,247,.95); --g-cell:rgba(255,255,255,.82); --g-ink:#4E4E54; --g-line:rgba(60,60,67,.2); --g-acc:#0F49BE; --g-btn:rgba(255,255,255,.62); --g-rim:inset 0 0 0 .5px rgba(255,255,255,.75),inset 0 1px 1px rgba(255,255,255,.85); --g-lift:0 1px 6px rgba(0,0,0,.08); --g-seg:#FFFFFF;
   --white:#FFFFFF; --toast:#2C2C2F; --toast-acc:#8DBBFF; --well:rgba(0,0,0,.22); --well-on:rgba(0,0,0,.3); --dusk:rgba(0,0,0,.26); --cov-line:rgba(0,0,0,.14); --bloom:rgba(255,255,255,.72); --badge:rgba(255,255,255,.94); --on-badge:#0A2A7A; --badge-ring:rgba(10,42,122,.2); --badge-acc:#1F66F0;
   --t1:#83899A; --t2:#42475A; --t3:#6F7690; --t4:#DFE3EE;
-  /* тени: под бегунком и значком, под кнопкой поверх текста, под обложкой, свет карточки. Остальное про полку: пластина, её грань, винты, книги */
+  /* тени: под бегунком и значком, под кнопкой поверх текста, под обложкой, свет карточки. Тени на главной заданы в её группе */
   --sh-s:0 1px 5px rgba(0,0,0,.16); --sh-m:0 8px 26px rgba(0,0,0,.24); --sh-l:0 16px 48px rgba(0,0,0,.3); --sh-glow:0 18px 60px 10px; --sh-corner:0 0 0 60px #000;
-  --sh-plate:0 1.5px 2px color-mix(in srgb,var(--cast) 48%,transparent),0 11px 18px -9px var(--cast); --sh-face:inset 0 0 0 1px var(--pe),inset 0 2px 0 -.4px var(--ph1),inset 0 -2px 0 -.4px var(--ph2);
-  --sh-screw:0 0 0 .5px rgba(12,30,80,.4),inset 0 0 0 .8px rgba(255,255,255,.55),0 2px 3px rgba(6,24,90,.5); --sh-book:2.4px -.6px 5px var(--cast),.7px -.7px 0 var(--edge);
-  --screw:radial-gradient(circle at 50% 50%,rgba(255,255,255,.75) 0 6%,transparent 22%),conic-gradient(from 24deg,#f7f7f8,#a2a3a8 9%,#eceded 19%,#b2b3b8 29%,#fbfbfb 40%,#96979c 52%,#e9e9ea 63%,#a9aaaf 74%,#fff 86%,#c0c1c5 93%,#f7f7f8);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
+  --icon-filter:invert(1);--bg:#000000; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
   --ink:#FFFFFF; --ink-2:#A1A1A8; --ink-3:#98989F; --line:rgba(84,84,88,.6); --key:#FFFFFF; --on-key:#000000;
   --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF8A83; --on-red:#1D0000;
   --glass:rgba(40,40,44,.8); --glass-on:rgba(255,255,255,.14); --rim:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 1px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.4);
-  --wb:#09090B; --pane:rgba(255,255,255,.09); --pb:#245AC8; --pe:#6A9DFF; --ph1:#A9C9FF; --ph2:#457DEA; --edge:rgba(255,255,255,.35); --cast:#000; --pc:#6098FF; --pd:#04094C; --ps:rgba(0,6,50,.6);
+  --pane:rgba(255,255,255,.09);
   --seg-on:#636366; --toast:#3E3E42; --scrim:rgba(0,0,0,.46); --shadow:0 14px 44px rgba(0,0,0,.6); --shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)); color-scheme:dark;
   --mat:rgba(42,42,47,.74); --mat-full:rgba(28,28,31,.95); --g-cell:rgba(255,255,255,.1); --g-ink:#BDBDC6; --g-line:rgba(255,255,255,.14); --g-acc:#93BFFF; --g-btn:rgba(255,255,255,.13); --g-rim:inset 0 0 0 .5px rgba(255,255,255,.17),inset 0 1px 1px rgba(255,255,255,.15); --g-lift:0 0 0 transparent; --g-seg:rgba(255,255,255,.22);
 }}
 /* окна над экраном «Слушать» тёмные в обеих темах, как сам экран */
 :root[data-theme="dark"],.on-song{
-  --bg:#000000; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
+  --icon-filter:invert(1);--bg:#000000; --sheet:#1C1C1E; --cell:#2C2C2E; --fill:rgba(118,118,128,.28); --fill-2:rgba(118,118,128,.42);
   --ink:#FFFFFF; --ink-2:#A1A1A8; --ink-3:#98989F; --line:rgba(84,84,88,.6); --key:#FFFFFF; --on-key:#000000;
   --acc:#7AB0FF; --acc-g:#6CA6FF; --on-acc:#00163D; --acc-soft:rgba(108,166,255,.2); --red:#FF8A83; --on-red:#1D0000;
   --glass:rgba(40,40,44,.8); --glass-on:rgba(255,255,255,.14); --rim:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 1px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.4);
-  --wb:#09090B; --pane:rgba(255,255,255,.09); --pb:#245AC8; --pe:#6A9DFF; --ph1:#A9C9FF; --ph2:#457DEA; --edge:rgba(255,255,255,.35); --cast:#000; --pc:#6098FF; --pd:#04094C; --ps:rgba(0,6,50,.6);
+  --pane:rgba(255,255,255,.09);
   --seg-on:#636366; --toast:#3E3E42; --scrim:rgba(0,0,0,.46); --shadow:0 14px 44px rgba(0,0,0,.6); --shade:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)); color-scheme:dark;
   --mat:rgba(42,42,47,.74); --mat-full:rgba(28,28,31,.95); --g-cell:rgba(255,255,255,.1); --g-ink:#BDBDC6; --g-line:rgba(255,255,255,.14); --g-acc:#93BFFF; --g-btn:rgba(255,255,255,.13); --g-rim:inset 0 0 0 .5px rgba(255,255,255,.17),inset 0 1px 1px rgba(255,255,255,.15); --g-lift:0 0 0 transparent; --g-seg:rgba(255,255,255,.22);
 }
@@ -106,6 +105,34 @@
 .song .tx-in,.song .fly-w{--wait:rgba(255,255,255,.64);--next:rgba(255,255,255,.7);--near:rgba(255,255,255,.56);--dim:.55}
 .free .tx-in{--wait:rgba(255,255,255,.9)}
 .reading .tx-in{--wait:var(--ink);--near:color-mix(in srgb,var(--ink) 58%,transparent)}
+/* Главная. Цвет обложки остаётся в самой книге. */
+:root{
+  --sun:#ffdf61;--sun-light:#fff2b8;--sun-ink:#1a1919;--sun-note:#64511b;
+  --tab-tint:#f8eab1;--sun-glass:rgba(255,255,255,.56);
+  --display:"Instrument Serif",var(--book);--display-size:clamp(34px,10.67vw,44px);
+  --display-leading:1.1;--display-track:-.01em;--sheet-word:50px;
+  --home-side:max(var(--s5),var(--sl),var(--sr),50% - var(--w-page)/2);
+  --home-top:var(--top);--home-art:54px;--home-body:16px;--home-note:14px;
+  --shelf-cover-ratio:1.4;--shelf-title-size:var(--home-note);--shelf-title-lines:2;--shelf-title-gap:var(--gap-near);--shelf-title-weight:600;
+  --shelf-title-h:calc(var(--shelf-title-lines) * var(--l-row) * var(--shelf-title-size));
+  --home-tab:300px;--home-shadow:0 8px 28px rgba(0,0,0,.14);--art-shadow:0 5px 13px rgba(0,0,0,.15);
+  --fan-small:.5;--fan-medium:.8;--fan-w:68px;--fan-h:88px;--fan-shift:48px;--fan-angle:12deg;
+  --catalog-art:clamp(88px,25vw,112px);--catalog-type:clamp(26px,7vw,32px);
+  --fan-image:var(--h-big);--fan-gap:var(--s4);
+  --sheet-defocus:blur(var(--s2));--sheet-dim:color-mix(in srgb,var(--scrim) 55%,transparent);
+  --home-mark:var(--sun-light);--home-progress:0%;
+  /* В долях строки, чтобы при смене кегля граница не пересекала буквы */
+  --home-cover:clamp(88px,28vw,128px);--excerpt-height:4.12lh;
+  --excerpt-mask:linear-gradient(to bottom,transparent .04lh,#000 .14lh,#000 1.9lh,rgba(0,0,0,.96) 2.15lh,rgba(0,0,0,.84) 2.4lh,rgba(0,0,0,.68) 2.65lh,rgba(0,0,0,.5) 2.9lh,rgba(0,0,0,.34) 3.15lh,rgba(0,0,0,.20) 3.4lh,rgba(0,0,0,.105) 3.65lh,rgba(0,0,0,.04) 3.92lh,transparent 4.12lh);
+}
+@media(max-height:640px){:root{--shelf-cover-ratio:1}}
+@media(min-height:850px) and (min-width:365px){
+  :root{--fan-w:84px;--fan-image:var(--fan-h);--fan-shift:60px;--fan-gap:var(--s6)}
+}
+@media(max-width:350px){:root{--home-side:max(var(--s4),var(--sl),var(--sr))}}
+@supports not (height:1lh){:root{--excerpt-height:4.5em;--excerpt-mask:linear-gradient(transparent,#000 3%,#000 46%,rgba(0,0,0,.5) 70%,rgba(0,0,0,.16) 85%,transparent)}}
+@font-face{font-family:"Instrument Serif";src:url(assets/home/regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/home/italic.ttf) format("truetype");font-style:italic;font-display:swap}
 /* ---------- конец токенов ---------- */
 *{box-sizing:border-box}
 :root{padding:0!important;height:100%;background:var(--bg)}
@@ -211,7 +238,7 @@ p a,.facts a,.steps a{color:var(--acc);font-weight:600;text-decoration:none}
 
 /* ---------- верхняя панель как в iOS: сплошной шапки нет. Кнопки из стекла лежат поверх, страница уходит под них и тает у края,
    крупный заголовок едет вместе с ней и собирается в маленький по центру ---------- */
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:var(--rim)}
+.glass,:where(.at-books .top .caps) .ib{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:var(--rim)}
 .top,.rd-top{position:absolute;inset:0 0 auto;z-index:20;padding:calc(var(--st) + var(--s2)) max(var(--x-side),var(--sr)) var(--s2) max(var(--x-side),var(--sl))}
 .top{display:flex;justify-content:flex-end;pointer-events:none}
 .top>*{pointer-events:auto}
@@ -235,16 +262,9 @@ main::-webkit-scrollbar,.tx::-webkit-scrollbar,.sh-view::-webkit-scrollbar,.card
 .pg{padding:var(--s1) max(var(--x-side),var(--sr)) 0 max(var(--x-side),var(--sl))}
 .col{width:100%;max-width:var(--w-page);margin:0 auto}
 .hero~.col{padding:0 var(--x-side)}
-/* главная: большого заголовка нет, страница чуть подкрашена цветом книги и тает у краёв сама, без белой дымки */
-@property --wa{syntax:"<color>";inherits:false;initial-value:transparent}
-@property --wz{syntax:"<color>";inherits:false;initial-value:transparent}
-.wash{position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;background:radial-gradient(130% 60% at 0 0,var(--wa),transparent 71%),radial-gradient(120% 50% at 100% 100%,var(--wz),transparent 73%),var(--wb);transition:opacity var(--m-move),--wa var(--m-slow) var(--out),--wz var(--m-slow) var(--out)}
-.at-books .wash{opacity:1}
 .at-books .lt{position:absolute;width:0;height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
-.at-books .top-t,.at-books .top>.edge,.at-books .foot::before{display:none}
-.at-books main{padding-bottom:calc(var(--foot) + var(--s5));-webkit-mask-image:linear-gradient(transparent calc(var(--st) + var(--s2)),#000 var(--top),#000 calc(100% - var(--foot) - var(--under)),transparent calc(100% - var(--s8)));mask-image:linear-gradient(transparent calc(var(--st) + var(--s2)),#000 var(--top),#000 calc(100% - var(--foot) - var(--under)),transparent calc(100% - var(--s8)));--under:var(--s5)}
-.at-books.has-mini main{padding-bottom:calc(var(--foot) + var(--h-play) + var(--s8));--under:calc(var(--h-play) + var(--s8))}
-.at-books #view{--air:clamp(var(--s3),calc(var(--vh,100dvh)*.12 - 4*var(--s4)),var(--s8));padding-top:calc(var(--top) + var(--s1))}
+.at-books .foot::before{pointer-events:none}
+.at-books #view{--air:var(--s8)}
 /* сегодняшнее кольцо и серия дней */
 .goal{display:flex;align-items:center;gap:var(--s2);height:var(--h-tap);margin-right:auto;padding:0 var(--s4) 0 calc((var(--h-tap) - var(--i-3))/2);border-radius:var(--pill);font-size:var(--f-sub);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;transition:transform var(--m-near) var(--out),opacity var(--m-tap)}
 .goal:active{transform:scale(.96)}
@@ -263,7 +283,7 @@ main.fit+.foot::before{display:none}
 .kb-on main,.kb-on main.fit{padding-bottom:var(--s2)}
 .tabbar{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);max-width:var(--w-bar);height:var(--h-bar);margin:0 auto;padding:var(--s1);border-radius:var(--pill)}
 .tb-mk{position:absolute;z-index:-1;inset-block:var(--s1);left:var(--s1);width:calc((100% - 2*var(--s1))/3);border-radius:var(--pill);background:var(--glass-on);transform:translateX(calc(var(--i,0)*100%));transition:transform var(--m-big) var(--glide)}
-.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s0);border-radius:var(--pill);font-size:var(--f-cap);font-weight:600;line-height:var(--l-title);letter-spacing:0;color:var(--ink);transition:color var(--m-tap)}
+.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s0);border-radius:var(--pill);font-size:var(--f-cap);font-weight:500;line-height:var(--l-title);letter-spacing:0;color:var(--ink);transition:color var(--m-tap)}
 .tabbar button[aria-current="page"]{color:var(--acc)}
 .tb-ic{position:relative;display:block;width:var(--i-3);height:var(--i-3);transition:transform var(--m-near) var(--out)}
 .tabbar button:active .tb-ic{transform:scale(.84)}
@@ -284,60 +304,42 @@ main.fit+.foot::before{display:none}
 .mini-in .ib svg{width:var(--i-4);height:var(--i-4)}
 
 /* ---------- главная: карточка книги, которая сейчас в руках. Вместе с полкой занимает ровно экран, поэтому картинка на ней растёт и сжимается (--vh даёт fitShelf) ---------- */
-.hero{position:relative;width:100%;max-width:calc(var(--w-page) + 2*var(--x-side));margin:0 auto;padding:0 var(--x-side);--ch:clamp(var(--card-min),calc(var(--vh,100dvh) - var(--top) - var(--foot) - var(--air) - var(--shelf) - var(--s1) - var(--s5) - var(--nh,0px)),var(--card-max))}
+.hero{position:relative;width:100%;margin:0 auto;background:var(--sun)}
 .glow{--g:.42;position:absolute;inset:36% var(--h-play) var(--s4);border-radius:var(--pill);box-shadow:var(--sh-glow) var(--t2);opacity:var(--g)}
 /* the book is in the hands: its place on the shelf stays empty until it is back, there are never two cards of one book */
 .away .hero::before{content:'';position:absolute;inset:0 var(--x-side);border-radius:var(--r-big);background:var(--fill)}
 .away .hero-in,.away .glow{opacity:0}
-.hero-in{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--x-in) var(--x-in);border-radius:var(--r-big);transform:translateZ(0)}
-.hero:not(.demo) .hero-in{height:var(--ch)}
-.hero-pic{display:block;flex:1 1 0;width:calc(100% + 2*var(--x-in));min-height:calc(6*var(--s4));margin:0 calc(-1*var(--x-in)) calc(-1*var(--s4));-webkit-mask-image:linear-gradient(#000 38%,transparent 98%);mask-image:linear-gradient(#000 38%,transparent 98%)}
-.hero-pic .cov{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:none}
+.hero-in{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0)}
+.hero-pic{display:block}
+.hero-pic .cov{aspect-ratio:auto}
 .hero-pic .cov::after{display:none}
-.hero-pic img{object-position:50% 0}
-.hero-pic .ph{display:none}
-.hero-q{position:relative;display:block;width:100%;font-weight:700;font-size:var(--f-hero);line-height:var(--l-song);letter-spacing:var(--ls-title)}
-.hero-q.lyr{flex:none;height:calc(1em*var(--l-song)*4.5);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 71%,transparent 97%);mask-image:linear-gradient(transparent,#000 5%,#000 71%,transparent 97%)}
+.hero-q{position:relative;display:block;width:100%;text-align:left}
+.hero-q.lyr{flex:none;overflow:hidden}
 .hl{position:relative;display:block;padding-top:.24em;transition:transform var(--m-big) var(--glide)}
 .hl .sg{display:block;margin-bottom:.62em}
 .hl .was{position:absolute;left:0;right:0;bottom:calc(100% - .24em)}
-.hero-q .w{white-space:nowrap}
 .hero-q.name{padding:var(--s1) 0;font-size:var(--f-name);line-height:var(--l-title);letter-spacing:var(--ls-title);text-wrap:balance}
 .hero-q .wbars{margin:.5em 0 .62em}
 .hero-b{display:flex;flex:none;align-items:center;gap:var(--gap-item);margin-top:var(--gap-item)}
 .hero-t{flex:1;min-width:0;min-height:var(--h-tap)}
 .hero-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--f-body);font-weight:600;line-height:var(--l-row)}
 .hero-t small{display:block;margin-top:var(--gap-pair);font-size:var(--f-sub);line-height:var(--l-row);color:var(--ink-2)}
-/* без обложки слова начинаются у самого верха, там цвет глубже */
-.demo .live{background:linear-gradient(color-mix(in srgb,var(--t1) 46%,var(--t2)),var(--t2))}
-.demo .live i{opacity:.34}
-.demo .hero-in{padding-top:var(--s8)}
-.demo-c{margin-top:var(--gap-item);font-size:var(--f-body);line-height:var(--l-text);color:var(--ink-2);max-width:36ch}
-.demo .hero-q.lyr{height:auto;min-height:4.9em;-webkit-mask-image:none;mask-image:none}
-.demo .hl,.demo .sg{padding:0;margin:0}
-/* ---------- полка: книги стоят за толстой пластиной синего акрила на двух винтах. Обложки начинаются на одной линии с заголовком и с текстом карточки .
-   Ту часть обложки, что за акрилом, рисует paintCover(). Ширину --bw, высоту --bh и край пластины --by считает fitShelf() ---------- */
+/* Полка */
 .shelf{position:relative;width:100%;max-width:calc(var(--w-page) + 2*var(--x-side));margin:0 auto}
 .sf-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);padding:var(--air) var(--x-text) 0;line-height:var(--s6)}
 .sf-h h2{font-size:var(--f-body);font-weight:600}
 .sf-h span{flex:none;font-size:var(--f-sub);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.sf{--in:calc(var(--x-text) - var(--x-out));position:relative;isolation:isolate;height:calc(var(--bh) + var(--s3));margin:var(--s3) var(--x-out) 0}
-.sf-p,.sf-r{position:absolute;inset:var(--by) 0 0;border-radius:var(--r-s);pointer-events:none}
-.sf-p{background:var(--pb);box-shadow:var(--sh-plate)}
-.sf-r{box-shadow:var(--sh-face)}
-.sf-r::before,.sf-r::after{content:"";position:absolute;top:calc(50% - var(--s3)/2);left:calc((var(--x-text) - var(--x-out) - var(--s3))/2);width:var(--s3);height:var(--s3);border-radius:50%;background:var(--screw);box-shadow:var(--sh-screw)}
-.sf-r::after{left:auto;right:calc((var(--x-text) - var(--x-out) - var(--s3))/2);transform:rotate(70deg)}
+.sf{--in:calc(var(--x-text) - var(--x-out));position:relative;isolation:isolate;height:calc(var(--bh) + var(--shelf-title-gap) + var(--shelf-title-h) + var(--s3));margin:var(--s3) var(--x-out) 0}
 .sf-l{position:absolute;inset:calc(-1*var(--s4)) 0 0;display:flex;gap:var(--bs);padding:var(--s4) var(--in) 0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 var(--in);scrollbar-width:none;border-radius:0 0 var(--r-s) var(--r-s)}
-/* книги едут между винтами, а не под ними */
+/* Край следующей обложки виден за плавной маской. */
 .sf-l.more{-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--in) - var(--s1)),#000 var(--in),#000 calc(100% - var(--in) - var(--s4)),transparent calc(100% - var(--in) + var(--s1)));mask-image:linear-gradient(90deg,transparent calc(var(--in) - var(--s1)),#000 var(--in),#000 calc(100% - var(--in) - var(--s4)),transparent calc(100% - var(--in) + var(--s1)))}
 .sf-l.more::after{content:"";flex:0 0 calc(var(--in) - var(--bs))}
-.bk{position:relative;flex:none;width:var(--bw);height:var(--bh);border-radius:var(--r-mark);scroll-snap-align:start;transition:transform var(--m-move) var(--out)}
+.bk{position:relative;flex:none;display:flex;flex-direction:column;align-self:flex-start;align-items:flex-start;gap:var(--shelf-title-gap);width:var(--bw);border-radius:var(--r-mark);scroll-snap-align:start;transition:transform var(--m-move) var(--out)}
 .bk:active,.bk.up{transform:translateY(calc(-1*var(--s2)))}
-.bk i{position:absolute;inset:0 0 auto;height:var(--by);border-radius:var(--r-mark) var(--r-mark) 0 0;background:linear-gradient(color-mix(in srgb,var(--t1) 55%,var(--t2)),var(--t2)) 0 0/100% var(--bh);box-shadow:var(--sh-book);clip-path:inset(calc(-1*var(--s2)) calc(-1*var(--s2)) 0)}
-.bk canvas{position:absolute;left:calc(-1*var(--s2));top:0;width:calc(var(--bw) + 2*var(--s2));height:calc(var(--bh) + var(--s2))}
-.bk b{position:absolute;inset:var(--s2) var(--s2) auto;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(var(--f-cap),calc(var(--bw)*.138),var(--f-note));font-weight:700;line-height:var(--l-title);color:var(--white);overflow-wrap:break-word;hyphens:auto}
-/* значок в нижнем правом углу обложки: до правого и нижнего края поровну, и при этом он на одной линии с винтами */
-.bk-m{position:absolute;right:var(--off);bottom:var(--off);width:var(--i-2);height:var(--i-2);border-radius:50%;display:grid;place-items:center;background:var(--badge);color:var(--on-badge);box-shadow:var(--sh-s);--off:calc((var(--bh) - var(--by) - var(--s3))/2 - var(--i-2)/2)}
+.bk .cov{width:100%;height:var(--bh);aspect-ratio:auto;box-shadow:var(--art-shadow)}
+.bk .cov::after{display:none}
+.shelf-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--shelf-title-lines);max-width:100%;overflow:hidden;overflow-wrap:anywhere;text-align:left;font-size:var(--shelf-title-size);font-weight:var(--shelf-title-weight);line-height:var(--l-row);letter-spacing:var(--ls-text);color:var(--ink);text-wrap:pretty}
+.bk-m{position:absolute;right:var(--s2);bottom:var(--s2);width:var(--i-2);height:var(--i-2);border-radius:50%;display:grid;place-items:center;background:var(--badge);color:var(--sun-ink);box-shadow:var(--sh-s)}
 .bk-m .ring{width:var(--i-1);--fill-2:var(--badge-ring);--acc-g:var(--badge-acc)}
 .bk-m .ring circle{stroke-width:6}
 /* книгу берут с полки: карточки меняются местами поверх неё */
@@ -345,7 +347,6 @@ main.fit+.foot::before{display:none}
 .swap .hero-in{transform-origin:0 0}
 .hero-pl{position:absolute;left:0;top:0}
 span.hero-pl{width:100%}
-.hero-pl i{height:var(--bh)}
 .hero-pl img{display:block;width:100%}
 .row{display:flex;align-items:center;gap:var(--gap-item);width:100%;transition:opacity var(--m-tap)}
 button.row:active{opacity:.55}
@@ -377,6 +378,12 @@ button.row:active{opacity:.55}
 :root .on-song.clear .sheet{-webkit-backdrop-filter:blur(34px) saturate(1.7) brightness(.74);backdrop-filter:blur(34px) saturate(1.7) brightness(.74)}
 .sheet-wrap{position:fixed;inset:0 0 var(--kb,0px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--st) + var(--s3)) var(--x-out) var(--x-out);transition:padding var(--m-move) var(--glide)}
 .scrim{position:absolute;inset:0;background:var(--scrim)}
+@supports ((backdrop-filter:blur(0)) or (-webkit-backdrop-filter:blur(0))){
+  .sheet-wrap:not(.clear) .scrim{background:var(--sheet-dim);-webkit-backdrop-filter:var(--sheet-defocus);backdrop-filter:var(--sheet-defocus)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .sheet-wrap:not(.clear) .scrim{background:var(--scrim);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
 .clear .scrim{background:transparent}
 .sheet{position:relative;-webkit-user-select:none;user-select:none;width:100%;max-width:var(--w-win);max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-big) var(--r-big) var(--r-low) var(--r-low);outline:none;transition:border-radius var(--m-move) var(--glide),background var(--m-move);--floor:var(--x-side)}
 .grab{flex:none;width:var(--s9);height:var(--s1);border-radius:var(--pill);background:color-mix(in srgb,var(--ink) 26%,transparent);margin:var(--s2) auto 0}
@@ -556,8 +563,8 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .reading .it{font-style:italic}
 /* свои слова чуть окрашены. Перевод стоит под фразой отдельной строкой, как в текстах песен, и загорается вместе со словом */
 .reading .w.learning{color:var(--acc)}
-:is(.song,.demo) .w.learning{--sung:var(--t4);--next:color-mix(in srgb,var(--t4) 74%,transparent);color:var(--next)}
-:is(.song .on,.demo) .said.learning{color:var(--t4)}
+.song .w.learning{--sung:var(--t4);--next:color-mix(in srgb,var(--t4) 74%,transparent);color:var(--next)}
+.song .on .said.learning{color:var(--t4)}
 .trl{display:block;margin-top:.14em;-webkit-user-select:none;user-select:none;font:500 max(var(--f-note),.62em)/var(--l-row) var(--ui);letter-spacing:var(--ls-text);color:color-mix(in srgb,var(--t4) 74%,transparent)}
 .trl i{font-style:normal;transition:color var(--m-big)}
 .trl .up{color:var(--t4)}
@@ -958,15 +965,21 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .sr .t{flex:none;font-size:var(--f-sub);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .sr mark{background:none;color:var(--acc);font-weight:600}
 .sr p{padding:var(--s4) var(--x-in)!important;margin:0!important}
-.lib-top{display:grid;justify-items:center;padding:var(--s7) 0 0;text-align:center}
-.lib-top .cov{width:min(62vw,30vh,var(--c-max));border-radius:var(--r-art);box-shadow:var(--sh-l)}
-.lib-top b{margin-top:var(--gap-block);font-size:var(--f-t2);font-weight:700;line-height:var(--l-title);letter-spacing:var(--ls-title);text-wrap:balance;padding:0 var(--x-in)}
-.lib-top span:last-of-type{margin-top:var(--s1);font-size:var(--f-body);color:var(--ink-2)}
-.lib-top small{margin-top:var(--gap-near);font-size:var(--f-note);line-height:var(--l-row);color:var(--ink-3);text-wrap:balance}
-.lib-top .btn{width:100%;margin-top:var(--gap-block);background:var(--white);color:var(--t2)}
-.lib-by{margin:var(--gap-item) var(--x-in) var(--s1);font-size:var(--f-note);line-height:var(--l-text);color:var(--ink-3);text-wrap:pretty}
-.lib-by a{color:var(--white);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--white) 45%,transparent);text-underline-offset:.2em}
-.lib-q{margin:var(--gap-part) var(--x-in) var(--gap-near);font-size:var(--f-t3);font-weight:600;line-height:var(--l-row);letter-spacing:var(--ls-title);text-wrap:pretty}
+.lib-top{display:flex;gap:var(--s4);align-items:center}
+.lib-top .cov{width:var(--catalog-art);border-radius:var(--r-art);box-shadow:var(--art-shadow)}
+.lib-top b{display:block;font-size:var(--f-t2);font-weight:650;line-height:var(--l-title);letter-spacing:var(--ls-title);text-wrap:balance;overflow-wrap:anywhere}
+.lib-top div>span,.lib-top small{display:block;margin-top:var(--s1);font-size:var(--home-body);line-height:var(--l-row);color:var(--ink-2)}
+.lib-top small{font-size:var(--home-note);margin-top:var(--s2);text-wrap:pretty}
+.lib-q{margin:var(--s6) 0 var(--s4);font:400 var(--catalog-type)/var(--l-title) var(--display);letter-spacing:var(--display-track);text-wrap:pretty}
+.catalogue .sh-view p{padding:0;margin:var(--s4) 0;color:var(--ink);text-wrap:pretty}
+.lib-by{margin-bottom:0;font-size:var(--f-note);line-height:var(--l-text);color:var(--ink-2);text-wrap:pretty}
+.lib-by a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.catalogue .acts .btn{box-shadow:var(--home-shadow)}
+@media(max-height:640px){
+  .catalogue .lib-top b{font-size:var(--f-t3)}
+  .catalogue .lib-q{font-size:var(--f-t2);margin-block:var(--s3)}
+  .catalogue .sh-view p{margin-block:var(--s3)}
+}
 .facts{margin:0 var(--x-in);font-size:var(--f-sub);line-height:var(--l-text);color:var(--ink-2)}
 .facts b{color:var(--ink);font-weight:600}
 
@@ -986,7 +999,6 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .reader.closing{pointer-events:none}
 
 /* другие экраны: шире 700 картинка встаёт слева от слов, уже 350 сжимаются обе линии (в токенах) и кнопки, ниже 640 всё чуть плотнее */
-@media (min-width:700px){.hero-in{display:grid;grid-template:1fr auto auto 1fr/minmax(0,var(--w-pic)) 1fr;column-gap:var(--s8);padding:0 var(--s8) 0 0}.hero-pic{grid-row:1/5;width:100%;min-height:0;margin:0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}.hero-q{grid-row:2}.hero-b{grid-row:3}.demo .hero-in{display:flex;padding:var(--s8)}}
 @media (max-width:350px){.lt{font-size:var(--f-t1)}.sheet .seg button{padding:0 var(--s1);font-size:var(--f-note)}.sheet .acts .btn{padding:0 var(--s3)}.picks{font-size:var(--f-sub)}.picks button{font-size:inherit}.picks.pair{grid-template-columns:repeat(2,1fr)}.lk-tools button{font-size:var(--f-cap)}.rd-bar{gap:var(--s1)}.rd-bar .seg button{font-size:var(--f-note);padding:0 var(--s1)}.ctl .ib{width:var(--h-tap)}.ctl #r-again{height:var(--h-tap)}.dr-b .btn{flex:1 1 auto;padding:0 var(--s2)}.dr-b .btn.sm{flex:0 0 var(--h-tap);padding:0}.c-acts:has([data-r]){gap:var(--s1)}.c-acts [data-r]{font-size:var(--f-note);letter-spacing:var(--ls-title)}.c-acts .btn small{font-size:var(--f-cap)}}
 @media (max-height:700px){.song .tx-empty .cov{display:none}}
 @media (max-height:640px){.c-prog{padding:var(--s2) var(--x-in)}.c-acts{padding:var(--s4) 0 0}.card{--pad:var(--s4)}.ctl{margin-top:0}.ctl .play{width:var(--h-row);height:var(--h-row)}.dk-t{min-height:var(--c-2)}.dk-t .cov{width:var(--c-1)}}
@@ -994,6 +1006,116 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 @media (display-mode:standalone) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{display:none!important}}
 @media (prefers-reduced-transparency:reduce){:root,.on-song{--glass:var(--sheet)!important;--mat:var(--sheet)!important;--mat-full:var(--sheet)!important}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important}.wbars,.live i{animation:none!important}.rd-bg canvas{animation:none!important}}
+/* Кнопки у краёв, заголовок или цель посередине. */
+.at-books .top{justify-content:center;color:var(--sun-ink);padding-inline:max(var(--x-side),var(--sl),var(--sr),50% - var(--w-page)/2)}
+.at-books .caps{display:contents}
+.at-books .caps .ib{background:var(--sun-glass);box-shadow:var(--g-rim),var(--home-shadow)}
+.at-books .caps #add-btn{margin-left:auto}
+.at-books .top-t,.at-books .goal:not(.off){display:block;visibility:visible;opacity:1;transform:translateX(-50%);position:absolute;left:50%;top:calc(var(--st) + var(--s2));color:inherit}
+.at-books .goal:not(.off){display:flex;background:var(--sun-glass);--acc-g:var(--sun-ink)}
+.at-books .top-t{white-space:nowrap}
+.at-books .goal.off,.at-books .top:has(.goal:not(.off)) .top-t{display:none}
+.at-books .top.under>.edge{display:block;--bg:var(--sun)}
+.at-books main{mask-image:none;-webkit-mask-image:none}
+.at-books #view.importing-first{padding-top:var(--top)}
+.at-books .hero~.col{padding-inline:var(--home-side)}
+.at-books .les{background:var(--fill)}
+.foot .tabbar{max-width:var(--home-tab)}
+.tabbar button[aria-current="page"]{color:var(--sun-ink)}
+.tb-mk{background:var(--tab-tint)}
+/* Сейчас */
+.hero .glow{--g:0}
+.hero .hero-in{display:flex;flex-direction:column;padding:calc(var(--home-top) + var(--s2)) var(--home-side) var(--s5);border-radius:0;background:var(--sun);color:var(--sun-ink);--ink:var(--sun-ink);--ink-2:var(--sun-note);--key:var(--sun-ink);--on-key:var(--white)}
+.hero .live{visibility:hidden}
+.hero .hero-q{font:400 var(--display-size)/var(--display-leading) var(--display);letter-spacing:var(--display-track);min-height:var(--excerpt-height);overflow-wrap:anywhere}
+.hero .hero-q.lyr{width:calc(100% - var(--s2));height:var(--excerpt-height);-webkit-mask-image:var(--excerpt-mask);mask-image:var(--excerpt-mask)}
+.hero .preview{display:flex;align-items:flex-start}
+.hero .hl{padding:0}
+.hero .hl .sg{margin:0}
+.hero .hl .was{bottom:100%}
+.hero .hero-q .w{display:inline-block;max-width:100%;line-height:1;color:var(--sun-ink);white-space:normal;overflow-wrap:anywhere}
+.hero .lyr .on .w.active,.demo-word.active{color:var(--sun-ink);-webkit-text-fill-color:currentColor;background:var(--home-mark);border-radius:var(--r-s);box-shadow:0 0 0 var(--s0) var(--home-mark);animation:none}
+.hero .hero-b{margin-top:var(--s9);padding-left:calc(var(--home-art) + var(--gap-item))}
+.hero .hero-pic{position:absolute;left:var(--home-side);bottom:var(--s5);width:var(--home-art);height:var(--home-art);margin:0;min-height:0;mask-image:none;-webkit-mask-image:none}
+.hero-pic .ph{display:grid}
+.hero-pic .cov,.hero .hero-pic img{display:block;width:100%;height:100%;border-radius:var(--r-cov);object-fit:cover}
+.hero .by-title{display:grid;grid-template-columns:var(--home-cover) minmax(0,1fr);align-items:center;column-gap:var(--s5)}
+.hero .by-title .hero-pic{position:static;width:var(--home-cover);height:var(--home-cover);box-shadow:var(--art-shadow);border-radius:var(--r-cov)}
+.hero .by-title .hero-b{grid-column:1/-1;padding-left:0}
+.hero .by-title .name span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.hero-t small{font-size:var(--home-note)}
+@media(max-width:350px){#sample-info small span{display:none}}
+.hero-b .play{width:var(--home-art);height:var(--home-art);box-shadow:var(--home-shadow)}
+.hero::after{content:'';position:absolute;inset:auto 0 0;height:var(--s1);background:linear-gradient(to right,var(--sun-note) var(--home-progress),var(--sun-light) var(--home-progress))}
+.demo-word{display:inline;padding:0;line-height:1;vertical-align:baseline}
+.demo-word em{font-style:normal}
+.demo-word.active em{font-style:italic}
+.hero-b .pp{width:var(--s8)}
+.welcome .btn .i3{width:var(--i-4);height:var(--i-4)}
+.demo-word:focus-visible{outline:var(--s0) solid var(--sun-note);outline-offset:0}
+.welcome{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:var(--s9) var(--home-side) 0}
+.welcome-intro,.welcome-actions{display:flex;flex-direction:column;align-items:center;width:100%}
+.welcome-art{width:calc(2*var(--fan-shift) + var(--fan-w));height:calc(var(--fan-image) + var(--s4));display:grid;justify-items:center;align-items:start}
+.welcome-art img{grid-area:1/1;width:var(--fan-w);height:var(--fan-image);object-fit:cover;border-radius:var(--r-cov);box-shadow:var(--art-shadow)}
+.welcome-art img:first-child{transform:translate(calc(-1*var(--fan-shift)),var(--s3)) rotate(calc(-1*var(--fan-angle)))}
+.welcome-art img:nth-child(2){transform:translate(var(--fan-shift),var(--s3)) rotate(var(--fan-angle))}
+.welcome-art img:last-child{position:relative}
+.welcome h2{font-size:var(--f-t2);line-height:var(--s7);letter-spacing:var(--ls-title);margin-top:var(--fan-gap)}
+.welcome p{font-size:var(--home-body);line-height:var(--l-row);color:var(--ink-2);margin-top:var(--s1);text-wrap:balance}
+.welcome .btn,.sample-save{width:100%;max-width:var(--w-bar);margin-top:var(--s5);box-shadow:var(--home-shadow);background:var(--ink);color:var(--bg)}
+.welcome-links{display:flex;align-items:center;justify-content:center;gap:var(--s6);grid-column:1/-1;justify-self:center}
+.welcome-links svg{width:var(--i-1);height:var(--i-1)}
+.welcome .restore{display:flex;align-items:center;justify-content:center;gap:var(--gap-near);font-size:var(--home-note);font-weight:500;height:var(--h-tap);color:var(--ink-2)}
+.demo+.col:empty{display:none}
+.welcome .btn:active,.welcome-art:active,.restore:active,.source-row:active{opacity:.7}
+@media(max-height:700px){.welcome{padding-top:var(--s5)}.welcome-art{height:var(--h-big);transform-origin:top;transform:scale(var(--fan-medium))}.hero .hero-b{margin-top:var(--s4)}.welcome h2{margin-top:var(--s3)}.welcome .btn{margin-top:var(--s3)}}
+@media(max-height:680px){
+  .hero .hero-in{padding-block:var(--top) var(--s4)}
+  .hero .hero-pic{bottom:var(--s4)}
+  .hero .hero-q{font-size:var(--f-big)}
+}
+@media(min-height:641px) and (max-height:900px){
+  .demo+.col:not(:empty)+.welcome{padding-top:var(--s5)}
+  .demo+.col:not(:empty)+.welcome .welcome-intro{display:grid;grid-template-columns:var(--fan-h) minmax(0,1fr);column-gap:var(--s4);text-align:left;max-width:var(--w-bar)}
+  .demo+.col:not(:empty)+.welcome .welcome-art{grid-row:1/3;justify-self:center;height:var(--h-tap);transform:scale(var(--fan-small));transform-origin:top}
+  .demo+.col:not(:empty)+.welcome h2{font-size:var(--f-t3);margin:0}
+  .demo+.col:not(:empty)+.welcome p{font-size:var(--home-note);text-wrap:pretty}
+}
+@media(max-height:640px){
+  .hero:not(.demo) .hero-q{font-size:var(--f-t1)}
+  .sf-h{padding-top:var(--s4)}
+  .sf{margin-top:var(--s2)}
+  .welcome-intro,.welcome-actions{display:contents}
+  .welcome{flex:none;display:grid;grid-template-columns:var(--fan-h) minmax(0,1fr);justify-items:start;column-gap:var(--gap-item);padding-top:var(--s4);text-align:left}
+  .welcome-art{grid-row:1/3;justify-self:center;height:var(--h-tap);transform:scale(var(--fan-small))}
+  .welcome h2{font-size:var(--f-t3);line-height:var(--s6);margin:0}
+  .welcome p{font-size:var(--f-note);margin:0;text-wrap:pretty}
+  .welcome .btn{grid-column:1/-1;justify-self:center}
+  .welcome-links{gap:var(--s4)}
+}
+@media(prefers-reduced-transparency:reduce){.at-books .caps .ib,.at-books .goal:not(.off){background:var(--sun-light)}}
+/* Импорт и перевод в существующей стеклянной шторке */
+.sheet:is(.sources,.settings,.sample,.catalogue:not(.nested)) .sh-bar h3{grid-column:1/3;text-align:left;font-size:var(--f-t2);letter-spacing:var(--ls-title)}
+.sheet:is(.sources,.settings,.catalogue) .sh-bar{padding-top:var(--s4);padding-bottom:var(--s2)}
+.sheet.catalogue .sh-bar{padding-bottom:var(--s5)}
+.sheet.settings{--sw:var(--sun)}
+.sheet.settings [aria-checked="true"] .tg::after{background:var(--sun-ink)}
+.sheet.sources .sh-view p{margin-top:var(--s4);padding:0}
+.source-row{display:flex;align-items:center;gap:var(--gap-item);width:100%;min-height:var(--h-big);padding:var(--s2) 0}
+.source-row>span:first-child{width:var(--h-tap);height:var(--h-tap);flex:none;display:grid;place-items:center;background:var(--g-btn);border-radius:50%}
+.source-row>span:nth-child(2){flex:1;min-width:0;font-weight:600}
+.source-row small{display:block;font-size:var(--home-note);color:var(--ink-2);font-weight:400;margin-top:var(--s1)}
+.source-row .cov{width:var(--h-tap);height:var(--h-tap)}
+.sheet.sample .sh-bar{padding-top:var(--s4)}
+.sheet.sample .sh-bar h3{display:flex;align-items:center;gap:var(--s3);font-size:var(--home-note);font-weight:500}
+.sample .sh-bar img{width:var(--s8);height:var(--s8);border-radius:var(--r-s)}
+.sample-word{display:flex;align-items:center;gap:var(--s3);font:400 var(--sheet-word)/var(--display-leading) var(--display);overflow-wrap:anywhere;max-width:100%}
+.sample-word img{flex:none}
+.sample-translation{margin:var(--s3) 0;font-size:var(--f-t2);font-weight:650;letter-spacing:var(--ls-title)}
+.sheet.sample p{padding:0;margin:var(--s2) 0;font-size:var(--home-body)}
+.sheet.sample [lang=en]:not(button){font-size:var(--f-body);font-weight:600;color:var(--ink)}
+.sheet.sample .sample-save{max-width:none;margin-top:var(--s10);margin-bottom:var(--s3)}
+.sheet img[src*="/icon"],.restore img{filter:var(--icon-filter,none)}
 </style>
 </head>
 <body>
@@ -1001,13 +1123,13 @@ textarea.inp{display:block;resize:none;overflow:hidden}
   <i class="edge"></i><button class="top-t" id="top-t" tabindex="-1" aria-hidden="true">Книги</button>
   <button class="goal glass off" id="goal"><span id="g-s"></span></button><div class="caps glass"><button class="ib" id="set-btn" aria-label="Настройки"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="add-btn" aria-label="Добавить книгу"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 </header>
-<i class="wash" id="wash" aria-hidden="true"></i>
+
 <main id="main"><h1 class="lt" id="page-t">Книги</h1><div id="view"></div></main>
 <div class="foot" id="foot">
   <div class="mini" id="mini"><div></div></div>
   <nav class="tabbar glass" id="tabbar" aria-label="Разделы">
     <i class="tb-mk"></i>
-    <button data-tab="books" aria-current="page"><span class="tb-ic"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><span>Книги</span></button>
+    <button data-tab="books" aria-current="page"><span class="tb-ic"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span><span>Главная</span></button>
     <button data-tab="vocab"><span class="tb-ic"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span>Словарь</span></button>
     <button data-tab="cards"><span class="tb-ic"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2"/><path class="nofill" d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><i class="tb-badge" id="cnt-c" hidden>0</i></span><span>Карточки</span></button>
   </nav>
@@ -1015,7 +1137,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 <section class="reader" id="reader" aria-label="Чтение"></section>
 <div class="drop-ov">Отпустите, чтобы добавить книгу</div>
 <div class="toast" id="toast" role="status"></div>
-<input type="file" id="f-files" accept="audio/*,.mp3,.m4a,.m4b,.json,application/json" multiple hidden>
+<input type="file" id="f-files" accept="audio/*,.mp3,.m4a,.m4b,.json,application/json,.txt,.epub,.fb2" multiple hidden>
 <input type="file" id="f-text" hidden>
 <input type="file" id="f-copy" accept=".zip,application/zip" hidden>
 <input type="file" id="f-dir" webkitdirectory multiple hidden>
@@ -1130,9 +1252,10 @@ const bar = p => `<i class="track" style="--p:${pct(p)}%" aria-hidden="true"><i>
 // a circle of this radius is exactly 100 long, so the dash is the per cent
 const ring = (p, inner = '') => `<span class="ring${p >= 1 ? ' full' : ''}" style="--p:${pct(p)}" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9155"/><circle cx="18" cy="18" r="15.9155"/></svg>${inner}</span>`;
 const coverUrl = b => { if (!coverUrls.has(b.id)) coverUrls.set(b.id, URL.createObjectURL(b.cover)); return coverUrls.get(b.id); };
+const coverInitial = title => esc((String(title).match(/[\p{L}\d]/u) || ['•'])[0].toUpperCase());
 function coverHTML(b) {
   if (b.cover) return `<img src="${coverUrl(b)}" alt="">`;
-  return `<span class="ph" ${toneAttr(b)}>${esc((String(b.title).match(/[\p{L}\d]/u) || ['•'])[0].toUpperCase())}</span>`;
+  return `<span class="ph" ${toneAttr(b)}>${coverInitial(b.title)}</span>`;
 }
 
 /* ---------- the colour of a book comes from its cover ----------
@@ -1222,7 +1345,7 @@ async function haze(b) {
 const toneCSS = t => t.map((c, k) => `--t${k + 1}:${c}`).join(';'), toning = new Set();
 function toneOf(b) {
   if (b.tone) return b.tone; if (!b.cover) return plainTone(b.title);
-  if (!toning.has(b.id)) { toning.add(b.id); coverTone(b.cover).then(t => { b.tone = t; putBook(b); $$(`[data-tone="${b.id}"]`).forEach(el => t.forEach((c, k) => el.style.setProperty(`--t${k + 1}`, c))); if (cur === b && readerOpen()) paintTone(); if (heroShown === b) paintWash(t); }); }
+  if (!toning.has(b.id)) { toning.add(b.id); coverTone(b.cover).then(t => { b.tone = t; putBook(b); $$(`[data-tone="${b.id}"]`).forEach(el => t.forEach((c, k) => el.style.setProperty(`--t${k + 1}`, c))); if (cur === b && readerOpen()) paintTone(); }); }
   return GREY;
 }
 const dropCover = b => { if (coverUrls.has(b.id)) { URL.revokeObjectURL(coverUrls.get(b.id)); coverUrls.delete(b.id); } toning.delete(b.id); hazes.delete(b.id); };
@@ -1272,8 +1395,7 @@ setTheme(getTheme());
 new MutationObserver(() => { if (getTheme() === 'auto' && document.documentElement.hasAttribute('data-theme')) document.documentElement.removeAttribute('data-theme'); })
   .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 const themeSeg = () => segHTML('th', 'Тема', [['light', 'Светлая'], ['dark', 'Тёмная'], ['auto', 'Авто']], getTheme());
-// the plate and the tint of the page are painted for one theme: they follow when it changes
-const themeTurned = () => { paintWash(); if (curTab === 'books') paintShelf(); };
+const themeTurned = () => barTint();
 night.addEventListener?.('change', themeTurned);
 const bindTheme = el => el.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { setTheme(b.dataset.th); segPick(b); themeTurned(); });
 
@@ -1357,10 +1479,16 @@ function openSheet(title, html, bind, o = {}) {
     });
   }
   const { w, box } = L, h0 = fresh ? 0 : box.offsetHeight, wasBack = sheetBack; sheetBack = false;
+  sample.pause();
   L.onClose?.('swap'); L.onClose = o.onClose || null;
   L.prev = o.back ? () => { sheetBack = true; o.back(); } : null;
   const wasFull = w.classList.contains('full');
   w.className = 'sheet-wrap' + (o.clear ? ' clear' : '') + (o.tall ? ' tall' : '') + (o.tone ? ' tint' : readerOpen() && cur?.mode !== 'read' ? ' on-song' : ''); w.style.cssText = o.tone || cur ? toneCSS(o.tone || toneOf(cur)) : '';
+  // Resolve the filter token before applying it on WebKit versions that ignore var() in backdrop-filter.
+  if (CSS.supports('-webkit-backdrop-filter', 'blur(0)')) {
+    const blur = o.clear ? '' : css('--sheet-defocus'), style = w.firstElementChild.style;
+    style.webkitBackdropFilter = style.backdropFilter = blur;
+  }
   box.className = 'sheet' + (o.back ? ' nested' : '') + (o.bare ? ' bare' : '');
   box.innerHTML = `<div class="grab"></div><div class="sh-bar"><button class="ib sh-back" aria-label="Назад">${I.back}</button><h3 id="sh-t">${esc(title)}</h3><button class="ib sh-x" aria-label="Закрыть">${I.close}</button></div><div class="sh-view">${html}</div>`;
   box.querySelector('.sh-back').onclick = () => L.prev?.();
@@ -1663,16 +1791,22 @@ const libSize = ps => ps.reduce((s, p) => s + (p.size || 0), 0);
 const libDur = c => c.parts.reduce((s, p) => s + (p.duration || 0), 0);
 const libLevel = c => /^выше/i.test(c.level) ? `уровень ${c.level.toLowerCase()}` : `${c.level.toLowerCase()} уровень`;
 const libReader = c => c.reader === 'LibriVox' ? 'команда LibriVox' : c.reader;
-function libSheet(c) {
+function libSheet(c, back) {
   const have = books.find(b => b.libId === c.id), busy = importing?.libId === c.id;
   const btn = have && !busy ? '<button class="btn primary" data-a="open">Открыть</button>' : `<button class="btn primary" data-a="add"${busy ? ' disabled' : ''}>${busy ? 'Скачивается' : `Скачать, ${mbs(libSize(c.parts))}\u00a0МБ`}</button>`;
-  openSheet(c.title, `<div class="lib-top"><span class="cov"><img src="${c.cover}" alt=""></span><b>${esc(c.title)}</b><span>${esc(c.author)}</span><small>${[human(libDur(c)), c.parts.length > 1 ? `${c.parts.length} ${plural(c.parts.length, 'часть', 'части', 'частей')}` : '', libLevel(c)].filter(Boolean).join(', ')}</small>${btn}</div>
-    <div class="lib-q">${esc(c.first || c.title)}</div>
+  const info = [human(libDur(c)), c.parts.length > 1 ? `${c.parts.length} ${plural(c.parts.length, 'часть', 'части', 'частей')}` : '', libLevel(c)].filter(Boolean);
+  openSheet('Аудиокнига', `<div class="lib-top">
+      <span class="cov"><img src="${esc(c.cover)}" alt=""></span>
+      <div><b lang="en">${esc(c.title)}</b><span>${esc(c.author)}</span><small>${esc(info.join(' · '))}</small></div>
+    </div>
+    ${c.first ? `<div class="lib-q" lang="en">${esc(c.first)}</div>` : ''}
     <p>${esc(c.about)}</p>
-    <div class="lib-by">Читает ${esc(libReader(c))}, запись <a href="${c.source}" target="_blank" rel="noopener">LibriVox</a> в общественном достоянии.</div>`, el => {
+    <div class="lib-by">Читает ${esc(libReader(c))}. Запись <a href="${esc(c.source)}" target="_blank" rel="noopener">LibriVox</a> в общественном достоянии.</div>
+    <div class="acts stick">${btn}</div>`, el => {
+    el.classList.add('catalogue');
     el.querySelector('[data-a=open]')?.addEventListener('click', () => { closeSheet(); openBook(have); });
     el.querySelector('[data-a=add]')?.addEventListener('click', () => { closeSheet(); addFromLibrary(c); });
-  }, { bare: true, tone: c.tone || GREY });
+  }, { back });
 }
 async function libPart(b, p) {
   const key = `${b.id}:${b.parts.length}`;
@@ -1728,11 +1862,27 @@ async function attachTranscripts(b, files) {
 let pendingAttach = null;
 $('#f-files').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; const t = pendingAttach, s = pendingSound; pendingAttach = pendingSound = null; if (!fs.length) return; s ? attachSound(s, fs) : t ? attachTranscripts(t, fs) : importFiles(fs, ''); };
 $('#f-dir').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) importFiles(fs, (fs[0].webkitRelativePath || '').split('/')[0]); };
-const addSheet = () => openSheet('Своя книга', `<p>Выберите сразу все аудиофайлы книги. Текст можно получить прямо на телефоне. Если есть расшифровки .json или сама книга в epub, fb2, txt, выберите их вместе со звуком.</p>
-  ${optHTML('files', 'files', 'Выбрать файлы')}${matchMedia('(pointer:fine)').matches ? optHTML('dir', 'folder', 'Выбрать папку') : ''}`, el => {
-  el.querySelector('[data-a=files]').onclick = () => { pendingAttach = pendingSound = null; closeSheet(); $('#f-files').click(); };
-  el.querySelector('[data-a=dir]')?.addEventListener('click', () => { closeSheet(); $('#f-dir').click(); });
-});
+function sourceRow(id, icon, title, hint) {
+  return `<button class="source-row" data-a="${id}"><span>${icon}</span><span>${esc(title)}<small>${esc(hint)}</small></span>${homeIcon('chev')}</button>`;
+}
+function chooseLibrary(back) {
+  openSheet('Из библиотеки', catalog.map((c,i) => sourceRow(i,`<span class="cov"><img alt="" src="${c.cover}"></span>`,c.title,c.author)).join(''), el => {
+    el.querySelectorAll('[data-a]').forEach(btn => btn.onclick = () => libSheet(catalog[+btn.dataset.a], () => chooseLibrary(back)));
+  }, {back});
+}
+function addSheet() {
+  openSheet('Добавить материал', [
+    sourceRow('files',homeIcon('files'),'Выбрать файлы','Аудиокнига или подкаст'),
+    matchMedia('(pointer:fine)').matches ? sourceRow('dir',I.folder,'Выбрать папку','Все части одной книги') : '',
+    catalog.length ? sourceRow('library',homeIcon('book'),'Из библиотеки','Книги с готовой расшифровкой') : '',
+    '<p>Запись можно расшифровать в приложении. Вместе с записью можно выбрать расшифровку JSON или текст в EPUB, FB2 или TXT.</p>'
+  ].join(''), el => {
+    el.classList.add('sources');
+    el.querySelector('[data-a=files]').onclick = () => { pendingAttach = pendingSound = null; closeSheet(); $('#f-files').click(); };
+    el.querySelector('[data-a=dir]')?.addEventListener('click', () => { closeSheet(); $('#f-dir').click(); });
+    el.querySelector('[data-a=library]')?.addEventListener('click', () => chooseLibrary(addSheet));
+  });
+}
 $('#add-btn').onclick = () => curTab === 'vocab' ? cardForm() : addSheet();
 let dragDepth = 0;
 const dropOff = () => { dragDepth = 0; document.body.classList.remove('dropping'); };
@@ -1768,21 +1918,20 @@ function counters() {
 function render() {
   $$('#tabbar [data-tab]').forEach(b => b.dataset.tab === curTab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#tabbar').style.setProperty('--i', TABS.indexOf(curTab));
-  $('#page-t').textContent = $('#top-t').textContent = { books: 'Книги', vocab: 'Словарь', cards: 'Карточки' }[curTab];
+  $('#page-t').textContent = $('#top-t').textContent = { books: 'Сегодня', vocab: 'Словарь', cards: 'Карточки' }[curTab];
   $('#add-btn').classList.toggle('off', curTab === 'cards'); $('#main').classList.toggle('fit', curTab === 'cards' || curTab === 'vocab' && !vocab.length && !marks.length);
-  $('#add-btn').setAttribute('aria-label', curTab === 'vocab' ? 'Добавить слово' : 'Добавить книгу');
-  document.body.classList.toggle('at-books', curTab === 'books'); swap?.end(); drawGoal(); counters(); clearTimeout(demoT); heroIO?.disconnect(); heroSeen = true;
+  $('#add-btn').setAttribute('aria-label', curTab === 'vocab' ? 'Добавить слово' : 'Добавить материал');
+  document.body.classList.toggle('at-books', curTab === 'books'); swap?.end(); drawGoal(); counters(); if (curTab !== 'books') sample.pause(); heroIO?.disconnect(); heroSeen = true;
   if (curTab === 'vocab') renderVocab(); else if (curTab === 'cards') renderCards(); else renderBooks();
   renderMini(); barTint();
 }
 
-/* ---------- shelf ----------
-   The book in hand is a large card with the sentence where you stopped. The others stand in a row behind a plate of blue acrylic: a tap takes one into the hands */
+/* ---------- Главная и полка ---------- */
 const bookTotal = b => b.parts.reduce((s, p) => s + (p.duration || 0), 0);
 const bookDone = b => b.parts.slice(0, b.pos.part).reduce((s, p) => s + (p.duration || 0), 0) + (b.pos.t || 0);
 const bookPart = b => bookTotal(b) ? clamp(bookDone(b) / bookTotal(b), 0, 1) : 0;
 const bookLeft = b => Math.max(0, bookTotal(b) - bookDone(b)) / (b.speed || 1);
-const finished = b => bookTotal(b) > 0 && bookTotal(b) - bookDone(b) < 8 && b.pos.part === b.parts.length - 1 && !(libOf(b)?.parts.length > b.parts.length);
+const finished = b => bookDone(b) > 0 && bookTotal(b) > 0 && bookTotal(b) - bookDone(b) < 8 && b.pos.part === b.parts.length - 1 && !(libOf(b)?.parts.length > b.parts.length);
 const started = b => b.pos.part > 0 || (b.pos.t || 0) > 20;   // the first seconds are the LibriVox announcement
 const authorOf = b => String(b.author || '').split(' · ')[0];
 const recent = (a, b) => (b.last || b.added) - (a.last || a.added);
@@ -1795,23 +1944,29 @@ function finishWhen(left) {
   return 'к ' + d.toLocaleDateString('ru', { day: 'numeric', month: 'long', ...(n > 300 ? { year: 'numeric' } : {}) });
 }
 // how much is left, or what the book still lacks
+const unplayed = b => !b.pos.part && !b.pos.t && (cur !== b || audio.paused);
 function bookNote(b, now) {
   const n = b.parts.length, c = libOf(b), bare = b.parts.filter(p => !p.tr).length, dumb = b.parts.filter(p => p.mute).length, left = human(bookLeft(b));
   if (dumb) return dumb === n ? 'звук не скачан' : `без звука ${dumb} из ${n} частей`;
   if (c && n < c.parts.length) return `скачано ${n} из ${c.parts.length} частей`;
+  if (now && unplayed(b)) return [!b.parts[0]?.tr ? 'Без текста' : 'С начала', bookTotal(b) && left].filter(Boolean).join(' · ');
   if (finished(b)) return 'дослушана'; if (!bookTotal(b)) return 'длительность пока неизвестна';
   if (bare) return `${left}, ${bare === n ? 'пока без текста' : `без текста ${bare} из ${n} частей`}`;
   return now ? `${left}, дослушаете ${finishWhen(bookLeft(b))}` : (started(b) ? 'осталось ' : '') + left;
 }
 const heroNote = b => importing?.id === b.id ? `<small id="imp-more">Докачиваю: ${impText()}</small>` : `<small>${bookNote(b, true)}</small>`;
-let heroSeen = true, heroShown = null, heroC = null, demoT = 0;
+let heroSeen = true, heroShown = null, heroC = null;
 const heroIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { heroSeen = es[es.length - 1].isIntersecting; renderMini(); }, { root: $('#main'), rootMargin: `-${px('--top')}px 0px -${px('--foot')}px` }) : null;
 function heroHTML(b) {
-  const live = b === cur && !finished(b) && (started(b) || !audio.paused), text = live && (tr || loading && b.parts[b.pos.part]?.tr);
-  return `<section class="hero" ${toneAttr(b)} aria-label="Продолжить"><i class="glow"></i><div class="hero-in tone">${LIVE}<button class="hero-pic" id="h-pic" tabindex="-1" aria-hidden="true"><span class="cov">${coverHTML(b)}</span></button>${text
-    ? `<button class="hero-q lyr" id="hero-q">${tr ? '' : '<i class="wbars" style="width:94%"></i><i class="wbars" style="width:86%"></i><i class="wbars" style="width:58%"></i>'}</button>`
-    : `<button class="hero-q name" id="hero-t">${esc(b.title)}</button>`}
-    <div class="hero-b"><button class="hero-t" id="h-open"><b>${esc(text ? b.title : authorOf(b) || 'Аудиокнига')}</b>${heroNote(b)}</button><button class="play${audio.paused ? '' : ' on'}" id="h-play" aria-label="${audio.paused ? 'Слушать' : 'Пауза'}">${PP}</button></div></div></section>`;
+  const fresh = unplayed(b), first = fresh && libOf(b)?.first;
+  const text = !fresh && b === cur && !finished(b) && (tr || loading && b.parts[b.pos.part]?.tr);
+  const preview = fresh && (first || b.parts[0]?.tr);
+  const title = !text && !preview;
+  return `<section class="hero" ${toneAttr(b)} aria-label="${fresh ? 'Начать' : 'Продолжить'}"><i class="glow"></i><div class="hero-in${title ? ' by-title' : ''}">${LIVE}<button class="hero-pic" id="h-pic" tabindex="-1" aria-hidden="true"><span class="cov">${coverHTML(b)}</span></button>${text
+    ? `<button class="hero-q lyr" id="hero-q" lang="en">${tr ? '' : '<i class="wbars" style="width:94%"></i><i class="wbars" style="width:86%"></i><i class="wbars" style="width:58%"></i>'}</button>`
+    : preview ? `<button class="hero-q lyr preview" id="hero-t" lang="en"><span>${esc(first || '')}</span></button>`
+    : `<button class="hero-q name" id="hero-t"><span>${esc(b.title)}</span></button>`}
+    <div class="hero-b"><button class="hero-t" id="h-open"><b>${esc(title ? authorOf(b) || 'Аудио' : b.title)}</b>${heroNote(b)}</button><button class="play${audio.paused ? '' : ' on'}" id="h-play" aria-label="${audio.paused ? 'Слушать' : 'Пауза'}">${PP}</button></div></div></section>`;
 }
 // the card shows the phrase being said and the next one; when a phrase is over the lines glide up
 const lineHTML = (si, cls) => { const g = tr.segs[si]; return g ? `<span class="sg${cls}"${cls === ' was' ? ' aria-hidden="true"' : ''}>${tr.words.slice(g.wi0, g.wi1).map((w, k) => `${k ? gapOf(tr.words[g.wi0 + k - 1].w, w.w) : ''}<span class="w">${esc(w.w)}</span>`).join('')}</span>` : ''; };
@@ -1829,72 +1984,111 @@ function syncHero(jump) {
   // three lines of the window are clear, the fourth fades: a long phrase moves up when the voice gets there
   if (me) { const up = Math.max(0, Math.round((me.offsetTop - heroC.els[0].offsetTop) / heroC.lh) - 2) * heroC.lh; if (up !== heroC.up) { heroC.up = up; heroC.hl.style.transition = jump ? 'none' : ''; heroC.hl.style.transform = up ? `translateY(${-up}px)` : ''; } }
 }
-// first run: one line of Alice shows what the app does. Plays once, again on a tap
-const DEMO = ['Alice', 'was', 'beginning', 'to', 'get', 'very', 'tired', 'of', 'sitting', 'by', 'her', 'sister', 'on', 'the', 'bank.'];
-function demoHero() {
-  const q = $('#demo'); if (!q) return;
-  clearTimeout(demoT);
-  q.innerHTML = `<span class="hl"><span class="sg on">${DEMO.map(w => `<span class="w${w === 'tired' ? ' learning' : ''}">${w}</span>`).join(' ')}<small class="trl" lang="ru"><i>устала</i></small></span></span>`;
-  const els = [...q.querySelectorAll('.w')], step = k => {
-    if (!q.isConnected) return;
-    const sec = .15 + DEMO[k].length * .034; sing(els, k, { s: 0, e: sec });
-    if (DEMO[k] === 'tired') q.querySelector('.trl i').classList.add('up');
-    if (k < els.length - 1 && !calm.matches) demoT = setTimeout(step, sec * 1000, k + 1);
+// A short, offline LibriVox excerpt. Timings and contextual translations live in src/alice.json.
+const excerpt = [{"ru": "Алиса уже начинала уставать…", "words": [["Alice", 0.27, "Алиса"], ["was", 0.27, "была"], ["beginning", 0.59, "начинала"], ["to", 0.91, "частица перед глаголом"], ["get", 1.17, "становиться"], ["very", 1.29, "очень"], ["tired", 1.55, "устала"]]}, {"ru": "…от того, что сидела рядом с сестрой на берегу…", "words": [["of", 2.05, "от"], ["sitting", 2.31, "сидеть"], ["by", 2.47, "рядом с"], ["her", 2.73, "своей"], ["sister", 2.91, "сестрой"], ["on", 3.09, "на"], ["the", 3.41, "определённый артикль"], ["bank,", 3.55, "берегу"]]}, {"ru": "…и от безделья.", "words": [["and", 3.75, "и"], ["of", 4.31, "от"], ["having", 4.43, "иметь"], ["nothing", 4.57, "нечего"], ["to", 4.83, "частица перед глаголом"], ["do:", 5.11, "делать"]]}, {"ru": "Раз или два она заглянула в книгу, которую читала её сестра…", "words": [["once", 5.31, "один раз"], ["or", 6.27, "или"], ["twice", 6.45, "дважды"], ["she", 6.79, "она"], ["had", 7.23, "вспомогательный глагол"], ["peeped", 7.41, "заглянула"], ["into", 7.85, "в"], ["the", 7.95, "определённый артикль"], ["book", 8.15, "книга"], ["her", 8.31, "её"], ["sister", 8.49, "сестра"], ["was", 8.79, "была"], ["reading,", 8.99, "читала"]]}, {"ru": "…но там не было ни картинок, ни разговоров.", "words": [["but", 9.65, "но"], ["it", 9.85, "она (книга)"], ["had", 9.97, "содержала"], ["no", 10.13, "ни одного"], ["pictures", 10.33, "картинок"], ["or", 10.61, "или"], ["conversations", 10.93, "разговоров"], ["in", 11.33, "в"], ["it,", 11.89, "ней"]]}, {"ru": "«А что толку в книге, — подумала Алиса, — без картинок и разговоров?»", "words": [["“and", 12.55, "и"], ["what", 12.85, "что"], ["is", 13.01, "есть"], ["the", 13.13, "определённый артикль"], ["use", 13.29, "польза, толк"], ["of", 13.49, "от"], ["a", 13.69, "неопределённый артикль"], ["book,”", 13.77, "книга"], ["thought", 14.43, "подумала"], ["Alice", 14.67, "Алиса"], ["“without", 15.39, "без"], ["pictures", 15.75, "картинок"], ["or", 16.37, "или"], ["conversations?”", 16.75, "разговоров"]]}, {"ru": "И она размышляла про себя…", "words": [["So", 19.05, "итак"], ["she", 19.53, "она"], ["was", 19.69, "была"], ["considering", 19.81, "размышляла"], ["in", 20.21, "в"], ["her", 20.53, "её"], ["own", 20.67, "собственном"], ["mind", 20.87, "уме"]]}, {"ru": "…как могла, ведь от жары её клонило в сон и мысли путались…", "words": [["(as", 21.17, "так"], ["well", 21.67, "хорошо"], ["as", 21.81, "как"], ["she", 21.97, "она"], ["could,", 22.09, "могла"], ["for", 22.97, "поскольку"], ["the", 23.05, "определённый артикль"], ["hot", 23.21, "жаркий"], ["day", 23.35, "день"], ["made", 23.63, "заставил"], ["her", 23.89, "её"], ["feel", 24.05, "чувствовать себя"], ["very", 24.29, "очень"], ["sleepy", 24.51, "сонной"], ["and", 24.79, "и"], ["stupid),", 25.09, "отупевшей"]]}, {"ru": "…стоит ли удовольствие от плетения венка из маргариток…", "words": [["whether", 26.17, "ли"], ["the", 26.49, "определённый артикль"], ["pleasure", 26.71, "удовольствие"], ["of", 27.01, "от"], ["making", 27.25, "изготовления"], ["a", 27.45, "неопределённый артикль"], ["daisy-chain", 27.69, "венок из маргариток"]]}, {"ru": "…того, чтобы встать и нарвать цветов…", "words": [["would", 28.41, "бы"], ["be", 28.69, "быть"], ["worth", 28.85, "стоит"], ["the", 29.09, "определённый артикль"], ["trouble", 29.29, "хлопот"], ["of", 29.55, "от"], ["getting", 29.77, "вставать (getting up)"], ["up", 29.93, "вверх"], ["and", 30.25, "и"], ["picking", 30.43, "собирать"], ["the", 30.71, "определённый артикль"], ["daisies,", 30.97, "маргаритки"]]}, {"ru": "…как вдруг прямо рядом с ней пробежал Белый Кролик с розовыми глазами.", "words": [["when", 32.01, "когда"], ["suddenly", 32.27, "вдруг"], ["a", 32.79, "неопределённый артикль"], ["White", 32.99, "белый"], ["Rabbit", 33.25, "кролик"], ["with", 33.55, "с"], ["pink", 33.93, "розовыми"], ["eyes", 34.13, "глазами"], ["ran", 34.59, "пробежал"], ["close", 35.09, "близко"], ["by", 35.45, "рядом с"], ["her.", 35.73, "ней"]]}, {"ru": "В этом не было ничего особенно удивительного…", "words": [["There", 37.21, "в обороте there was"], ["was", 37.73, "было"], ["nothing", 37.83, "ничего"], ["so", 38.07, "так"], ["very", 38.33, "очень"], ["remarkable", 38.61, "удивительного"], ["in", 39.13, "в"], ["that;", 39.49, "этом"]]}, {"ru": "…и Алисе совсем не показалось необычным…", "words": [["nor", 40.09, "и не"], ["did", 40.35, "вспомогательный глагол"], ["Alice", 40.63, "Алиса"], ["think", 40.83, "думать"], ["it", 41.17, "это"], ["so", 41.35, "настолько"], ["very", 41.57, "очень"], ["much", 41.93, "много"], ["out", 42.19, "вне"], ["of", 42.49, "из"], ["the", 42.61, "определённый артикль"], ["way", 42.75, "обычного порядка (out of the way)"]]}, {"ru": "…услышать, как Кролик говорит сам себе…", "words": [["to", 42.99, "частица перед глаголом"], ["hear", 43.63, "услышать"], ["the", 43.81, "определённый артикль"], ["Rabbit", 43.97, "кролик"], ["say", 44.23, "сказать"], ["to", 44.45, "к"], ["itself,", 44.63, "самому себе"]]}, {"ru": "«Ах, боже мой! Боже мой! Я же опоздаю!»", "words": [["“Oh", 45.25, "ах"], ["dear!", 45.77, "боже мой (oh dear)"], ["Oh", 46.37, "ах"], ["dear!", 46.49, "боже мой (oh dear)"], ["I", 47.13, "я"], ["shall", 47.39, "вспомогательный глагол будущего времени"], ["be", 47.53, "быть"], ["late!”", 47.63, "поздно, с опозданием"]]}];
+const sampleWords = excerpt.flatMap(group => group.words.map(([text, start, ru]) => ({ text, start, ru, group })));
+const sample = document.createElement('audio');
+sample.hidden = true; document.body.appendChild(sample);
+sample.preload = 'none';
+sample.src = 'assets/home/alice.mp3';
+const homeIcon = name => `<img src="assets/home/icon${name}.svg" alt="">`;
+function sampleHTML() {
+  const words = sampleWords.map(({text}, i) => {
+    const initial = text === 'tired';
+    return `<button class="demo-word${initial ? ' active' : ''}" data-word="${i}">${initial ? '<em>tired</em>' : esc(text)}</button>`;
+  });
+  return `<section class="hero demo" aria-label="Отрывок из книги"><div class="hero-in">
+    <div class="hero-q lyr" id="demo" lang="en"><div class="hl">${words.join(' ')}</div></div>
+    <span class="hero-pic"><img src="assets/home/alice.jpg" alt=""></span>
+    <div class="hero-b"><button class="hero-t" id="sample-info"><b lang="en">Alice in Wonderland</b><small>Пробный отрывок<span> · 1 мин</span></small></button>
+    <button class="play" id="sample-play" aria-label="Слушать отрывок">${PP}</button></div></div></section>`;
+}
+function welcomeHTML() {
+  return `<section class="welcome">
+    <div class="welcome-intro"><button id="e-lib" class="welcome-art" aria-label="Открыть библиотеку" title="Открыть библиотеку" ${catalog.length ? '' : 'disabled'}>${['dream','holmes','taxi'].map(k => `<img src="assets/home/${k}.jpg" alt="">`).join('')}</button>
+    <h2>Ваш английский</h2><p>На любимых книгах, статьях и подкастах</p></div>
+    <div class="welcome-actions"><button class="btn primary" id="e-add">${I.plus} Добавить материал</button>
+    <div class="welcome-links">
+      ${wordsCfg().code ? '' : `<button class="restore" id="e-in" aria-label="Войти в Homewords">${I.user} Войти</button>`}
+      ${vocab.length ? '' : `<button class="restore" id="e-copy">${homeIcon('box')} Восстановить из копии</button>`}
+    </div></div>
+  </section>`;
+}
+function sampleWordSheet(index) {
+  const {text, ru, group} = sampleWords[index], word = bareWord(text);
+  const sentence = group.words.map(w => w[0]).join(' ') + (group.ru.endsWith('…') ? '…' : '');
+  const saved = findVocab(word);
+  openSheet('Alice in Wonderland', `<button class="sample-word" lang="en" aria-label="Произнести ${esc(word)}">${esc(word)}${homeIcon('speaker')}</button>
+    <div class="sample-translation">${esc(ru)}</div><p lang="en">${esc(sentence)}</p><p>${esc(group.ru)}</p>
+    <button class="btn primary sample-save">${saved ? I.markOn + ' В словаре' : I.mark + ' Сохранить в словарь'}</button>`, box => {
+    box.classList.add('sample');
+    box.querySelector('h3').insertAdjacentHTML('afterbegin','<img src="assets/home/alice.jpg" alt="">');
+    const speaker = box.querySelector('.sample-word');
+    speaker.onclick = () => speak(word, speaker);
+    box.querySelector('.sample-save').onclick = async e => {
+      if (saved) return vocabSheet(saved);
+      const button = e.currentTarget; button.disabled = true;
+      const entry = {id:newId('w'),word,lemma:word,translation_ru:ru,sentence,manual:true,pos:'',meaning_en:'',example:'',note:'',added:Date.now(),due:Date.now(),reps:0};
+      vocab.unshift(entry); setKnown(word, false);
+      try { await saveVocab(); if (button.isConnected) { closeSheet(); toast('Слово в словаре'); } }
+      catch { vocab = vocab.filter(v => v !== entry); rebuildVocabSet(); button.disabled = false; toast('Не удалось сохранить слово'); }
+    };
+  });
+}
+function showSampleWord(node) {
+  const track = node.parentElement, line = parseFloat(getComputedStyle(track).lineHeight);
+  track.querySelector('.active')?.classList.remove('active'); node.classList.add('active');
+  // Keep the current word above the fade, including after a width change.
+  const row = Math.round((node.offsetTop - track.firstElementChild.offsetTop) / line);
+  track.style.transform = `translateY(${-Math.max(0,row-2)*line}px)`;
+}
+function syncSample() {
+  const play = $('#sample-play'); if (!play) return;
+  play.classList.toggle('on', !sample.paused);
+  play.setAttribute('aria-label', sample.paused ? 'Слушать отрывок' : 'Пауза');
+  play.closest('.hero').style.setProperty('--home-progress', pct(sample.ended || !sample.duration ? 0 : sample.currentTime/sample.duration) + '%');
+  const track = $('#demo .hl');
+  const index = sample.ended || !sample.currentTime ? sampleWords.findIndex(w => w.text === 'tired') : Math.max(0,sampleWords.findLastIndex(w => w.start <= sample.currentTime));
+  if (track.children[index] && !track.children[index].classList.contains('active')) showSampleWord(track.children[index]);
+}
+// The native timeupdate event can skip short words. Only redraw when the word changes.
+let sampleFrame;
+function followSample() {
+  if (sample.paused || !$('#demo')) return;
+  const next = $('#demo .active')?.nextElementSibling;
+  if (next && sampleWords[next.dataset.word].start <= sample.currentTime) syncSample();
+  sampleFrame = requestAnimationFrame(followSample);
+}
+sample.addEventListener('play', () => { cancelAnimationFrame(sampleFrame); syncSample(); followSample(); });
+for (const name of ['pause','timeupdate','ended']) sample.addEventListener(name,syncSample);
+function bindSample() {
+  $('#demo').onfocusin = e => {
+    if (e.target.matches('[data-word]:focus-visible')) { sample.pause(); showSampleWord(e.target); }
   };
-  if (calm.matches) step(6); else demoT = setTimeout(step, 700, 0);
+  $('#demo').onclick = e => {
+    const node = e.target.closest('[data-word]'); if (!node) return;
+    sample.pause(); showSampleWord(node); sampleWordSheet(+node.dataset.word);
+  };
+  $('#sample-info').onclick = () => {
+    sample.pause(); const c = catalog.find(x => x.id === 'alice');
+    if (c) libSheet(c); else toast('Полная книга доступна при подключении к интернету');
+  };
+  $('#sample-play').onclick = () => {
+    if (!sample.paused) return sample.pause();
+    clip.pause(); window.speechSynthesis?.cancel();
+    sample.play().catch(e => { if (e.name !== 'AbortError') toast('Не получилось включить отрывок'); });
+  };
+  syncSample();
 }
 const firstTone = () => catalog.find(c => c.id === 'alice')?.tone || toneFrom(262, 285);   // the colour of an empty shelf
 
-const mixHex = (p, q, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(p.slice(i, i + 2), 16) * k + parseInt(q.slice(i, i + 2), 16) * (1 - k)).toString(16).padStart(2, '0')).join('');
-// the page itself has a breath of the book's colour: one corner at the top, one at the bottom
-let washed = null, washBar = '';
-function paintWash(t = washed) {
-  if (!t) return; washed = t;
-  const [, [c2, h2], [c3, h3], [c4, h4]] = t.map(x => { const [, a, b] = hexLab(x); return [Math.hypot(a, b), Math.atan2(b, a) * 180 / Math.PI]; }), dark = isDark();
-  const [a, z] = dark ? [oklch(.292, Math.min(.11, c2 * .54), h2), oklch(.265, Math.min(.09, c2 * .46), h2)] : [oklch(.93, Math.min(.044, c4 * .8), h4), oklch(.908, Math.min(.048, c3 * .3), h3)], s = $('#wash').style;
-  s.setProperty('--wa', a); s.setProperty('--wz', z);
-  washBar = mixHex(a, css('--wb'), .46); barTint();   // the status bar takes what the middle of the top edge has
-}
-
-/* ---------- the plate of acrylic ----------
-   The sheet is thick: what stands behind it turns blue, moves a little aside under the edge and bends in long soft waves. Every cover is painted once and then only moved */
-const SHELF = { n: 3, w: 0, h: 0, y: 0 };   // how many books, the size of a cover and the height at which the plate begins
+const SHELF = { n: 3, w: 0, h: 0 };
 // three covers stand between the two lines of the text. When there are more, they are a little smaller, and the fourth looks out
 function fitShelf(n = SHELF.n) {
-  const s = document.documentElement.style, w = innerWidth - 2 * px('--x-text'), gap = px('--s3'), many = (SHELF.n = n) > 3, bw = SHELF.w = clamp(Math.floor((w - 2 * gap - (many ? px('--s10') : 0)) / 3), px('--bk-min'), px('--bk-max')), bh = SHELF.h = Math.round(bw * 1.4), by = SHELF.y = Math.round(bh * .635);
-  for (const [k, v] of [['--bw', bw], ['--bh', bh], ['--by', by], ['--bs', many ? gap : clamp((w - 3 * bw) / 2, gap, gap + 1)], ['--vh', document.documentElement.clientHeight]]) s.setProperty(k, v + 'px');
+  const s = document.documentElement.style, w = innerWidth - 2 * px('--x-text'), gap = px('--s3'), many = (SHELF.n = n) > 3, bw = SHELF.w = clamp(Math.floor((w - 2 * gap - (many ? px('--s10') : 0)) / 3), px('--bk-min'), px('--bk-max')), bh = SHELF.h = Math.round(bw * parseFloat(css('--shelf-cover-ratio')));
+  for (const [k, v] of [['--bw', bw], ['--bh', bh], ['--bs', many ? gap : clamp((w - 3 * bw) / 2, gap, gap + 1)], ['--vh', document.documentElement.clientHeight]]) s.setProperty(k, v + 'px');
 }
-const rgb = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
-const LIN = Float32Array.from({ length: 256 }, (_, v) => unGamma(v)), GAM = Uint8ClampedArray.from({ length: 4097 }, (_, i) => 255 * gamma(i / 4096));
-const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-// where the picture of a cover lies on the shelf: the whole height is seen, the sides are cut
 const coverFit = (nw, nh, x = .5) => { const { w, h } = SHELF, k = Math.max(w / nw, h / nh); return { k, left: (nw * k - w) * x }; };
-async function paintCover(x) {
-  const { w: W, h: H, y: Y } = SHELF, K = 3, M = px('--s2'), h = H - Y, c = rgb(css('--pc')), deep = rgb(css('--pd')), sh = css('--ps'), src = canvasOf(W * K, H * K), g = src.getContext('2d', { willReadFrequently: true });
-  if (x.src) { const img = new Image(); img.src = x.src; await img.decode(); const nw = img.naturalWidth, nh = img.naturalHeight, f = coverFit(nw, nh, x.x); g.imageSmoothingQuality = 'high'; g.drawImage(img, f.left / f.k, 0, W / f.k, H / f.k, 0, 0, W * K, H * K); }
-  else { const q = g.createLinearGradient(0, 0, 0, H * K); q.addColorStop(0, mixHex(x.tone[0], x.tone[1], .55)); q.addColorStop(1, x.tone[1]); g.fillStyle = q; g.fillRect(0, 0, W * K, H * K); }
-  const S = g.getImageData(0, 0, W * K, H * K).data, sw = W * K, sy = H * K, ow = (W + 2 * M) * K, oh = (h + M) * K, out = new ImageData(ow, oh), O = out.data, P = toLab(...c), D = toLab(...deep), ph = [...x.id].reduce((n, q) => n + q.charCodeAt(0), 0) * 1.3;
-  for (let j = 0; j < oh; j++) {
-    const py = j / K, t = py / h, dx = 1.2 * Math.sin(t * 4.4 + ph) * Math.min(1, t * 3) - 3 * Math.max(0, 1 - t) ** 1.6, dy = 1.2 * (1 - t);
-    for (let i = 0; i < ow; i++) {
-      const px = i / K - M, ux = px - dx, uy = py - .96 * Math.sin(px / W * 5.2 + ph * 1.7) * t + dy, a = Math.min(1, Math.min(ux, W - ux, h - uy) * K + .5); if (a <= 0) continue;
-      const fx = clamp(ux * K - .5, 0, sw - 1.001), fy = clamp((uy + Y) * K - .5, 0, sy - 1.001), x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0, q = (y0 * sw + x0) * 4, n = q + sw * 4, w0 = (1 - tx) * (1 - ty), w1 = tx * (1 - ty), w2 = (1 - tx) * ty, w3 = tx * ty;
-      const r = LIN[S[q] * w0 + S[q + 4] * w1 + S[n] * w2 + S[n + 4] * w3 + .5 | 0], e = LIN[S[q + 1] * w0 + S[q + 5] * w1 + S[n + 1] * w2 + S[n + 5] * w3 + .5 | 0], b = LIN[S[q + 2] * w0 + S[q + 6] * w1 + S[n + 2] * w2 + S[n + 6] * w3 + .5 | 0];
-      const l = Math.cbrt(.4122214708 * r + .5363325363 * e + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * e + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * e + .6299787005 * b);
-      // dark parts turn deep blue, light ones take the colour of the sheet, and a part of the picture's own hue stays
-      const u = clamp((.2104542553 * l + .793617785 * m - .0040720468 * s - .2) / .76, 0, 1) ** 1.25, R = r * LIN[c[0]], E = e * LIN[c[1]], B = b * LIN[c[2]];
-      const l2 = Math.cbrt(.4122214708 * R + .5363325363 * E + .0514459929 * B), m2 = Math.cbrt(.2119034982 * R + .6806995451 * E + .1073969566 * B), s2 = Math.cbrt(.0883024619 * R + .2817188376 * E + .6299787005 * B);
-      const da = D[1] + (P[1] - D[1]) * u, db = D[2] + (P[2] - D[2]) * u, v = fromLab(D[0] + (P[0] - D[0]) * u, da + (1.9779984951 * l2 - 2.428592205 * m2 + .4505937099 * s2 - da) * .4, db + (.0259040371 * l2 + .7827717662 * m2 - .808675766 * s2 - db) * .4), z = (j * ow + i) * 4;
-      O[z] = GAM[clamp(v[0], 0, 1) * 4096 | 0]; O[z + 1] = GAM[clamp(v[1], 0, 1) * 4096 | 0]; O[z + 2] = GAM[clamp(v[2], 0, 1) * 4096 | 0]; O[z + 3] = 255 * a;
-    }
-  }
-  const low = canvasOf(ow, oh); low.getContext('2d').putImageData(out, 0, 0);
-  const cv = canvasOf(ow, (H + M) * K), d = cv.getContext('2d'), r = px('--r-mark') * K, L = M * K, T = Y * K;
-  d.save(); d.beginPath(); d.rect(0, T, ow, oh); d.clip(); d.shadowColor = sh; d.shadowBlur = 5 * K; d.shadowOffsetX = 2.4 * K; d.shadowOffsetY = -.6 * K; d.drawImage(low, 0, T); d.restore();
-  d.beginPath(); d.moveTo(L, T); d.lineTo(L, r); d.arcTo(L, 0, L + r, 0, r); d.lineTo(L + sw - r, 0); d.arcTo(L + sw, 0, L + sw, r, r); d.lineTo(L + sw, T); d.closePath(); d.clip(); d.drawImage(src, 0, 0, sw, T, L, 0, sw, T);
-  cv.setAttribute('aria-hidden', 'true'); return cv;
-}
-
 // what stands there: a book on its way, the ones you are in, the library, and at the end the finished ones
 function shelfList(hero) {
   const mine = onShelf().filter(b => b !== hero), busy = importing?.at !== 'more' && importing;
@@ -1906,26 +2100,17 @@ function shelfList(hero) {
     ...mine.filter(finished).map(of)];
 }
 const MARK = { load: ic('<path d="M12 4v13M6.5 11.5 12 17l5.5-5.5"/>', 1, 2.6), done: ic('<path d="M5.5 12.5l4.3 4.3L18.5 8"/>', 1, 2.8) };
-const shelfHead = (n, hero) => importing && importing.at !== 'more' ? [importing.at === 'own' ? 'Добавляю, не закрывайте' : 'Скачиваю книгу', impText()] : hero ? ['На полке', n ? `${n} ${plural(n, 'книга', 'книги', 'книг')}` : ''] : ['Начните с одной из этих книг', ''];
+const shelfHead = (n, hero, suggested) => importing && importing.at !== 'more' ? [importing.at === 'own' ? 'Добавляю, не закрывайте' : 'Скачиваю книгу', impText()] : hero ? [suggested ? 'Из библиотеки' : 'На полке', n ? `${n} ${plural(n, 'книга', 'книги', 'книг')}` : ''] : ['Начните с одной из этих книг', ''];
 function shelfHTML(list, hero) {
-  const [name, note] = shelfHead(list.length, hero);
-  return `<section class="shelf" aria-labelledby="sf-t"><div class="sf-h"><h2 id="sf-t">${name}</h2><span id="imp-t">${note}</span></div><div class="sf"><i class="sf-p"></i><div class="sf-l${list.length > 3 ? ' more' : ''}">${list.map(x =>
-    `<button class="bk" data-id="${x.id}" data-tone="${x.id}" style="${toneCSS(x.tone)}" aria-label="${esc(`${x.title}: ${x.say}`)}"><i></i>${x.src ? '' : `<b>${esc(x.title)}</b>`}${x.mark ? `<span class="bk-m"${x.mark === 'busy' ? ' id="imp"' : ''}>${x.mark === 'busy' ? ring(impP()) : MARK[x.mark]}</span>` : ''}</button>`).join('')}</div><i class="sf-r"></i></div></section>`;
+  const [name, note] = shelfHead(list.length, hero, list.every(x => catalog.some(c => c.id === x.id)));
+  return `<section class="shelf" aria-labelledby="sf-t"><div class="sf-h"><h2 id="sf-t">${name}</h2><span id="imp-t">${note}</span></div><div class="sf"><div class="sf-l${list.length > 3 ? ' more' : ''}">${list.map(x =>
+    `<button class="bk" data-id="${x.id}" data-tone="${x.id}" style="${toneCSS(x.tone)}" aria-label="${esc(`${x.title}: ${x.say}`)}">
+      <span class="cov" aria-hidden="true">${x.src ? `<img src="${esc(x.src)}" alt="" style="object-position:${pct(x.x ?? .5)}% center">` : `<span class="ph">${coverInitial(x.title)}</span>`}
+      ${x.mark ? `<span class="bk-m"${x.mark === 'busy' ? ' id="imp"' : ''}>${x.mark === 'busy' ? ring(impP()) : MARK[x.mark]}</span>` : ''}</span>
+      <span class="shelf-title" dir="auto">${esc(x.title)}</span>
+    </button>`).join('')}</div></div></section>`;
 }
-let shelfNow = [], paintRun = 0; const painted = new Map();
-async function paintShelf() {
-  const run = ++paintRun, dark = isDark(), todo = [];
-  const put = (el, cv) => { el.querySelector('canvas')?.remove(); el.firstElementChild.after(cv); };
-  for (const x of shelfNow) {
-    const el = $(`.bk[data-id="${x.id}"]`), key = [x.id, x.ver, x.x, SHELF.w, dark, x.src ? '' : x.tone[0]].join('|'); if (!el) continue;
-    if (painted.has(key)) put(el, painted.get(key)); else todo.push([el, x, key]);
-  }
-  for (const [el, x, key] of todo) {
-    const cv = await paintCover(x).catch(() => null); if (!cv) continue;
-    if (painted.size > 40) painted.clear(); painted.set(key, cv);
-    if (run !== paintRun) return; const fresh = !el.querySelector('canvas'); put(el, cv); if (fresh) anim(cv, [{ opacity: 0 }, { opacity: 1 }], MS.tap, 'linear');
-  }
-}
+let shelfNow = [];
 function renderBooks() {
   swap?.end();
   const m = $('#view'), hero = heroBook(), list = shelfList(hero), x = $('.sf-l')?.scrollLeft || 0, was = shelfNow[0]?.id;
@@ -1933,20 +2118,46 @@ function renderBooks() {
   let warn = persistent ? '' : '<div class="warn">Браузер не даёт сохранить книги: они пропадут после закрытия страницы.</div>';
   if (iOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
     warn += '<div class="warn"><b>Сначала установите приложение.</b> В Safari откройте меню, нажмите «Поделиться», затем «На экран „Домой“», и дальше открывайте с иконки. У Safari и приложения разные полки.</div>';
-  const row = (id, icon, name, note) => `<button class="row" id="${id}"><span class="cov add">${icon}</span><span class="tx1"><b>${name}</b><small>${note}</small></span></button>`;
-  const own = hero ? '' : `<div class="col">${row('e-add', I.plus, 'Своя книга', 'MP3 с телефона, текст расшифруется на месте')}${wordsCfg().code ? '' : row('e-in', I.user, 'Войти', 'слова и уроки по главам с другого устройства')}${vocab.length ? '' : row('e-copy', I.box, 'Восстановить из копии', 'если приложение уже было на другом телефоне')}</div>`;
-  m.innerHTML = (hero ? heroHTML(hero) : `<section class="hero demo" style="${toneCSS(firstTone())}"><i class="glow"></i><div class="hero-in tone">${LIVE}<button class="hero-q lyr" id="demo" aria-label="${DEMO.join(' ')} Показать ещё раз"></button><div class="demo-c">Книга звучит, и слова загораются вслед за голосом. Тап по любому слову даёт перевод, сохранённые слова приходят в карточках.</div></div></section>`) +
-    `<div class="col">${lessonsRow()}${warn || nudgeHTML()}</div>${list.length || !catalogOver ? shelfHTML(list, hero) : ''}${own}`;
-  shelfNow = list; fitShelf(list.length); const L = $('.sf-l'), H = $('.hero'), sh = $('.shelf');
-  m.style.setProperty('--nh', hero && sh ? sh.offsetTop - H.offsetTop - H.offsetHeight + 'px' : '0px');   // a reminder between the card and the shelf takes its height from the card
+  const first = !hero && !importing;
+  if (!first) sample.pause();
+  m.classList.toggle('importing-first', !hero && !first);
+  const lessons = lessonsRow();
+  m.innerHTML = (hero ? heroHTML(hero) : first ? sampleHTML() : '') +
+    `<div class="col">${lessons}${warn || nudgeHTML()}</div>` +
+    (first ? welcomeHTML() : list.length || !catalogOver ? shelfHTML(list, hero) : '');
+  shelfNow = list; fitShelf(list.length); const L = $('.sf-l');
+
   if (L && was === list[0]?.id) L.scrollLeft = x;
   m.querySelectorAll('.bk').forEach((el, i) => el.onclick = () => list[i].tap?.());
-  $('#e-add')?.addEventListener('click', addSheet); $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge(); $('#b-les')?.addEventListener('click', lessonsSheet); $('#e-in')?.addEventListener('click', () => homeSheet());
-  paintShelf(); paintWash(hero ? toneOf(hero) : firstTone());
-  if (hero) bindHero(hero); else { heroShown = null; $('#demo').onclick = demoHero; demoHero(); }
+  $('#e-add')?.addEventListener('click', addSheet); $('#e-copy')?.addEventListener('click', () => $('#f-copy').click()); bindNudge();
+  $('#b-les')?.addEventListener('click', lessonsSheet);
+  $('#e-in')?.addEventListener('click', () => homeSheet());
+  $('#e-lib')?.addEventListener('click', () => chooseLibrary());
+  if (hero) bindHero(hero); else { heroShown = null; if (first) bindSample(); }
+}
+// Preview the first lines without starting the player, selecting a word or changing the bookmark.
+async function previewOpening(b, node) {
+  if (node.textContent) return;
+  const limit = 72;
+  const words = b === cur && tr ? tr.words.slice(0, limit).map(w => w.w) : [];
+  if (!words.length) {
+    const file = await getFile(b.parts[0].tr).catch(() => null);
+    for (const segment of file?.s || []) {
+      for (const [word] of segment[2].slice(0, limit - words.length)) words.push(word);
+      if (words.length >= limit) break;
+    }
+  }
+  if (!node.isConnected) return;
+  if (words.length) { node.textContent = joinWords(words); return; }
+  const button = node.parentElement;
+  button.className = 'hero-q name'; button.closest('.hero-in').classList.add('by-title');
+  node.textContent = b.title; $('#h-open b').textContent = authorOf(b) || 'Аудио';
 }
 function bindHero(b) {
   heroShown = b; heroC = null;
+  const preview = $('#hero-t.preview span');
+  if (preview) previewOpening(b, preview);
+  $('.hero').style.setProperty('--home-progress', pct(b.pos.t / (b.parts[b.pos.part]?.duration || Infinity)) + '%');
   for (const id of ['#hero-q', '#hero-t', '#h-open', '#h-pic']) $(id)?.addEventListener('click', () => openBook(b));
   $('#h-play').onclick = () => playBook(b);
   syncHero(true); heroIO?.disconnect(); heroIO?.observe($('#h-play'));
@@ -1954,10 +2165,10 @@ function bindHero(b) {
 // only the card: the shelf below keeps its place and pictures
 function drawHero() {
   swap?.end();
-  const el = $('.hero'), b = heroBook(), named = !!$('#hero-t'); if (!el || !b) return;
+  const el = $('.hero'), b = heroBook(), named = !!$('#hero-t.name'); if (!el || !b) return;
   const t = document.createElement('template'); t.innerHTML = heroHTML(b);
   const old = el.querySelector('.cov'), fresh = t.content.firstElementChild; fresh.querySelector('.cov').replaceWith(old); fresh.querySelector('.live').replaceWith(el.querySelector('.live')); el.replaceWith(fresh); bindHero(b);
-  if (named !== !!$('#hero-t')) anim(fresh.querySelector('.hero-q'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], MS.move);
+  if (named !== !!$('#hero-t.name')) anim(fresh.querySelector('.hero-q'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], MS.move);
 }
 // "11 minutes left" counts down while the book plays
 let noteAt = 0;
@@ -1970,9 +2181,9 @@ function noteTick(now) {
 /* ---------- a book is taken from the shelf ----------
    Its cover grows into the large card, the card that lay there becomes a cover and goes to its place on the shelf, the rest move up */
 let swap = null;
-// the same card, made as small as the cover at r and cut to the part of it that stands above the plate
+// the same card, made as small as the cover at r with its full cover visible
 function asCover(box, img, r, x) {
-  const { w: W, y: Y } = SHELF, nw = img?.naturalWidth, f = nw && coverFit(nw, img.naturalHeight, x), k = nw ? f.k / (box.width / nw) : W / box.width, tx = r.left - (f?.left || 0) - box.left, left = (r.left - box.left - tx) / k;
+  const { w: W, h: Y } = SHELF, nw = img?.naturalWidth, f = nw && coverFit(nw, img.naturalHeight, x), k = nw ? f.k / (box.width / nw) : W / box.width, tx = r.left - (f?.left || 0) - box.left, left = (r.left - box.left - tx) / k;
   return { transform: `translate(${tx}px,${r.top - box.top}px) scale(${k})`, clipPath: `inset(0px ${box.width - left - W / k}px ${Math.max(0, box.height - Y / k)}px ${left}px round ${px('--r-mark') / k}px)` };
 }
 async function take(b) {
@@ -1988,7 +2199,7 @@ async function take(b) {
   const go = (e, p, q, f = 0, t = 1, ease = SPRING) => e && list.push(e.animate([p, q], { delay: T * f, duration: T * (t - f), easing: ease, fill: 'both' })), fade = (e, p, q, f, t) => go(e, { opacity: p }, { opacity: q }, f, t, 'linear');
   // on the card the picture melts into the colour, on the shelf it does not: a clean copy of the cover hides the difference
   const plain = (host, img, b, w) => {
-    const e = document.createElement(img ? 'span' : 'div'); e.className = img ? 'hero-pl' : 'hero-pl bk'; if (img) e.append(img); else { e.innerHTML = `<i></i><b>${esc(b.title)}</b>`; e.style.cssText = `transform-origin:0 0;transform:scale(${w / SHELF.w})`; }
+    const e = document.createElement(img ? 'span' : 'div'); e.className = img ? 'hero-pl' : 'hero-pl bk'; if (img) e.append(img); else { e.innerHTML = `<span class="cov"><span class="ph">${coverInitial(b.title)}</span></span>`; e.style.cssText = `transform-origin:0 0;transform:scale(${w / SHELF.w})`; }
     host.querySelector('.hero-pic').after(e); junk.push(e); return e;
   };
   const [big, clean] = pics; if (big) next.querySelector('.hero-pic img').replaceWith(big);
@@ -2095,6 +2306,8 @@ audio.addEventListener('timeupdate', () => {
   const now = Date.now();
   if (!audio.paused) { if (lastTick) addPractice(Math.min(now - lastTick, 5000) / 1000); lastTick = now; cur.last = now; }
   cur.pos.t = audio.currentTime;
+  if (heroShown === cur && !readerOpen() && curTab === 'books')
+    $('.hero')?.style.setProperty('--home-progress', pct(cur.pos.t / (partDur() || Infinity)) + '%');
   if (now - lastSave > 4000) { lastSave = now; save(); }
   if (!raf || document.hidden) tick();
 });
@@ -2131,7 +2344,7 @@ function mediaMeta() {
 // every play button on screen shows the same state
 function playIcon() {
   const on = playing(); document.body.classList.toggle('sound', !audio.paused);
-  for (const b of $$('.play')) { b.classList.toggle('on', on && !(b.id === 'h-play' && heroShown !== cur)); b.setAttribute('aria-label', b.classList.contains('on') ? 'Пауза' : 'Слушать'); }
+  for (const b of $$('.play:not(#sample-play)')) { b.classList.toggle('on', on && !(b.id === 'h-play' && heroShown !== cur)); b.setAttribute('aria-label', b.classList.contains('on') ? 'Пауза' : 'Слушать'); }
 }
 // play [start, end] of the current part on the main player
 function playRange(start, end, rate) {
@@ -2389,7 +2602,10 @@ function textStyle() {
   fitShelf();
   if (lsGet('et-font') === 'ui') s.setProperty('--read-font', 'var(--ui)'); else s.removeProperty('--read-font');
 }
-textStyle(); addEventListener('resize', () => { const was = SHELF.w; textStyle(); if (was !== SHELF.w && curTab === 'books') paintShelf(); });
+textStyle(); addEventListener('resize', () => {
+  textStyle(); const word = $('#demo .active'); if (word) showSampleWord(word);
+  if ($('#hero-q')) { heroC = null; syncHero(true); }
+});
 let dockAt = 0, seeking = false, readMoved = false, partStats = null;
 function openReader(from) {
   if (readerOpen()) return renderReader();
@@ -2641,7 +2857,7 @@ function firstVisibleSeg() {
   return -1;
 }
 // Android paints its status bar in the colour of the page
-const barTint = () => { const c = readerOpen() ? cur?.mode !== 'read' ? quiet(toneOf(cur))[0] : '' : curTab === 'books' ? washBar : ''; document.documentElement.style.setProperty('--bar', c); };
+const barTint = () => { const c = readerOpen() ? cur?.mode !== 'read' ? quiet(toneOf(cur))[0] : '' : curTab === 'books' && $('.hero') ? css('--sun') : ''; document.documentElement.style.setProperty('--bar', c); };
 function showMode() {
   const read = cur.mode === 'read';
   $('#reader').classList.toggle('song', !read); $('#tx').classList.toggle('reading', read); $('#r-bottom').classList.toggle('read', read);
@@ -4379,6 +4595,7 @@ function settingsSheet() {
     ${swHTML('s-auto', 'Расшифровывать на ходу', 'в книгах без текста он появляется чуть впереди того места, где вы слушаете', lsGet('et-asr-auto') !== '0')}${fineOk ? optHTML('asr', '', 'Распознавание', { val: asrName() === 'fine' ? 'точное' : 'быстрое' }) : ''}
     <div class="sub">Данные</div>
     ${optHTML('words', '', 'Один вход с Homewords', { val: wordsCfg().code ? 'вы вошли' : 'войти' })}${optHTML('copy', '', 'Резервная копия', { val: lastCopy() ? dayName(lastCopy()) : 'ещё не делали' })}`, el => {
+    el.classList.add('settings');
     const on = (a, f) => { el.querySelector(`[data-a=${a}]`).onclick = f; };
     el.querySelector('#s-auto').onclick = e => { const v = lsGet('et-asr-auto') === '0'; lsSet('et-asr-auto', v ? '1' : '0'); setSw(e.currentTarget, v); };
     bindTheme(el); if (fineOk) on('asr', () => modelSheet(me));

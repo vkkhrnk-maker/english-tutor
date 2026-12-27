@@ -8,6 +8,7 @@
 Версия кэша в sw.js обновляется автоматически, чтобы телефон подхватил новую сборку.
 """
 import hashlib
+import json
 import pathlib
 import re
 import sys
@@ -65,6 +66,9 @@ def off_tokens(text):
 
 
 src = (ROOT / "src" / "tutor.html").read_text(encoding="utf-8")
+# Use the same sample for the first launch without a connection.
+sample = json.loads((ROOT / 'src/alice.json').read_text(encoding='utf-8'))
+src = src.replace('/* ALICE_SAMPLE */ []', json.dumps(sample, ensure_ascii=False).replace('<', r'\u003c'))
 if missed := off_tokens(src):
     print(f"Мимо токенов: {len(missed)}. Сборка не сделана, правила в DESIGN.md")
     sys.exit("\n".join(f"  src/tutor.html:{n}  {what}: {where[:110]}" for n, what, where in missed))
@@ -128,6 +132,10 @@ html = HEAD + head_part.strip() + "\n</head>\n<body>\n" + body_part.strip() + "\
 
 sw_path = ROOT / "sw.js"
 sw = sw_path.read_text(encoding="utf-8")
-version = hashlib.sha1(html.encode()).hexdigest()[:10]
+digest = hashlib.sha1(html.encode())
+for asset in sorted((ROOT / "assets/home").iterdir()):
+    if asset.is_file() and not asset.name.startswith("."):
+        digest.update(asset.read_bytes())
+version = digest.hexdigest()[:10]
 sw_path.write_text(re.sub(r"const VERSION = '[^']*';", f"const VERSION = '{version}';", sw), encoding="utf-8")
 print(f"index.html собран, версия кэша {version}")

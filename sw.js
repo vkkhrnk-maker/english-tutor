@@ -1,7 +1,9 @@
 // Офлайн-кэш оболочки приложения. Сами книги лежат в IndexedDB и через этот файл не проходят.
-const VERSION = '5dabf2c76a';
+const VERSION = '3576f26abf';
 const CACHE = `entutor-${VERSION}`;
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'en-frequency.txt', 'vendor/ts-fsrs.mjs', 'vendor/words.mjs', 'vendor/cards.mjs', 'vendor/chapter.mjs'];
+const HOME = ['regular.ttf', 'italic.ttf', 'alice.jpg', 'alice.mp3', 'dream.jpg', 'holmes.jpg', 'taxi.jpg',
+  'iconbook.svg', 'iconbox.svg', 'iconchev.svg', 'iconfiles.svg', 'iconspeaker.svg'];
+const SHELL = [...HOME.map(name => 'assets/home/' + name), 'library/library.json', './', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'en-frequency.txt', 'vendor/ts-fsrs.mjs', 'vendor/words.mjs', 'vendor/cards.mjs', 'vendor/chapter.mjs'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -38,6 +40,21 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  // Safari requests the sample in byte ranges, including when the phone is offline.
+  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('Range') || '');
+  if (range && url.href === new URL('assets/home/alice.mp3', self.registration.scope).href) {
+    e.respondWith(caches.match(url.href).then(async hit => {
+      if (!hit) return fetch(req);
+      const blob = await hit.blob(), start = Number(range[1]);
+      const end = range[2] ? Math.min(Number(range[2]), blob.size - 1) : blob.size - 1;
+      if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${blob.size}` } });
+      return new Response(blob.slice(start, end + 1, 'audio/mpeg'), { status: 206, headers: {
+        'Accept-Ranges': 'bytes', 'Content-Length': String(end - start + 1),
+        'Content-Range': `bytes ${start}-${end}/${blob.size}`
+      } });
+    }));
+    return;
+  }
   // свои файлы и шрифты Google: из кэша, в фоне обновляем
   const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !isFont) return;   // archive.org audio goes straight to IndexedDB
@@ -45,7 +62,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       caches.match(req).then(hit => {
         const net = fetch(req, isFont ? {} : { cache: 'no-cache' }).then(res => {
-          if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+          if (res.status === 200 || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
           return res;
         }).catch(() => hit);
         return hit || net;

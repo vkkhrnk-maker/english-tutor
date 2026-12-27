@@ -128,6 +128,7 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
 """
 
 html = HEAD + head_part.strip() + "\n</head>\n<body>\n" + body_part.strip() + "\n" + TAIL
+html = html.replace("%BUILD%", hashlib.sha1(html.encode()).hexdigest()[:7])   # видна на снимке экрана, если память не отвечает
 (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 sw_path = ROOT / "sw.js"

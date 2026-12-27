@@ -92,6 +92,9 @@
 :root{
   --sun:#ffdf61;--sun-light:#fff2b8;--sun-ink:#1a1919;--sun-note:#64511b;
   --tab-tint:#f8eab1;--sun-glass:rgba(255,255,255,.56);
+  /* верх главной: днём жёлтый, ночью чёрный, жёлтым остаются слово и полоска */
+  --top-bg:var(--sun);--top-paint:var(--sun);--top-ink:var(--sun-ink);--top-note:var(--sun-note);--top-key:var(--sun-ink);--top-on-key:var(--white);
+  --top-glass:var(--sun-glass);--top-solid:var(--sun-light);--top-mark:var(--sun-light);--top-mark-ink:var(--sun-ink);--top-line:var(--sun-light);--top-line-on:var(--sun-note);
   --display:"Instrument Serif",var(--book);--display-size:clamp(34px,10.67vw,44px);
   --display-leading:1.1;--display-track:-.01em;--sheet-word:50px;
   --home-side:max(var(--s5),var(--sl),var(--sr),50% - var(--w-page)/2);
@@ -103,10 +106,18 @@
   --catalog-art:clamp(88px,25vw,112px);--catalog-type:clamp(26px,7vw,32px);
   --fan-image:var(--h-big);--fan-gap:var(--s4);
   --sheet-defocus:blur(var(--s2));--sheet-dim:color-mix(in srgb,var(--scrim) 55%,transparent);
-  --home-mark:var(--sun-light);--home-progress:0%;
+  --home-mark:var(--top-mark);--home-progress:0%;
   /* В долях строки, чтобы при смене кегля граница не пересекала буквы */
   --home-cover:clamp(88px,28vw,128px);--excerpt-height:4.12lh;
   --excerpt-mask:linear-gradient(to bottom,transparent .04lh,#000 .14lh,#000 1.9lh,rgba(0,0,0,.96) 2.15lh,rgba(0,0,0,.84) 2.4lh,rgba(0,0,0,.68) 2.65lh,rgba(0,0,0,.5) 2.9lh,rgba(0,0,0,.34) 3.15lh,rgba(0,0,0,.20) 3.4lh,rgba(0,0,0,.105) 3.65lh,rgba(0,0,0,.04) 3.92lh,transparent 4.12lh);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
+  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
+}}
+:root[data-theme="dark"]{
+  --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
+  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
 }
 @media(max-height:640px){:root{--shelf-cover-ratio:1}}
 @media(min-height:850px) and (min-width:365px){
@@ -287,7 +298,7 @@ main.fit+.foot::before{display:none}
 .mini-in .ib svg{width:var(--i-4);height:var(--i-4)}
 
 /* ---------- главная: карточка книги, которая сейчас в руках. Вместе с полкой занимает ровно экран, поэтому картинка на ней растёт и сжимается (--vh даёт fitShelf) ---------- */
-.hero{position:relative;width:100%;margin:0 auto;background:var(--sun)}
+.hero{position:relative;width:100%;margin:0 auto;background:var(--top-paint)}
 .glow{--g:.42;position:absolute;inset:36% var(--h-play) var(--s4);border-radius:var(--pill);box-shadow:var(--sh-glow) var(--t2);opacity:var(--g)}
 /* the book is in the hands: its place on the shelf stays empty until it is back, there are never two cards of one book */
 .away .hero::before{content:'';position:absolute;inset:0 var(--x-side);border-radius:var(--r-big);background:var(--fill)}
@@ -990,15 +1001,15 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 @media (prefers-reduced-transparency:reduce){:root,.on-song{--glass:var(--sheet)!important;--mat:var(--sheet)!important;--mat-full:var(--sheet)!important}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important}.wbars,.live i{animation:none!important}.rd-bg canvas{animation:none!important}}
 /* Кнопки у краёв, заголовок или цель посередине. */
-.at-books .top{justify-content:center;color:var(--sun-ink);padding-inline:max(var(--x-side),var(--sl),var(--sr),50% - var(--w-page)/2)}
+.at-books .top{justify-content:center;color:var(--top-ink);padding-inline:max(var(--x-side),var(--sl),var(--sr),50% - var(--w-page)/2)}
 .at-books .caps{display:contents}
-.at-books .caps .ib{background:var(--sun-glass);box-shadow:var(--g-rim),var(--home-shadow)}
+.at-books .caps .ib,.at-books .goal:not(.off){background:var(--top-glass);box-shadow:var(--g-rim)}
 .at-books .caps #add-btn{margin-left:auto}
 .at-books .top-t,.at-books .goal:not(.off){display:block;visibility:visible;opacity:1;transform:translateX(-50%);position:absolute;left:50%;top:calc(var(--st) + var(--s2));color:inherit}
-.at-books .goal:not(.off){display:flex;background:var(--sun-glass);--acc-g:var(--sun-ink)}
+.at-books .goal:not(.off){display:flex;--acc-g:var(--top-ink)}
 .at-books .top-t{white-space:nowrap}
 .at-books .goal.off,.at-books .top:has(.goal:not(.off)) .top-t{display:none}
-.at-books .top.under>.edge{display:block;--bg:var(--sun)}
+.at-books .top.under>.edge{display:block;--bg:var(--top-bg)}
 .at-books main{mask-image:none;-webkit-mask-image:none}
 .at-books #view.importing-first{padding-top:var(--top)}
 .at-books .hero~.col{max-width:none;padding-inline:var(--home-side)}
@@ -1008,7 +1019,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .tb-mk{background:var(--tab-tint)}
 /* Сейчас */
 .hero .glow{--g:0}
-.hero .hero-in{display:flex;flex-direction:column;padding:calc(var(--home-top) + var(--s2)) var(--home-side) var(--s5);border-radius:0;background:var(--sun);color:var(--sun-ink);--ink:var(--sun-ink);--ink-2:var(--sun-note);--key:var(--sun-ink);--on-key:var(--white)}
+.hero .hero-in{display:flex;flex-direction:column;padding:calc(var(--home-top) + var(--s2)) var(--home-side) var(--s5);border-radius:0;background:none;color:var(--top-ink);--ink:var(--top-ink);--ink-2:var(--top-note);--key:var(--top-key);--on-key:var(--top-on-key)}
 .hero .live{visibility:hidden}
 .hero .hero-q{font:400 var(--display-size)/var(--display-leading) var(--display);letter-spacing:var(--display-track);min-height:var(--excerpt-height);overflow-wrap:anywhere}
 .hero .hero-q.lyr{width:calc(100% - var(--s2));height:var(--excerpt-height);-webkit-mask-image:var(--excerpt-mask);mask-image:var(--excerpt-mask)}
@@ -1016,8 +1027,8 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .hero .hl{padding:0}
 .hero .hl .sg{margin:0}
 .hero .hl .was{bottom:100%}
-.hero .hero-q .w{display:inline-block;max-width:100%;line-height:1;color:var(--sun-ink);white-space:normal;overflow-wrap:anywhere}
-.hero .lyr .on .w.active,.demo-word.active{color:var(--sun-ink);-webkit-text-fill-color:currentColor;background:var(--home-mark);border-radius:var(--r-s);box-shadow:0 0 0 var(--s0) var(--home-mark);animation:none}
+.hero .hero-q .w{display:inline-block;max-width:100%;line-height:1;color:var(--top-ink);white-space:normal;overflow-wrap:anywhere}
+.hero .lyr .on .w.active,.demo-word.active{color:var(--top-mark-ink);-webkit-text-fill-color:currentColor;background:var(--home-mark);border-radius:var(--r-s);box-shadow:0 0 0 var(--s0) var(--home-mark);animation:none}
 .hero .hero-b{margin-top:var(--s9);padding-left:calc(var(--home-art) + var(--gap-item))}
 .hero .hero-pic{position:absolute;left:var(--home-side);bottom:var(--s5);width:var(--home-art);height:var(--home-art);margin:0;min-height:0;mask-image:none;-webkit-mask-image:none}
 .hero-pic .ph{display:grid}
@@ -1029,13 +1040,13 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .hero-t small{font-size:var(--home-note)}
 @media(max-width:350px){#sample-info small span{display:none}}
 .hero-b .play{width:var(--home-art);height:var(--home-art);box-shadow:var(--home-shadow)}
-.hero::after{content:'';position:absolute;inset:auto 0 0;height:var(--s1);background:linear-gradient(to right,var(--sun-note) var(--home-progress),var(--sun-light) var(--home-progress))}
+.hero::after{content:'';position:absolute;inset:auto 0 0;height:var(--s1);background:linear-gradient(to right,var(--top-line-on) var(--home-progress),var(--top-line) var(--home-progress))}
 .demo-word{display:inline;padding:0;line-height:1;vertical-align:baseline}
 .demo-word em{font-style:normal}
 .demo-word.active em{font-style:italic}
 .hero-b .pp{width:var(--s8)}
 .welcome .btn .i3{width:var(--i-4);height:var(--i-4)}
-.demo-word:focus-visible{outline:var(--s0) solid var(--sun-note);outline-offset:0}
+.demo-word:focus-visible{outline:var(--s0) solid var(--top-note);outline-offset:0}
 .welcome{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:var(--s9) var(--home-side) 0}
 .welcome-intro,.welcome-actions{display:flex;flex-direction:column;align-items:center;width:100%}
 .welcome-art{width:calc(2*var(--fan-shift) + var(--fan-w));height:calc(var(--fan-image) + var(--s4));display:grid;justify-items:center;align-items:start}
@@ -1076,7 +1087,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
   .welcome .btn{grid-column:1/-1;justify-self:center}
   .welcome-links{gap:var(--s4)}
 }
-@media(prefers-reduced-transparency:reduce){.at-books .caps .ib,.at-books .goal:not(.off){background:var(--sun-light)}}
+@media(prefers-reduced-transparency:reduce){.at-books .caps .ib,.at-books .goal:not(.off){background:var(--top-solid)}}
 /* Импорт и перевод в существующей стеклянной шторке */
 .sheet:is(.sources,.settings,.sample,.catalogue:not(.nested)) .sh-bar h3{grid-column:1/3;text-align:left;font-size:var(--f-t2);letter-spacing:var(--ls-title)}
 .sheet:is(.sources,.settings,.catalogue) .sh-bar{padding-top:var(--s4);padding-bottom:var(--s2)}
@@ -1175,16 +1186,20 @@ const I = {
 /* ---------- storage: IndexedDB (books, files, meta) with in-memory fallback ---------- */
 const mem = { books: new Map(), files: new Map(), meta: new Map() };
 let persistent = true;
+// nothing is written until everything has been read: an empty list must never land on top of the saved books and words
+let ready = false, dbStep = 'открытие';
 const dbp = new Promise((res, rej) => {
   try {
     const r = indexedDB.open('entutor', 1);
     r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('books', { keyPath: 'id' }); d.createObjectStore('files'); d.createObjectStore('meta'); };
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    r.onblocked = () => { dbStep = 'открытие, база занята'; }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   } catch (e) { rej(e); }
-}).catch(() => { persistent = false; return null; });
+}).catch(e => { persistent = false; dbStep = 'открытие: ' + (e?.name || e); return null; });
 try { navigator.storage?.persist?.(); } catch {}
 async function op(store, mode, fn) {
+  if (mode === 'readwrite' && !ready) throw new Error('storage is not read yet');
   const db = await dbp;
+  if (!ready && db) dbStep = 'чтение ' + store;
   if (!db) return fn(null, mem[store]);
   return new Promise((res, rej) => {
     const t = db.transaction(store, mode), s = t.objectStore(store);
@@ -1702,6 +1717,7 @@ function drawImport() {
 }
 const startImport = o => { importing = { got: 0, ...o }; if (curTab === 'books' && !opening) render(); };
 async function importFiles(files, folderName) {
+  if (notReady()) return;
   if (importing) { toast('Подождите, добавляю предыдущую книгу'); return; }
   const copy = files.find(f => /\.zip$/i.test(f.name)); if (copy) return openCopy(copy);
   const audios = files.filter(isAudio);
@@ -1865,7 +1881,7 @@ function addSheet() {
     el.querySelector('[data-a=library]')?.addEventListener('click', () => chooseLibrary(addSheet));
   });
 }
-$('#add-btn').onclick = () => curTab === 'vocab' ? cardForm() : addSheet();
+$('#add-btn').onclick = () => notReady() || (curTab === 'vocab' ? cardForm() : addSheet());
 let dragDepth = 0;
 const dropOff = () => { dragDepth = 0; document.body.classList.remove('dropping'); };
 addEventListener('dragenter', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); dragDepth++; document.body.classList.add('dropping'); } });
@@ -1897,12 +1913,23 @@ function counters() {
   if (d > dueShown && dueShown >= 0) anim(el, [{ transform: 'scale(.5)' }, { transform: 'scale(1.25)' }, { transform: 'none' }], MS.big);
   dueShown = d;
 }
+// the storage has not answered: the reason, a way to try again and the build, so that a screenshot tells everything
+const BUILD = '%BUILD%';
+let bootLate = false;
+function drawBoot() {
+  if (!bootLate) return;
+  $('#view').innerHTML = `<div class="pg"><div class="warn" id="boot"><b>Память приложения не отвечает</b><p>Книги и слова хранятся в ней, поэтому пока их не видно. Закройте приложение совсем и откройте снова. Если не поможет, перезагрузите телефон. Приложение не удаляйте: вместе с ним удалятся книги.</p>
+    <div class="warn-b"><button class="lnk" id="boot-go">Повторить</button></div><p class="cap">Версия ${BUILD}, ${esc(dbStep)}</p></div></div>`;
+  $('#boot-go').onclick = () => location.reload();
+}
+const notReady = () => { if (!ready) toast('Сначала откроются ваши книги и слова'); return !ready; };
 function render() {
   $$('#tabbar [data-tab]').forEach(b => b.dataset.tab === curTab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#tabbar').style.setProperty('--i', TABS.indexOf(curTab));
   $('#page-t').textContent = $('#top-t').textContent = { books: 'Сегодня', vocab: 'Словарь', cards: 'Карточки' }[curTab];
   $('#add-btn').classList.toggle('off', curTab === 'cards'); $('#main').classList.toggle('fit', curTab === 'cards' || curTab === 'vocab' && !vocab.length && !marks.length);
   $('#add-btn').setAttribute('aria-label', curTab === 'vocab' ? 'Добавить слово' : 'Добавить материал');
+  if (!ready) { drawBoot(); return; }
   document.body.classList.toggle('at-books', curTab === 'books'); swap?.end(); drawGoal(); counters(); if (curTab !== 'books') sample.pause(); heroIO?.disconnect(); heroSeen = true;
   if (curTab === 'vocab') renderVocab(); else if (curTab === 'cards') renderCards(); else renderBooks();
   renderMini(); barTint();
@@ -2853,7 +2880,7 @@ function firstVisibleSeg() {
   return -1;
 }
 // Android paints its status bar in the colour of the page
-const barTint = () => { const c = readerOpen() ? cur?.mode !== 'read' ? quiet(toneOf(cur))[0] : '' : curTab === 'books' && $('.hero') ? css('--sun') : ''; document.documentElement.style.setProperty('--bar', c); };
+const barTint = () => { const c = readerOpen() ? cur?.mode !== 'read' ? quiet(toneOf(cur))[0] : '' : curTab === 'books' && $('.hero') ? css('--top-bg') : ''; document.documentElement.style.setProperty('--bar', c); };
 function showMode() {
   const read = cur.mode === 'read';
   $('#reader').classList.toggle('song', !read); $('#tx').classList.toggle('reading', read); $('#r-bottom').classList.toggle('read', read);
@@ -5687,11 +5714,14 @@ async function warmUp() {
   for (const x of onShelf().slice(0, 8)) { await new Promise(r => setTimeout(r, 250)); if (!flight) await haze(x).catch(() => {}); }
 }
 (async () => {
-  // the database can stay busy after an older version of the app: say what helps instead of an empty screen
-  const busy = setTimeout(() => { $('#view').innerHTML = '<div class="pg"><div class="warn"><b>Книги пока не открываются.</b> Закройте приложение совсем и откройте снова. Книги и слова на месте.</div></div>'; }, 5000);
-  try { books = await allBooks() || []; } catch { books = []; }
-  try { vocab = (await getMeta('vocab')) || []; marks = (await getMeta('marks')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; { const far = await getMeta('lessons'); farLessons = far?.list || []; farGone = far?.gone || {}; } vocabRead = true; } catch {}
-  clearTimeout(busy); if (vocabRead) comeBack();
+  const late = setTimeout(() => { bootLate = true; render(); }, 4000);
+  try {
+    books = await allBooks() || [];
+    vocab = (await getMeta('vocab')) || []; marks = (await getMeta('marks')) || []; known = new Set((await getMeta('known')) || []); lookCache = (await getMeta('cache')) || {}; days = (await getMeta('days')) || {}; { const far = await getMeta('lessons'); farLessons = far?.list || []; farGone = far?.gone || {}; }
+    // the storage answered here before and does not now: these are not empty shelves
+    if (!persistent && lsGet('et-base')) throw new Error('storage');
+  } catch (e) { if (persistent) dbStep += ': ' + (e?.name || e); clearTimeout(late); bootLate = true; render(); return; }
+  clearTimeout(late); ready = vocabRead = true; if (persistent) lsSet('et-base', '1'); comeBack();
   homeLogin();
   rebuildVocabSet(); render(); warmUp();
   loadFrequency().then(() => { paint(); if (readerOpen() && drill === 'play') drawDrill(); });

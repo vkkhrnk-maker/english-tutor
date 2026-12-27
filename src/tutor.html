@@ -73,7 +73,7 @@
 /* в окне ячейки, второй цвет текста и акцент свои: они лежат на стекле */
 .sheet-wrap,.look{--cell:var(--g-cell);--line:var(--g-line);--ink-2:var(--g-ink);--ink-3:var(--g-ink);--acc:var(--g-acc);--seg-on:var(--g-seg)}
 /* окна над экраном «Слушать»: стекло в цвете книги */
-.on-song{--scrim:rgba(0,0,0,.3);--mat:color-mix(in srgb,color-mix(in srgb,var(--t2) 24%,#3D3D46) 50%,transparent);--mat-full:color-mix(in srgb,color-mix(in srgb,var(--t2) 20%,#1D1D22) 95%,transparent);--g-cell:rgba(255,255,255,.12);--g-ink:#C9C8D2;--g-acc:var(--t4);--acc-g:var(--t4);--sw:#4F8DF5}
+.on-song{--scrim:rgba(0,0,0,.3);--mat:color-mix(in srgb,color-mix(in srgb,var(--t2) 24%,#3D3D46) 50%,transparent);--mat-full:color-mix(in srgb,color-mix(in srgb,var(--t2) 20%,#1D1D22) 95%,transparent);--g-cell:rgba(255,255,255,.12);--g-ink:#C9C8D2;--g-acc:var(--t4);--acc-g:var(--t4);--sw:var(--sw-song,#4F8DF5)}
 /* окно книги целиком в цвете её обложки */
 .tint{--cell:rgba(255,255,255,.13);--line:rgba(255,255,255,.2);--ink:#fff;--ink-2:rgba(255,255,255,.86);--ink-3:rgba(255,255,255,.8);--acc:#fff;--g-btn:rgba(255,255,255,.18)}
 /* на цвете книги всё белое, а своё — светлый оттенок этого цвета */
@@ -91,7 +91,7 @@
 /* Главная. Цвет обложки остаётся в самой книге. */
 :root{
   --sun:#ffdf61;--sun-light:#fff2b8;--sun-ink:#1a1919;--sun-note:#64511b;
-  --tab-tint:#f8eab1;--sun-glass:rgba(255,255,255,.56);
+  --tab-tint:#f8eab1;--tab-ink:var(--sun-ink);--sw-on:var(--sun);--sw-knob:var(--sun-ink);--sun-glass:rgba(255,255,255,.56);
   /* верх главной: днём жёлтый, ночью чёрный, жёлтым остаются слово и полоска */
   --top-bg:var(--sun);--top-paint:var(--sun);--top-ink:var(--sun-ink);--top-note:var(--sun-note);--top-key:var(--sun-ink);--top-on-key:var(--white);
   --top-glass:var(--sun-glass);--top-solid:var(--sun-light);--top-mark:var(--sun-light);--top-mark-ink:var(--sun-ink);--top-line:var(--sun-light);--top-line-on:var(--sun-note);
@@ -101,7 +101,7 @@
   --home-top:var(--top);--home-art:54px;--home-body:16px;--home-note:14px;
   --shelf-cover-ratio:1.4;--shelf-title-size:var(--home-note);--shelf-title-lines:2;--shelf-title-gap:var(--gap-near);--shelf-title-weight:600;
   --shelf-title-h:calc(var(--shelf-title-lines) * var(--l-row) * var(--shelf-title-size));
-  --home-tab:300px;--home-shadow:0 8px 28px rgba(0,0,0,.14);--art-shadow:0 5px 13px rgba(0,0,0,.15);
+  --home-tab:300px;--hero-gap:var(--s6);--home-shadow:0 8px 28px rgba(0,0,0,.14);--art-shadow:0 5px 13px rgba(0,0,0,.15);
   --fan-small:.5;--fan-medium:.8;--fan-w:68px;--fan-h:88px;--fan-shift:48px;--fan-angle:12deg;
   --catalog-art:clamp(88px,25vw,112px);--catalog-type:clamp(26px,7vw,32px);
   --fan-image:var(--h-big);--fan-gap:var(--s4);
@@ -109,27 +109,31 @@
   --home-mark:var(--top-mark);--home-progress:0%;
   /* В долях строки, чтобы при смене кегля граница не пересекала буквы */
   --home-cover:clamp(88px,28vw,128px);--excerpt-height:4.12lh;
-  --excerpt-mask:linear-gradient(to bottom,transparent .04lh,#000 .14lh,#000 1.9lh,rgba(0,0,0,.96) 2.15lh,rgba(0,0,0,.84) 2.4lh,rgba(0,0,0,.68) 2.65lh,rgba(0,0,0,.5) 2.9lh,rgba(0,0,0,.34) 3.15lh,rgba(0,0,0,.20) 3.4lh,rgba(0,0,0,.105) 3.65lh,rgba(0,0,0,.04) 3.92lh,transparent 4.12lh);
+  --excerpt-mask:linear-gradient(to bottom,transparent .04lh,#000 .14lh,#000 2.8lh,rgba(0,0,0,.96) 3lh,rgba(0,0,0,.87) 3.2lh,rgba(0,0,0,.73) 3.4lh,rgba(0,0,0,.56) 3.6lh,rgba(0,0,0,.38) 3.8lh,rgba(0,0,0,.2) 3.98lh,transparent 4.12lh);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
   --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
+  --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }}
 :root[data-theme="dark"]{
   --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
   --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);
+  --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }
 @media(max-height:640px){:root{--shelf-cover-ratio:1}}
 @media(min-height:850px) and (min-width:365px){
   :root{--fan-w:84px;--fan-image:var(--fan-h);--fan-shift:60px;--fan-gap:var(--s6)}
 }
 @media(max-width:350px){:root{--home-side:max(var(--s4),var(--sl),var(--sr))}}
-@supports not (height:1lh){:root{--excerpt-height:4.5em;--excerpt-mask:linear-gradient(transparent,#000 3%,#000 46%,rgba(0,0,0,.5) 70%,rgba(0,0,0,.16) 85%,transparent)}}
+@supports not (height:1lh){:root{--excerpt-height:4.5em;--excerpt-mask:linear-gradient(transparent,#000 3%,#000 68%,rgba(0,0,0,.73) 83%,rgba(0,0,0,.38) 92%,transparent)}}
 @font-face{font-family:"Instrument Serif";src:url(assets/home/regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(assets/home/italic.ttf) format("truetype");font-style:italic;font-display:swap}
 /* ---------- конец токенов ---------- */
 *{box-sizing:border-box}
 :root{padding:0!important;height:100%;background:var(--bg)}
+/* iOS 26 даёт установленному приложению экран короче на строку состояния, пока страница ниже экрана, и внизу остаётся пустая полоса (WebKit 301108) */
+@media (display-mode:standalone){:root{min-height:min(100lvh,calc(100% + var(--st)))}}
 body{margin:0;position:fixed;inset:0 0 var(--kb,0px);display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:400 var(--f-body)/var(--l-row) var(--ui);letter-spacing:var(--ls-text);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* у значка, установленного раньше, часы и батарея всегда белые: в светлой теме строка состояния чёрная, а страница начинается под ней со скруглённых углов */
 body::before{content:"";position:fixed;z-index:35;top:var(--st);left:0;right:0;height:min(var(--s6),var(--st));border-radius:min(var(--s6),var(--st)) min(var(--s6),var(--st)) 0 0;box-shadow:var(--sh-corner);clip-path:inset(calc(var(--st)*-1) 0 0 0);pointer-events:none;display:none;transition:opacity var(--m-move)}
@@ -381,7 +385,7 @@ button.row:active{opacity:.55}
 .clear .scrim{background:transparent}
 .sheet{position:relative;-webkit-user-select:none;user-select:none;width:100%;max-width:var(--w-win);max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-big) var(--r-big) var(--r-low) var(--r-low);outline:none;transition:border-radius var(--m-move) var(--glide),background var(--m-move);--floor:var(--x-side)}
 .grab{flex:none;width:var(--s9);height:var(--s1);border-radius:var(--pill);background:color-mix(in srgb,var(--ink) 26%,transparent);margin:var(--s2) auto 0}
-.sh-bar{flex:none;display:grid;grid-template-columns:var(--h-tap) 1fr var(--h-tap);align-items:center;gap:var(--s2);padding:var(--s1) var(--x-side) var(--gap-block)}
+.sh-bar{flex:none;display:grid;grid-template-columns:var(--h-tap) 1fr var(--h-tap);align-items:center;gap:var(--s2);padding:var(--s2) var(--x-side) var(--gap-block)}
 .sh-bar h3{grid-column:2;grid-row:1;min-width:0;font-size:var(--f-body);line-height:var(--l-title);font-weight:600;text-align:center;text-wrap:balance}
 .sh-bar .ib,.lk-h .ib,.vs-n .ib{background:var(--g-btn);box-shadow:var(--g-rim),var(--g-lift)}
 .sh-bar .ib{grid-row:1}
@@ -402,7 +406,7 @@ button.row:active{opacity:.55}
 .sheet.bare .sh-view{padding-top:var(--x-side)}
 :root .tint .sheet{background:var(--t2) linear-gradient(var(--t1),var(--t2) 60%);-webkit-backdrop-filter:none;backdrop-filter:none}
 .tint .grab{background:color-mix(in srgb,var(--white) 45%,transparent)}
-.sh-view p{padding:0 var(--x-in);color:var(--ink-2);font-size:var(--f-sub);line-height:var(--l-text);margin-bottom:var(--gap-block)}
+.sh-view p{padding:0 var(--x-in);color:var(--ink-2);font-size:var(--f-sub);line-height:var(--l-text);margin-bottom:var(--gap-block);text-wrap:pretty}
 .sh-view>p:last-child{margin-bottom:0}
 .then{margin-top:var(--gap-block)}
 /* строка рядом с крестиком: её первая строка стоит с ним на одной высоте */
@@ -435,7 +439,7 @@ body:has(#sheet,#look) .live i{animation-play-state:paused}
 .opt>svg:first-child{color:var(--ink)}
 .opt>svg:first-child+span{position:relative}
 .opt>span:first-of-type{flex:1;min-width:0}
-.opt small{display:block;margin-top:var(--gap-pair);font-size:var(--f-note);color:var(--ink-2);line-height:var(--l-row)}
+.opt small{display:block;margin-top:var(--gap-pair);font-size:var(--f-note);color:var(--ink-2);line-height:var(--l-row);text-wrap:pretty}
 .opt .v{flex:none;max-width:46%;color:var(--ink-2)}
 .opt .cv{color:var(--ink-3);margin:0 calc(-1*var(--s1)) 0 calc(-1*var(--s2))}
 .opt.dz,.opt.dz>svg:first-child{color:var(--red)}
@@ -446,7 +450,7 @@ body:has(#sheet,#look) .live i{animation-play-state:paused}
 .tg{width:calc(2*var(--s8));height:var(--i-4);border-radius:var(--pill);background:var(--fill-2);position:relative;flex:none;transition:background var(--m-near)}
 .tg::after{content:"";position:absolute;top:var(--s0);left:var(--s0);width:var(--s10);height:var(--s6);border-radius:var(--pill);background:var(--white);box-shadow:var(--sh-s);transition:transform var(--m-move) var(--glide),width var(--m-tap)}
 [aria-checked="true"] .tg{background:var(--sw,var(--acc-g))}
-[aria-checked="true"] .tg::after{transform:translateX(var(--s5))}
+[aria-checked="true"] .tg::after{background:var(--knob,var(--white));transform:translateX(var(--s5))}
 .opt:active .tg::after{width:calc(var(--s10) + var(--s1))}
 .opt[aria-checked="true"]:active .tg::after{transform:translateX(var(--s4))}
 .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap-near)}
@@ -1002,9 +1006,9 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important}.wbars,.live i{animation:none!important}.rd-bg canvas{animation:none!important}}
 /* Кнопки у краёв, заголовок или цель посередине. */
 .at-books .top{justify-content:center;color:var(--top-ink);padding-inline:max(var(--x-side),var(--sl),var(--sr),50% - var(--w-page)/2)}
-.at-books .caps{display:contents}
-.at-books .caps .ib,.at-books .goal:not(.off){background:var(--top-glass);box-shadow:var(--g-rim)}
-.at-books .caps #add-btn{margin-left:auto}
+.at-books .top .caps{display:contents}
+.at-books .top .caps .ib,.at-books .goal:not(.off){background:var(--top-glass);box-shadow:var(--g-rim)}
+.at-books .top .caps #add-btn{margin-left:auto}
 .at-books .top-t,.at-books .goal:not(.off){display:block;visibility:visible;opacity:1;transform:translateX(-50%);position:absolute;left:50%;top:calc(var(--st) + var(--s2));color:inherit}
 .at-books .goal:not(.off){display:flex;--acc-g:var(--top-ink)}
 .at-books .top-t{white-space:nowrap}
@@ -1014,8 +1018,9 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .at-books #view.importing-first{padding-top:var(--top)}
 .at-books .hero~.col{max-width:none;padding-inline:var(--home-side)}
 .at-books .les,.at-books .warn{background:var(--fill)}
+.at-books .les+.warn{margin-top:var(--gap-item)}
 .foot .tabbar{max-width:var(--home-tab)}
-.tabbar button[aria-current="page"]{color:var(--sun-ink)}
+.tabbar button[aria-current="page"]{color:var(--tab-ink)}
 .tb-mk{background:var(--tab-tint)}
 /* Сейчас */
 .hero .glow{--g:0}
@@ -1029,15 +1034,19 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .hero .hl .was{bottom:100%}
 .hero .hero-q .w{display:inline-block;max-width:100%;line-height:1;color:var(--top-ink);white-space:normal;overflow-wrap:anywhere}
 .hero .lyr .on .w.active,.demo-word.active{color:var(--top-mark-ink);-webkit-text-fill-color:currentColor;background:var(--home-mark);border-radius:var(--r-s);box-shadow:0 0 0 var(--s0) var(--home-mark);animation:none}
-.hero .hero-b{margin-top:var(--s9);padding-left:calc(var(--home-art) + var(--gap-item))}
-.hero .hero-pic{position:absolute;left:var(--home-side);bottom:var(--s5);width:var(--home-art);height:var(--home-art);margin:0;min-height:0;mask-image:none;-webkit-mask-image:none}
+/* обложка, название и кнопка стоят по одной линии */
+.hero .hero-in:not(.by-title){display:grid;grid-template-columns:var(--home-art) minmax(0,1fr);column-gap:var(--gap-item);row-gap:var(--hero-gap);align-items:center}
+.hero-in:not(.by-title)>.hero-q{grid-column:1/-1}
+.hero-in:not(.by-title)>.hero-pic,.hero-in:not(.by-title)>.hero-b{grid-row:2}
+.hero .hero-b{margin-top:0}
+.hero .hero-pic{position:relative;width:var(--home-art);height:var(--home-art);margin:0;min-height:0;mask-image:none;-webkit-mask-image:none}
 .hero-pic .ph{display:grid}
 .hero-pic .cov,.hero .hero-pic img{display:block;width:100%;height:100%;border-radius:var(--r-cov);object-fit:cover}
 .hero .by-title{display:grid;grid-template-columns:var(--home-cover) minmax(0,1fr);align-items:center;column-gap:var(--s5)}
 .hero .by-title .hero-pic{position:static;width:var(--home-cover);height:var(--home-cover);box-shadow:var(--art-shadow);border-radius:var(--r-cov)}
-.hero .by-title .hero-b{grid-column:1/-1;padding-left:0}
+.hero .by-title .hero-b{grid-column:1/-1;margin-top:var(--s9)}
 .hero .by-title .name span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.hero-t small{font-size:var(--home-note)}
+.hero-t small{font-size:var(--home-note);text-wrap:balance}
 @media(max-width:350px){#sample-info small span{display:none}}
 .hero-b .play{width:var(--home-art);height:var(--home-art);box-shadow:var(--home-shadow)}
 .hero::after{content:'';position:absolute;inset:auto 0 0;height:var(--s1);background:linear-gradient(to right,var(--top-line-on) var(--home-progress),var(--top-line) var(--home-progress))}
@@ -1062,10 +1071,9 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .welcome .restore{display:flex;align-items:center;justify-content:center;gap:var(--gap-near);font-size:var(--home-note);font-weight:500;height:var(--h-tap);color:var(--ink-2)}
 .demo+.col:empty{display:none}
 .welcome .btn:active,.welcome-art:active,.restore:active,.source-row:active{opacity:.7}
-@media(max-height:700px){.welcome{padding-top:var(--s5)}.welcome-art{height:var(--h-big);transform-origin:top;transform:scale(var(--fan-medium))}.hero .hero-b{margin-top:var(--s4)}.welcome h2{margin-top:var(--s3)}.welcome .btn{margin-top:var(--s3)}}
+@media(max-height:700px){.welcome{padding-top:var(--s5)}.welcome-art{height:var(--h-big);transform-origin:top;transform:scale(var(--fan-medium))}.hero{--hero-gap:var(--s4)}.hero .by-title .hero-b{margin-top:var(--s4)}.welcome h2{margin-top:var(--s3)}.welcome .btn{margin-top:var(--s3)}}
 @media(max-height:680px){
   .hero .hero-in{padding-block:var(--top) var(--s4)}
-  .hero .hero-pic{bottom:var(--s4)}
   .hero .hero-q{font-size:var(--f-big)}
 }
 @media(min-height:641px) and (max-height:900px){
@@ -1087,13 +1095,12 @@ textarea.inp{display:block;resize:none;overflow:hidden}
   .welcome .btn{grid-column:1/-1;justify-self:center}
   .welcome-links{gap:var(--s4)}
 }
-@media(prefers-reduced-transparency:reduce){.at-books .caps .ib,.at-books .goal:not(.off){background:var(--top-solid)}}
+@media(prefers-reduced-transparency:reduce){.at-books .top .caps .ib,.at-books .goal:not(.off){background:var(--top-solid)}}
 /* Импорт и перевод в существующей стеклянной шторке */
 .sheet:is(.sources,.settings,.sample,.catalogue:not(.nested)) .sh-bar h3{grid-column:1/3;text-align:left;font-size:var(--f-t2);letter-spacing:var(--ls-title)}
 .sheet:is(.sources,.settings,.catalogue) .sh-bar{padding-top:var(--s4);padding-bottom:var(--s2)}
-.sheet.catalogue .sh-bar{padding-bottom:var(--s5)}
-.sheet.settings{--sw:var(--sun)}
-.sheet.settings [aria-checked="true"] .tg::after{background:var(--sun-ink)}
+.sheet:is(.settings,.catalogue) .sh-bar{padding-bottom:var(--s5)}
+.sheet.settings{--sw:var(--sw-on);--knob:var(--sw-knob)}
 .sheet.sources .sh-view p{margin-top:var(--s4);padding:0}
 .source-row{display:flex;align-items:center;gap:var(--gap-item);width:100%;min-height:var(--h-big);padding:var(--s2) 0}
 .source-row>span:first-child{width:var(--h-tap);height:var(--h-tap);flex:none;display:grid;place-items:center;background:var(--g-btn);border-radius:50%}
@@ -1961,7 +1968,7 @@ function bookNote(b, now) {
   if (now && unplayed(b)) return [!b.parts[0]?.tr ? 'Без текста' : 'С начала', bookTotal(b) && left].filter(Boolean).join(' · ');
   if (finished(b)) return 'дослушана'; if (!bookTotal(b)) return 'длительность пока неизвестна';
   if (bare) return `${left}, ${bare === n ? 'пока без текста' : `без текста ${bare} из ${n} частей`}`;
-  return now ? `${left}, дослушаете ${finishWhen(bookLeft(b))}` : (started(b) ? 'осталось ' : '') + left;
+  return now ? `${left}, дослушаете ${finishWhen(bookLeft(b)).replace(/ /g, '\u00a0')}` : (started(b) ? 'осталось ' : '') + left;
 }
 const heroNote = b => importing?.id === b.id ? `<small id="imp-more">Докачиваю: ${impText()}</small>` : `<small>${bookNote(b, true)}</small>`;
 let heroSeen = true, heroShown = null, heroC = null;
@@ -3562,7 +3569,7 @@ function moreSheet() {
     ${swHTML('m-blind', 'На слух без текста', 'слова скрыты, после каждого куска проверяете себя', blind)}
     ${optHTML('dict', '', 'Диктант', { sub: 'слушаете фразу и записываете её' })}
     ${optHTML('quiz', '', 'Вопросы по содержанию', { sub: !ask ? 'появятся, когда прослушаете хотя бы пару минут' : aiKey() ? `три ответа на выбор, по ${spanText(b, ask)}` : 'три ответа на выбор. Составляет Gemini, ключ бесплатный', off: !ask })}
-    ${optHTML('lesson', '', 'Урок по главе', { sub: lessonsOf(b, b.pos.part).length ? 'уже собран, можно открыть' : ask ? 'ваши слова, упражнения и пересказ, откроется в Homewords' : 'появится, когда прослушаете хотя бы пару минут', off: !ask && !lessonsOf(b, b.pos.part).length })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
+    ${optHTML('lesson', '', 'Урок по главе', { sub: lessonsOf(b, b.pos.part).length ? 'уже собран, можно открыть' : ask ? 'ваши слова, упражнения и пересказ, откроется в\u00a0Homewords' : 'появится, когда прослушаете хотя бы пару минут', off: !ask && !lessonsOf(b, b.pos.part).length })}` : '<p>Появятся, когда у этой части будет текст.</p>'}
     <div class="sub">Книга</div>
     ${b.parts.some(p => p.mute) ? optHTML('snd', 'load', b.libId ? 'Скачать звук' : 'Добавить звук', { val: libOf(b) ? `${mbs(muteSize(b))}\u00a0МБ` : '', end: true }) : ''}${b.libId ? '' : `${b.parts.some(weakPart) ? optHTML('better', 'lines', 'Улучшить текст') : ''}${optHTML('exact', 'book', 'Точный текст', { val: b.txt ? 'сверен с книгой' : '' })}`}${optHTML('tr', 'files', 'Добавить расшифровки')}${optHTML('cover', 'image', 'Сменить обложку')}${optHTML('edit', 'edit', 'Изменить название')}${optHTML('del', 'trash', 'Удалить с телефона', { dz: true })}`, el => {
     const on = (a, f) => { const x = el.querySelector(a); if (x) x.onclick = f; };

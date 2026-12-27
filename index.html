@@ -41,7 +41,6 @@
   /* скругления. Углы окна концентричны крестику сверху и главной кнопке снизу */
   --r-mark:3px; --r-s:8px; --r-cov:12px; --r-art:20px; --r-cell:26px; --pill:99px; --r-big:calc(var(--h-tap)/2 + var(--x-side)); --r-low:calc(var(--h-ctl)/2 + var(--x-side));
   /* волна: высота вместе с точками слов, место под точки, столбик и просвет между ними, точка */
-  --wv-h:50px; --wv-top:10px; --wv-bar:3px; --wv-gap:2px; --wv-dot:4px;
   /* линии */
   --hair:.5px; --stroke:1.5px; --stroke-b:2.5px;
   /* вырезы телефона, верхняя и нижняя панели */
@@ -125,7 +124,7 @@
   --catalog-art:clamp(88px,25vw,112px);--catalog-type:clamp(26px,7vw,32px);
   --fan-image:var(--h-big);--fan-gap:var(--s4);
   --sheet-defocus:blur(var(--s2));--sheet-dim:color-mix(in srgb,var(--scrim) 55%,transparent);
-  --home-mark:var(--top-mark);--home-progress:0%;--top-now:var(--white);--top-dot:var(--sun-ink);
+  --home-mark:var(--top-mark);--home-progress:0%;--top-dot:var(--sun-ink);--top-on-dot:var(--white);--path-h:62px;--path-word:13px;
   /* цвета рисунка, который стоит вместо буквы у «Гарри Поттера» */
   --owl:#2AA091 #0D5C6E #3099C0 #B2ECE1;
   /* В долях строки, чтобы при смене кегля граница не пересекала буквы */
@@ -134,15 +133,15 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-sky:block;--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
-  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);--top-now:var(--sun);--top-dot:var(--sun);
+  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);--top-dot:var(--sun);--top-on-dot:var(--sun-ink);
   --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }}
 :root[data-theme="dark"]{
   --top-bg:#000000;--top-paint:linear-gradient(#000000 30%,#1D1B16);--top-sky:block;--top-ink:#FFFFFF;--top-note:#A9A79F;--top-key:#FFFFFF;--top-on-key:#000000;
-  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);--top-now:var(--sun);--top-dot:var(--sun);
+  --top-glass:rgba(255,255,255,.13);--top-solid:#2C2C2E;--top-mark:rgba(255,223,97,.2);--top-mark-ink:#FFE98F;--top-line:rgba(255,255,255,.14);--top-line-on:var(--sun);--top-dot:var(--sun);--top-on-dot:var(--sun-ink);
   --tab-tint:rgba(255,255,255,.16);--tab-ink:#FFFFFF;--sw-on:#FFFFFF;--sw-knob:#000000;--sw:var(--sw-on);--sw-song:var(--sw-on);--knob:var(--sw-knob);
 }
-@media(max-height:640px){:root{--shelf-cover-ratio:1;--wv-h:38px;--wv-top:8px}}
+@media(max-height:640px){:root{--shelf-cover-ratio:1}}
 @media(min-height:850px) and (min-width:365px){
   :root{--fan-w:84px;--fan-image:var(--fan-h);--fan-shift:60px;--fan-gap:var(--s6)}
 }
@@ -273,15 +272,6 @@ main::-webkit-scrollbar,.tx::-webkit-scrollbar,.sh-view::-webkit-scrollbar,.card
 .at-books .lt{position:absolute;width:0;height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
 .at-books .foot::before{pointer-events:none}
 .at-books #view{--air:var(--s8)}
-/* сегодняшнее кольцо и серия дней */
-.goal{display:flex;align-items:center;gap:var(--s2);height:var(--h-tap);margin-right:auto;padding:0 var(--s4) 0 calc((var(--h-tap) - var(--i-3))/2);border-radius:var(--pill);font-size:var(--f-sub);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;transition:transform var(--m-near) var(--out),opacity var(--m-tap)}
-.goal:active{transform:scale(.96)}
-.goal.off{opacity:0;visibility:hidden}
-.goal .ring{width:var(--i-3)}
-.goal .ring circle{stroke-width:5}
-.goal .ring svg:last-child{opacity:0;transform:scale(.4);transition:transform var(--m-move) var(--out),opacity var(--m-tap)}
-.goal .ring.full svg:last-child{opacity:1;transform:none}
-
 /* ---------- нижняя панель: стеклянная капсула парит над страницей, над ней плеер ---------- */
 .foot{position:absolute;inset:auto 0 0;z-index:10;padding:0 max(var(--x-side),var(--sr)) var(--low) max(var(--x-side),var(--sl));pointer-events:none}
 .foot::before{content:"";position:absolute;inset:calc(-1*var(--s8)) 0 0;z-index:-1;background:linear-gradient(transparent,var(--bg) 74%);opacity:.92}
@@ -652,14 +642,12 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .dk-b>div{min-height:0;overflow:hidden;margin:0 calc(-1*var(--s3));padding:0 var(--s3)}
 .read .dk-b{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--m-move) var(--glide),opacity var(--m-tap),visibility 0s var(--m-move)}
 /* волна части: высота столбика показывает длину фраз, цвет: что пройдено, что из этого сегодня и сколько осталось до цели на день. Точки над ней стоят там, где вы сохранили слова */
-.wave{--wv-on:var(--ink);--wv-now:var(--sun);--wv-next:color-mix(in srgb,var(--wv-now) 42%,transparent);--wv-off:color-mix(in srgb,var(--ink) 24%,transparent);--wv-word:var(--sun);position:relative;display:block;width:100%;height:var(--wv-h);transform-origin:50% 100%;transition:transform var(--m-near) var(--out)}
-.wave>i{position:absolute;inset:var(--wv-top) 0 0;-webkit-mask:var(--bars) 0 0/100% 100% no-repeat;mask:var(--bars) 0 0/100% 100% no-repeat;background:var(--told),var(--went)}
-.wave>span>b{position:absolute;top:0;width:var(--wv-dot);height:var(--wv-dot);margin-left:calc(var(--wv-dot)/-2);border-radius:50%;background:var(--wv-word)}
-.seek{position:relative}
-.seek.on .wave{transform:scaleY(1.14)}
-.seek:has(input:focus-visible) .wave{outline:var(--stroke-b) solid var(--acc);outline-offset:var(--s0)}
-.seek input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.seek-t{display:flex;justify-content:space-between;margin-top:var(--s1);font-size:var(--f-note);font-weight:600;letter-spacing:0;color:var(--ink-2);transition:color var(--m-tap)}
+.seek{position:relative;height:var(--s7);display:flex;align-items:center}
+.seek>i{width:100%;height:var(--s2);border-radius:var(--pill);background:linear-gradient(90deg,var(--ink) var(--p),var(--fill-2) var(--p));transition:height var(--m-near) var(--out)}
+.seek.on>i{height:var(--s4)}
+.seek:has(input:focus-visible)>i{outline:var(--stroke-b) solid var(--acc);outline-offset:var(--s0)}
+.seek input{position:absolute;inset:calc((var(--s7) - var(--h-tap))/2) 0;width:100%;height:var(--h-tap);margin:0;opacity:0;cursor:pointer}
+.seek-t{display:flex;justify-content:space-between;margin-top:calc(-1*var(--s1));font-size:var(--f-note);font-weight:600;letter-spacing:0;color:var(--ink-2);transition:color var(--m-tap)}
 .seek.on+.seek-t{color:var(--ink)}
 .tip{position:absolute;left:var(--x-side);right:var(--x-side);bottom:var(--s4);z-index:4;pointer-events:none;display:flex;justify-content:center;opacity:0;transform:translateY(var(--s1));transition:opacity var(--m-tap),transform var(--m-tap) var(--out)}
 .tip.on{opacity:1;transform:none}
@@ -1018,15 +1006,14 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 @media (display-mode:standalone) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{display:none!important}}
 @media (prefers-reduced-transparency:reduce){:root,.on-song{--glass:var(--sheet)!important;--mat:var(--sheet)!important;--mat-full:var(--sheet)!important}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-delay:0s!important}.wbars{animation:none!important}.rd-bg canvas{animation:none!important}}
-/* Кнопки у краёв, заголовок или цель посередине. */
+/* Кнопки у краёв. Заголовок посередине, только пока книг нет. */
 .at-books .top{justify-content:center;color:var(--top-ink);padding-inline:max(var(--x-side),var(--sl),var(--sr),50% - var(--w-page)/2)}
 .at-books .top .caps{display:contents}
-.at-books .top .caps .ib,.at-books .goal:not(.off){background:var(--top-glass);box-shadow:var(--g-rim)}
+.at-books .top .caps .ib{background:var(--top-glass);box-shadow:var(--g-rim)}
 .at-books .top .caps #add-btn{margin-left:auto}
-.at-books .top-t,.at-books .goal:not(.off){display:block;visibility:visible;opacity:1;transform:translateX(-50%);position:absolute;left:50%;top:calc(var(--st) + var(--s2));color:inherit}
-.at-books .goal:not(.off){display:flex;--acc-g:var(--top-ink)}
+.at-books .top-t{display:block;visibility:visible;opacity:1;transform:translateX(-50%);position:absolute;left:50%;top:calc(var(--st) + var(--s2));color:inherit}
 .at-books .top-t{white-space:nowrap}
-.at-books .goal.off,.at-books .top:has(.goal:not(.off)) .top-t{display:none}
+.at-books .top.bare .top-t{display:none}
 .at-books .top.under>.edge{display:block;--bg:var(--top-bg)}
 .at-books main{mask-image:none;-webkit-mask-image:none}
 .at-books #view.importing-first{padding-top:var(--top)}
@@ -1072,9 +1059,19 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 .hero .hero-in:not(.by-title){row-gap:var(--s4)}
 .hero-in:not(.by-title)>.hero-b,.hero-in:not(.by-title)>.hero-pic{margin-top:var(--s2)}
 .hero .by-title>.hero-w{margin-top:var(--s4)}
-.hero-w .wave{--wv-now:var(--top-now);--wv-word:var(--top-dot)}
-.hero-n{display:flex;justify-content:space-between;margin-top:var(--s2);font-size:var(--f-note);line-height:var(--l-row);font-variant-numeric:tabular-nums;color:var(--top-note)}
-.hero-n time:first-child{font-weight:600;color:var(--top-ink)}
+/* дорожка: одна точка на день до конца книги, сегодняшний день кольцом с минутами, в конце цель */
+.path{display:block;width:100%;height:var(--path-h);overflow:visible;fill:var(--top-ink)}
+.path .far{opacity:.34}
+.path .dim{opacity:.16}
+.path .past.dim{opacity:.55}
+.path .past,.path .end circle:last-child{fill:var(--top-dot)}
+.path .end circle:first-child{fill:none;stroke:var(--top-dot);stroke-width:2}
+.path .now circle{fill:none;stroke:var(--top-ink);stroke-opacity:.2;stroke-width:4}
+.path .now circle:nth-child(2){stroke:var(--top-dot);stroke-opacity:1;stroke-linecap:round}
+.path .now.full circle{fill:var(--top-dot);stroke:none}
+.path .now path{fill:none;stroke:var(--top-on-dot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.path text{fill:var(--top-ink);font-family:var(--ui);font-weight:700;font-size:var(--path-word);text-anchor:middle;font-variant-numeric:tabular-nums}
+.hero-w:active{opacity:.6}
 .hero.demo::after{content:'';position:absolute;inset:auto 0 0;height:var(--s1);background:linear-gradient(to right,var(--top-line-on) var(--home-progress),var(--top-line) var(--home-progress))}
 .demo-word{display:inline;padding:0;line-height:1;vertical-align:baseline}
 .demo-word em{font-style:normal}
@@ -1121,7 +1118,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
   .welcome .btn{grid-column:1/-1;justify-self:center}
   .welcome-links{gap:var(--s4)}
 }
-@media(prefers-reduced-transparency:reduce){.at-books .top .caps .ib,.at-books .goal:not(.off){background:var(--top-solid)}}
+@media(prefers-reduced-transparency:reduce){.at-books .top .caps .ib{background:var(--top-solid)}}
 /* Импорт и перевод в существующей стеклянной шторке */
 .sheet:is(.sources,.settings,.sample,.catalogue:not(.nested)) .sh-bar h3{grid-column:1/3;text-align:left;font-size:var(--f-t2);letter-spacing:var(--ls-title)}
 .sheet:is(.sources,.settings,.catalogue) .sh-bar{padding-top:var(--s4);padding-bottom:var(--s2)}
@@ -1148,7 +1145,7 @@ textarea.inp{display:block;resize:none;overflow:hidden}
 <body>
 <header class="top" id="top">
   <i class="edge"></i><button class="top-t" id="top-t" tabindex="-1" aria-hidden="true">Книги</button>
-  <button class="goal glass off" id="goal"><span id="g-s"></span></button><div class="caps glass"><button class="ib" id="set-btn" aria-label="Настройки"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="add-btn" aria-label="Добавить книгу"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <div class="caps glass"><button class="ib" id="set-btn" aria-label="Настройки"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="ib" id="add-btn" aria-label="Добавить книгу"><svg class="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 </header>
 
 <main id="main"><h1 class="lt" id="page-t">Книги</h1><div id="view"></div></main>
@@ -1602,7 +1599,7 @@ function rebuildVocabSet() {
   }
 }
 const findVocab = w => { const k = String(w).toLowerCase(); return vocab.find(v => v.word.toLowerCase() === k); };
-async function saveVocab() { rebuildVocabSet(); waveAgain(); await putMeta('vocab', vocab); counters(); shareSoon(); }
+async function saveVocab() { rebuildVocabSet(); await putMeta('vocab', vocab); counters(); shareSoon(); }
 async function saveKnown() { await putMeta('known', [...known]); }
 /* ---------- the forms of a word: "went" and "goes" belong to "go" ----------
    Irregular ones come from the list, regular ones are built by the rules and checked against the list of frequent words */
@@ -1958,7 +1955,7 @@ function counters() {
   dueShown = d;
 }
 // the storage has not answered: the reason, a way to try again and the build, so that a screenshot tells everything
-const BUILD = '2369902';
+const BUILD = '79d47b3';
 let bootLate = false;
 function drawBoot() {
   if (!bootLate) return;
@@ -1990,6 +1987,7 @@ const authorOf = b => String(b.author || '').split(' · ')[0];
 const recent = (a, b) => (b.last || b.added) - (a.last || a.added);
 const onShelf = () => books.filter(b => !(importing && importing.at !== 'more' && importing.id === b.id)).sort(recent);
 const heroBook = () => { const a = onShelf(); return cur && !audio.paused ? cur : a.find(b => b.last) || a[0]; };   // a book that has just come waits on the shelf until you take it
+const endText = b => finished(b) ? 'Книга дослушана' : bookTotal(b) ? `При такой цели книга закончится ${finishWhen(bookLeft(b)).replace(/^к /, '')}` : '';
 function finishWhen(left) {
   const goal = goalMin() * 60, rest = Math.max(0, goal - todaySec()), n = left <= rest ? 0 : Math.ceil((left - rest) / goal);
   if (n < 2) return n ? 'завтра' : 'сегодня';
@@ -2005,12 +2003,11 @@ function bookNote(b, now) {
   if (now && unplayed(b)) return [!b.parts[0]?.tr ? 'Без текста' : 'С начала', bookTotal(b) && left].filter(Boolean).join(' · ');
   if (finished(b)) return 'дослушана'; if (!bookTotal(b)) return 'длительность пока неизвестна';
   if (bare) return `${left}, ${bare === n ? 'пока без текста' : `без текста ${bare} из ${n} частей`}`;
-  return now ? `${left}, дослушаете ${finishWhen(bookLeft(b)).replace(/ /g, '\u00a0')}` : (started(b) ? 'осталось ' : '') + left;
+  return (started(b) ? 'осталось ' : '') + left;
 }
 const heroNote = b => importing?.id === b.id ? `<small id="imp-more">Докачиваю: ${impText()}</small>` : `<small>${bookNote(b, true)}</small>`;
 let heroSeen = true, heroShown = null, heroC = null;
 const heroIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { heroSeen = es[es.length - 1].isIntersecting; renderMini(); }, { root: $('#main'), rootMargin: `-${px('--top')}px 0px -${px('--foot')}px` }) : null;
-const WAVE = '<span class="wave" aria-hidden="true"><i></i><span></span></span>';
 const SKY = `<div class="hero-sky" aria-hidden="true"><span><canvas width="${HAZE}" height="${HAZE}"></canvas><canvas width="${HAZE}" height="${HAZE}"></canvas></span></div>`;
 function heroHTML(b) {
   const fresh = unplayed(b), first = fresh && libOf(b)?.first;
@@ -2022,7 +2019,7 @@ function heroHTML(b) {
     : preview ? `<button class="hero-q lyr preview" id="hero-t" lang="en"><span>${esc(first || '')}</span></button>`
     : `<button class="hero-q name" id="hero-t"><span>${esc(b.title)}</span></button>`}
     <div class="hero-b"><button class="hero-t" id="h-open"><b>${esc(title ? authorOf(b) || 'Аудио' : b.title)}</b>${heroNote(b)}</button><button class="play${audio.paused ? '' : ' on'}" id="h-play" aria-label="${audio.paused ? 'Слушать' : 'Пауза'}">${PP}</button></div>
-    <button class="hero-w" id="h-wave" tabindex="-1" aria-hidden="true">${WAVE}<span class="hero-n"><time></time><span>${b.parts.length > 1 ? `Часть ${b.pos.part + 1} из ${b.parts.length}` : ''}</span><time></time></span></button></div></section>`;
+    <button class="hero-w" id="h-path"><svg class="path" aria-hidden="true"></svg></button></div></section>`;
 }
 // the card shows the phrase being said and the next one; when a phrase is over the lines glide up
 const lineHTML = (si, cls) => { const g = tr.segs[si]; return g ? `<span class="sg${cls}"${cls === ' was' ? ' aria-hidden="true"' : ''}>${tr.words.slice(g.wi0, g.wi1).map((w, k) => `${k ? gapOf(tr.words[g.wi0 + k - 1].w, w.w) : ''}<span class="w">${esc(w.w)}</span>`).join('')}</span>` : ''; };
@@ -2213,8 +2210,8 @@ function bindHero(b) {
   heroShown = b; heroC = null; drawHaze($('.hero-sky'), b);
   const preview = $('#hero-t.preview span');
   if (preview) previewOpening(b, preview);
-  heroWave(b);
-  for (const id of ['#hero-q', '#hero-t', '#h-open', '#h-pic', '#h-wave']) $(id)?.addEventListener('click', () => openBook(b));
+  drawPath(b); $('#h-path').onclick = () => goalSheet();
+  for (const id of ['#hero-q', '#hero-t', '#h-open', '#h-pic']) $(id)?.addEventListener('click', () => openBook(b));
   $('#h-play').onclick = () => playBook(b);
   syncHero(true); heroIO?.disconnect(); heroIO?.observe($('#h-play'));
 }
@@ -2275,9 +2272,6 @@ async function take(b) {
   me.t = setTimeout(me.end, T + 40);
 }
 
-/* ---------- the wave of a part ----------
-   It stands on the card and in the open book, where a finger moves along it. A bar is as high as the phrases there are long: dialogue is low, description is high.
-   A mask cuts the bars out, so only the colours behind it change while the book plays */
 // what was heard today, in seconds of the part. It lives outside the database: a day later nobody needs it
 let trail = lsJSON('et-trail', null);
 const today = () => trail?.day === dayKey() ? trail : trail = { day: dayKey(), parts: {} };
@@ -2289,38 +2283,35 @@ function walked(key, t) {
   if (r.length > 40) p[key] = joined(r);
   p[key].push([t, t]);
 }
-// heights from 0 to 1. The last ones are remembered, so the card has them before the text of the book is read
-function waveShape(p, n) {
-  if (tr && !loading && cur?.parts[cur.pos.part] === p) {
-    if (tr.wave?.length === n) return tr.wave;
-    const d = p.duration || partDur() || tr.segs[tr.segs.length - 1].e, sum = Array(n).fill(0), len = Array(n).fill(0), slot = d / n;
-    for (const g of tr.segs) for (let i = clamp(Math.floor(g.s / slot), 0, n - 1); i <= clamp(Math.floor(g.e / slot), 0, n - 1); i++) { const s = Math.min(g.e, (i + 1) * slot) - Math.max(g.s, i * slot); if (s > 0) { sum[i] += s * (g.wi1 - g.wi0); len[i] += s; } }
-    const mean = sum.map((s, i) => len[i] ? s / len[i] : 0), order = mean.filter(Boolean).sort((a, b) => a - b), lo = order[Math.floor(order.length * .04)], hi = order[Math.floor(order.length * .96)];
-    tr.wave = mean.map(x => x ? +(.2 + .8 * (hi > lo ? clamp((x - lo) / (hi - lo), 0, 1) ** .8 : .4)).toFixed(3) : .1);
-    lsSet(`et-wave-${n}`, JSON.stringify({ key: p.key, v: tr.wave })); return tr.wave;
-  }
-  const was = lsJSON(`et-wave-${n}`, null); return was?.key === p.key ? was.v : null;
+/* ---------- the path to the end of a book ----------
+   One dot is one day of your goal: the days that went into the book, today as a ring, then the days that are left, and the mark at the end.
+   A long book has more days than dots fit, there a dot stands for several days. In a short one small dots between the days keep the line */
+function pathDays(b) {
+  const goal = goalMin() * 60, k = b.speed || 1, left = bookLeft(b), now = b.parts.reduce((s, p) => s + joined(today().parts[p.key] || []).reduce((x, [a, z]) => x + z - a, 0), 0) / k, was = Math.max(0, bookDone(b) / k - now);
+  return { was: was < 60 ? 0 : Math.ceil(was / goal), left: left <= Math.max(0, goal - todaySec()) ? 0 : Math.ceil((left - Math.max(0, goal - todaySec())) / goal) };
 }
-const waves = new WeakMap(), waveAgain = () => { $$('.wave').forEach(e => waves.delete(e)); if (cur && readerOpen()) updateDock(true); if (heroShown && $('#h-wave')) heroWave(heroShown); };
-function drawWave(el, b, t) {
-  const p = b.parts[b.pos.part], [ground, dots] = el.children, d = (b === cur && partDur()) || p.duration || 0;
-  let w = waves.get(el); if (!w) { const W = el.clientWidth; if (!W) return; waves.set(el, w = { W, H: ground.clientHeight, n: Math.max(12, Math.round((W + px('--wv-gap')) / (px('--wv-bar') + px('--wv-gap')))) }); }
-  const v = waveShape(p, w.n), of = v || 'flat', bar = px('--wv-bar');
-  if (w.of !== of || w.key !== p.key) {
-    const step = (w.W - bar) / (w.n - 1), late = w.of === 'flat' && w.key === p.key; w.of = of; w.key = p.key;
-    const rows = Array.from({ length: w.n }, (_, i) => { const h = Math.max(bar, (v ? v[i] : .4) * w.H); return `<rect x="${(i * step).toFixed(2)}" y="${(w.H - h).toFixed(2)}" width="${bar}" height="${h.toFixed(2)}" rx="${bar / 2}"/>`; });
-    ground.style.setProperty('--bars', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.W} ${w.H}" preserveAspectRatio="none">${rows.join('')}</svg>`)}")`);
-    if (late) anim(ground, [{ opacity: .3 }, { opacity: 1 }], MS.move);
-    const at = new Set(vocab.filter(x => x.partKey === p.key && x.wordStart >= 0 && d).map(x => clamp(Math.floor(x.wordStart / d * w.n), 0, w.n - 1)));
-    dots.innerHTML = [...at].map(i => `<b style="left:${((i * step + bar / 2) / w.W * 100).toFixed(2)}%"></b>`).join('');
-  }
-  const x = s => (d ? clamp(s / d, 0, 1) * 100 : 0).toFixed(2) + '%', left = Math.max(0, goalMin() * 60 - todaySec()) * (b.speed || 1), here = x(t), till = x(t + left);
-  ground.style.setProperty('--went', `linear-gradient(90deg,var(--wv-on) ${here},var(--wv-next) ${here} ${till},var(--wv-off) ${till})`);
-  ground.style.setProperty('--told', `linear-gradient(90deg,transparent 0%${joined(today().parts[p.key] || []).map(([a, b]) => `,transparent ${x(a)},var(--wv-now) ${x(a)} ${x(b)},transparent ${x(b)}`).join('')},transparent 100%)`);
-}
-function heroWave(b) {
-  const el = $('#h-wave'); if (!el) return; const d = (b === cur && partDur()) || b.parts[b.pos.part]?.duration || 0, t = Math.min(b === cur ? at() : b.pos.t || 0, d || Infinity), [a, z] = el.querySelectorAll('time');
-  drawWave(el.firstElementChild, b, t); a.textContent = fmt(t); z.textContent = d ? '−' + fmt(d - t) : '';
+function drawPath(b) {
+  const el = $('#h-path .path'); if (!el || !b) return; const W = el.clientWidth; if (!W) return;
+  const over = finished(b), known = bookTotal(b) > 0, { was, left } = known ? pathDays(b) : { was: 0, left: 12 }, m = Math.floor(todaySec() / 60), p = goalP(), full = p >= 1;
+  $('#h-path').setAttribute('aria-label', [goalText(), endText(b)].filter(Boolean).join('. '));
+  const sig = [W, was, left, m, p.toFixed(2), over, known].join(); if (el.dataset.sig === sig) return; el.dataset.sig = sig;
+  // the line itself, measured in small steps so the dots can stand at equal distances
+  const H = px('--path-h'), R = 15, wide = W / Math.max(1, Math.round(W / 228 * 2)) * 2, y = x => H / 2 - Math.sin(x / wide * 2 * Math.PI + .5) * (H / 2 - R - 3);
+  const steps = [[0, 0]]; for (let x = 1; x <= W; x++) steps.push([steps[x - 1][0] + Math.hypot(1, y(x) - y(x - 1)), x]);
+  const all = steps[steps.length - 1][0], at = l => { const i = clamp(steps.findIndex(q => q[0] >= l), 0, steps.length - 1), x = steps[i][1]; return [clamp(x, 0, W), y(x)]; };
+  const near = R + 11, least = 9, room = Math.floor((all - 2 * near) / least), each = Math.max(1, Math.ceil((was + left) / room)), a = was && Math.max(1, Math.round(was / each)), z = over ? 0 : left && Math.max(1, Math.ceil(left / each));
+  // the places along the line: the ring needs more room around it than a dot
+  const from = a ? 4 : R + 3, to = all - (z ? 8 : R + 3), gaps = a + z, plain = (to - from) / (gaps || 1), tight = plain < near, sides = (a ? 1 : 0) + (z ? 1 : 0), gap = tight ? (to - from - sides * near) / Math.max(1, gaps - sides) : plain, side = tight ? near : plain;
+  const ring = gaps ? from + (a ? (a - 1) * gap + side : 0) : to, spot = i => i < a ? from + i * gap : ring + side + (i - a - 1) * gap, dot = (l, r, c) => { const [x, h] = at(l); return `<circle class="${c}" cx="${x.toFixed(1)}" cy="${h.toFixed(1)}" r="${r}"/>`; };
+  let html = '';
+  const fill = (l, r, c) => { const n = Math.floor((r - l) / 11); for (let i = 1; i < n; i++) html += dot(l + (r - l) * i / n, 1.4, c); };
+  if (gap > 20 || !gaps) { let l = a ? from : 4; if (!a && ring - R > 30) fill(4, ring - R, 'dim'); for (let i = 1; i <= a; i++) { const r = i < a ? spot(i) : ring - R; fill(l, r, 'past dim'); l = spot(i); } l = ring + R; for (let i = 1; i <= z; i++) { const r = spot(a + i); fill(l, r, 'dim'); l = r; } }
+  for (let i = 0; i < a; i++) html += dot(spot(i), 4, 'past');
+  for (let i = 1; i < z + (known ? 0 : 1); i++) html += dot(spot(a + i), 3, 'far');
+  if (z && known) { const [x, h] = at(to); html += `<g class="end"><circle cx="${x}" cy="${h}" r="6.5"/><circle cx="${x}" cy="${h}" r="2.8"/></g>`; }
+  const [x, h] = at(ring), c = 2 * Math.PI * R;
+  html += `<g class="now${full || over ? ' full' : ''}"><circle cx="${x}" cy="${h}" r="${full || over ? R + 2 : R}"/>` + (full || over ? `<path d="M${x - 6} ${h + .5}l4.2 4.2 8-8.6"/>` : `${p > .01 ? `<circle cx="${x}" cy="${h}" r="${R}" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 ${x} ${h})"/>` : '<g/>'}<text x="${x}" y="${h + 4.6}">${m}</text>`) + '</g>';
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = html;
 }
 
 /* ---------- playback ---------- */
@@ -2423,7 +2414,6 @@ audio.addEventListener('timeupdate', () => {
   if (!audio.paused) { if (lastTick) addPractice(Math.min(now - lastTick, 5000) / 1000); lastTick = now; cur.last = now; }
   cur.pos.t = audio.currentTime;
   if (!audio.paused) walked(cur.parts[cur.pos.part].key, cur.pos.t);
-  if (heroShown === cur && !readerOpen() && curTab === 'books') heroWave(cur);
   if (now - lastSave > 4000) { lastSave = now; save(); }
   if (!raf || document.hidden) tick();
 });
@@ -2722,7 +2712,7 @@ function textStyle() {
 textStyle(); addEventListener('resize', () => {
   textStyle(); const word = $('#demo .active'); if (word) showSampleWord(word);
   if ($('#hero-q')) { heroC = null; syncHero(true); }
-  waveAgain();
+  if (heroShown) drawPath(heroShown);
 });
 let dockAt = 0, seeking = false, readMoved = false, partStats = null;
 function openReader(from) {
@@ -2749,7 +2739,7 @@ function drawReader(R) {
     <div class="rd-dock" id="r-bottom"><div class="drill" id="r-drill"><div></div></div>
       <div class="dk-h"><button class="dk-t" id="r-nav"><span class="cov"></span><span class="tx1"><b></b><span class="tl"><small></small>${I.chevD}</span></span><time id="r-rem"></time></button><button class="dk-i" id="r-sleep" aria-label="Таймер сна">${I.moon}<b></b></button><button class="dk-i" id="r-mark" aria-pressed="false">${I.mark}</button></div>
       <div class="dk-b"><div>
-        <div class="seek" id="r-line">${WAVE}<input type="range" id="r-seek" min="0" max="1000" value="0" aria-label="Место в части"></div>
+        <div class="seek" id="r-line"><i></i><input type="range" id="r-seek" min="0" max="1000" value="0" aria-label="Место в части"></div>
         <div class="seek-t"><time id="r-at"></time><time id="r-left"></time></div>
         <div class="ctl"><button class="ib spd" id="r-speed"></button><button class="ib" id="r-prev" aria-label="Предыдущая фраза">${I.prev}</button><button class="play" id="r-play">${PP}</button><button class="ib" id="r-next" aria-label="Следующая фраза">${I.next}</button><button class="ib" id="r-again" aria-label="Повторить фразу">${I.again}<svg class="hr" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/></svg><b></b></button></div>
       </div></div></div>`;
@@ -2996,7 +2986,7 @@ function setMode(m) {
 }
 /* ---------- the dock ---------- */
 function drawTime(t) {
-  const d = partDur(); drawWave($('#r-line .wave'), cur, t);
+  const d = partDur(); $('#r-line').style.setProperty('--p', pct(t / (d || 1)) + '%');
   $('#r-at').textContent = fmt(t); $('#r-left').textContent = d ? '−' + fmt(d - t) : '';
 }
 function updateDock(force) {
@@ -5565,15 +5555,13 @@ const streakText = n => n ? `${n} ${plural(n, 'день', 'дня', 'дней')}
 const lastWeek = () => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { m: (days[dayKey(d)] || 0) / 60, name: d.toLocaleDateString('ru', { weekday: 'short' }), now: i === 6 }; });
 const goalText = () => { const m = Math.floor(todaySec() / 60), g = goalMin(), w = plural(m, 'минута', 'минуты', 'минут'); return m >= g ? `Сегодня ${m} ${w}, цель есть` : `Сегодня ${m} ${w} из ${g}`; };
 const goalP = () => todaySec() / 60 / goalMin();
-// in the top bar: the ring is today, the words are the days in a row. A tap opens the week
-function drawGoal() { goalAt = -1; $('#goal').classList.toggle('off', curTab !== 'books' || !onShelf().length); updateGoal(); }
+// today stands on the path of the card, everything else about the goal is in the sheet behind it
+function drawGoal() { goalAt = -1; $('#top').classList.toggle('bare', onShelf().length > 0); updateGoal(); }
 let goalAt = -1;
 function updateGoal() {
-  const el = $('#goal'), s = Math.floor(todaySec() / 10), n = streak(); if (s === goalAt) return; goalAt = s;
-  $('#g-s').textContent = n ? streakText(n) : `${Math.floor(todaySec() / 60)} мин из ${goalMin()}`; el.setAttribute('aria-label', `${goalText()}. ${streakText(n)}`);
-  const r = el.querySelector('.ring'); r.style.setProperty('--p', pct(goalP())); r.classList.toggle('full', goalP() >= 1);
+  const s = Math.floor(todaySec() / 10); if (s === goalAt) return; goalAt = s;
+  if (heroShown && curTab === 'books') drawPath(heroShown);
 }
-$('#goal').insertAdjacentHTML('afterbegin', ring(0, ic('<path d="M5.5 12.5l4.3 4.3L18.5 8"/>', 1, 3))); $('#goal').onclick = () => goalSheet();
 function goalSheet(back) {
   const week = lastWeek().map(x => ({ ...x, m: Math.floor(x.m) }));
   const chart = () => {
@@ -5582,10 +5570,10 @@ function goalSheet(back) {
       ${week.map(x => `<div${x.now ? ' class="now"' : ''}><b>${x.m}</b><span class="pl"><i class="${x.m < g ? 'lo' : ''}" style="height:${x.m ? Math.max(3, x.m / max * 100).toFixed(1) : 0}%"></i></span><small>${x.name}</small></div>`).join('')}</div>`;
   };
   openSheet('Цель на день', `<div id="g-c">${chart()}</div><div class="picks three">${[10, 15, 20, 30, 45, 60].map(v => `<button data-g="${v}">${v} мин</button>`).join('')}</div>
-    <p class="then">Считаются слушание, чтение и карточки. ${streak() ? `Сейчас ${streakText(streak())}.` : 'Серия растёт за каждый день, когда цель выполнена.'}</p>`, el => {
-    const sel = () => el.querySelectorAll('[data-g]').forEach(b => { const on = +b.dataset.g === goalMin(); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); sel();
+    <p class="then" id="g-end"></p><p class="then">Считаются слушание, чтение и карточки. ${streak() ? `Сейчас ${streakText(streak())}.` : ''}</p>`, el => {
+    const sel = () => { el.querySelectorAll('[data-g]').forEach(b => { const on = +b.dataset.g === goalMin(); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); const t = heroShown ? endText(heroShown) : ''; el.querySelector('#g-end').hidden = !t; el.querySelector('#g-end').textContent = t && t + '.'; }; sel();
     el.querySelectorAll('.pl i').forEach((x, i) => anim(x, [{ transform: 'scaleY(0)' }, { transform: 'none' }], MS.big, OUT, { delay: calm.matches ? 0 : MS.beat + i * MS.step }));
-    el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { lsSet('et-goal', b.dataset.g); waveAgain(); el.querySelector('#g-c').innerHTML = chart(); sel(); drawGoal(); if (!readerOpen() && curTab === 'books') noteTick(true); });
+    el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { lsSet('et-goal', b.dataset.g); el.querySelector('#g-c').innerHTML = chart(); sel(); drawGoal(); if (!readerOpen() && curTab === 'books') noteTick(true); });
   }, { back });
 }
 
